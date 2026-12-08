@@ -2897,37 +2897,45 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     try { reg = JSON.parse(localStorage.getItem('ta2iw-registrations') || '[]'); } catch (e) {}
 
     function devam() {
-      var dup = reg.filter(function (r) { return r.callsign === call; })[0];
-      if (dup) {
-        setStep('duplicate', 'bad', 'kayıtlı');
-        note.textContent = call + ' çağrı işareti zaten kayıtlı' +
-          (dup.date ? ' (' + dup.date + ')' : '') + '. Aynı çağrı işaretiyle ikinci kayıt alınmaz.';
-        setStep('review', 'bad', 'atlandı');
-        setStep('message', 'bad', 'atlandı');
-        return;
-      }
+      // Sunucu tek kaynak: orada yoksa kayıt geçer. Tarayıcı kaydı yalnızca
+      // sunucuya ulaşılamadığında yedek olarak kullanılır.
       setStep('duplicate', 'ok', 'yeni');
       gonder();
     }
 
-    function sunucudaVar() {
-      if (!endpoint) return Promise.resolve(false);
+    function sunucuKontrol() {
+      if (!endpoint) return Promise.resolve('erisilemedi');
       var q = endpoint + '?select=callsign&callsign=ilike.' + encodeURIComponent(call) + '&limit=1';
       return fetch(q, { headers: { 'apikey': key, 'Authorization': 'Bearer ' + key } })
-        .then(function (r) { return r.ok ? r.json() : []; })
-        .then(function (a) { return Array.isArray(a) && a.length > 0; })
-        .catch(function () { return false; });
+        .then(function (r) {
+          if (!r.ok) return 'erisilemedi';
+          return r.json().then(function (a) {
+            return (Array.isArray(a) && a.length > 0) ? 'var' : 'yok';
+          });
+        })
+        .catch(function () { return 'erisilemedi'; });
     }
 
     setStep('duplicate', 'wait', 'kontrol ediliyor');
-    sunucudaVar().then(function (var_mi) {
-      if (var_mi) {
-        // Sunucuda var: tarayıcı kaydını da tazele, kullanıcıya göster
+    sunucuKontrol().then(function (sonuc) {
+      if (sonuc === 'var') {
         setStep('duplicate', 'bad', 'kayıtlı');
         note.textContent = call + ' çağrı işareti sunucuda zaten kayıtlı. Aynı çağrı işaretiyle ikinci kayıt alınmaz.';
         setStep('review', 'bad', 'atlandı');
         setStep('message', 'bad', 'atlandı');
         return;
+      }
+      if (sonuc === 'erisilemedi') {
+        // Sunucu yanıt vermedi: yalnızca bu durumda tarayıcı hafızasına bak
+        var dup = reg.filter(function (r) { return r.callsign === call; })[0];
+        if (dup) {
+          setStep('duplicate', 'bad', 'kayıtlı');
+          note.textContent = call + ' çağrı işareti bu tarayıcıda zaten kayıtlı' +
+            (dup.date ? ' (' + dup.date + ')' : '') + '.';
+          setStep('review', 'bad', 'atlandı');
+          setStep('message', 'bad', 'atlandı');
+          return;
+        }
       }
       devam();
     });
