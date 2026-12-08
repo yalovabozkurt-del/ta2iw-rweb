@@ -2928,7 +2928,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     // 3) Yönetici onayı (bağlı servis varsa oradan, yoksa beklemede)
     setStep('review', 'wait', 'bekliyor');
     var record = {
-      name: name, callsign: call, email: email, city: city,
+      name: name, callsign: call, email: email || null, city: city || null,
       date: new Date().toISOString().slice(0, 10),
       status: 'pending'
     };
@@ -2979,7 +2979,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'apikey': key, 'Authorization': 'Bearer ' + key, 'Prefer': 'return=representation' },
-        body: JSON.stringify(record)
+        body: JSON.stringify({ name: record.name, callsign: record.callsign, email: record.email, city: record.city, status: 'pending' })
       }).then(function (r) {
         if (r.status === 409) { return { conflict: true }; }
         if (!r.ok) { throw new Error('HTTP ' + r.status); }
