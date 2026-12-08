@@ -1062,6 +1062,18 @@
   body[data-theme="pembe"] .back-to-top{color:#3a1226}
   @media (max-width:620px){.back-to-top{right:12px;bottom:12px;padding:9px 13px;font-size:13px}}
   @media (prefers-reduced-motion:reduce){.back-to-top{transition:none}}
+
+  /* ==== XLX canlı durum kartı ==== */
+  .xlx-card .xlx-live{display:flex;align-items:center;gap:9px;margin:10px 0 12px;font-weight:800;font-size:14px}
+  .xlx-dot{width:11px;height:11px;border-radius:50%;background:var(--muted);border:2px solid var(--line);flex:0 0 auto}
+  .xlx-card.up .xlx-dot{background:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+  .xlx-card.down .xlx-dot{background:var(--accent)}
+  .xlx-meta{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px;font-size:13.5px}
+  .xlx-meta li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+  .xlx-meta li:last-child{border-bottom:none}
+  .xlx-meta b{color:var(--muted);font-weight:700}
+  .xlx-meta a{color:var(--brand);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+  .xlx-note{margin:0;font-size:12px;color:var(--muted)}
 </style>
 
 <script id="ta2iw-theme-early">(function(){try{var t=localStorage.getItem("ta2iw-theme");var ok=['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:'cizgi');}catch(e){}})();</script>
@@ -2635,6 +2647,41 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     });
     }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initBackToTop); } else { initBackToTop(); }
+  })();
+
+  /* ---- XLX canlı durum ---- */
+  (function () {
+    var card = document.getElementById('xlx-card');
+    if (!card) return;
+    var state = document.getElementById('xlx-state');
+    var users = document.getElementById('xlx-users');
+    var URL_ = 'https://xlxylv.ta2kw.keenetic.pro/index.php';
+    function set(kind, text) {
+      card.classList.remove('up', 'down');
+      if (kind) card.classList.add(kind);
+      if (state) state.textContent = text;
+    }
+    // Sunucu tarayıcıdan CORS/SSL nedeniyle okunamayabilir: önce no-cors deneme
+    var done = false;
+    function finish(kind, text, n) {
+      if (done) return;
+      done = true;
+      set(kind, text);
+      if (users) users.textContent = (n === undefined || n === null) ? '—' : n;
+    }
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); finish('down', 'ulaşılamıyor (zaman aşımı)'); }, 6000);
+    fetch(URL_, { mode: 'cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { clearTimeout(timer); finish(r.ok ? 'up' : 'down', r.ok ? 'yayında' : 'yanıt vermiyor (' + r.status + ')'); })
+      .catch(function () {
+        clearTimeout(timer);
+        // CORS engeli olabilir; sunucu ayakta mı diye görüntü ile dene
+        var img = new Image();
+        var t2 = setTimeout(function () { finish('down', 'ulaşılamıyor'); }, 5000);
+        img.onload = function () { clearTimeout(t2); finish('up', 'yayında (içerik tarayıcıdan okunamıyor)'); };
+        img.onerror = function () { clearTimeout(t2); finish('down', 'ulaşılamıyor'); };
+        img.src = URL_ + '?t=' + Date.now();
+      });
   })();
 </script>
 
