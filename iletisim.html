@@ -3051,7 +3051,22 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     // Gizli açılış: ?onay=1 ya da URL'de #onay
     if (/[?&]onay=1/.test(location.search) || location.hash === '#onay') {
       var pw = window.prompt('Yönetici şifresi');
-      if (pw === PASSWORD) { sbListe().then(function (uzak) { if (uzak && uzak.length) { try { var yerel = regs(); var var_ = yerel.map(function (x) { return (x.callsign||'').toUpperCase(); }); uzak.forEach(function (u) { if (var_.indexOf((u.callsign||'').toUpperCase()) < 0) { u.source = 'supabase'; u.date = (u.created_at||'').slice(0,10); yerel.push(u); } }); localStorage.setItem('ta2iw-registrations', JSON.stringify(yerel)); } catch (e) {} } open(); }); }
+      if (pw === PASSWORD) {
+        // Sunucu tek doğru kaynak: yerel listeyi sunucudan gelenlerle BIREBIR degistir.
+        sbListe().then(function (uzak) {
+          try {
+            var liste = (uzak || []).map(function (u) {
+              return {
+                name: u.name, callsign: u.callsign, email: u.email || '', city: u.city || '',
+                date: (u.created_at || '').slice(0, 10), status: u.status,
+                source: 'supabase', approvedAt: u.approved_at ? String(u.approved_at).slice(0, 10) : null
+              };
+            });
+            localStorage.setItem('ta2iw-registrations', JSON.stringify(liste));
+          } catch (e) {}
+          open();
+        });
+      }
       else if (pw !== null) window.alert('Şifre yanlış.');
     }
 
