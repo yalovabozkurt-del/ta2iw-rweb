@@ -1044,6 +1044,21 @@
     background:var(--soft) !important;color:var(--ink) !important;border-bottom-color:var(--brand) !important}
   body[data-theme="murekkep"] td.band,body[data-theme="gece"] td.band,body[data-theme="neon"] td.band,
   body[data-theme="terminal"] td.band,body[data-theme="kagitkoyu"] td.band{color:var(--brand) !important;background:var(--soft) !important}
+
+  /* ==== Başa dön düğmesi ==== */
+  .back-to-top{position:fixed;right:20px;bottom:20px;z-index:70;display:none;align-items:center;gap:8px;
+    padding:11px 16px;border:3px solid var(--line);border-radius:10px;cursor:pointer;
+    background:var(--brand);color:var(--card);font-family:inherit;font-size:14px;font-weight:800;
+    letter-spacing:.3px;box-shadow:4px 4px 0 var(--shadow);transition:transform .12s,box-shadow .12s}
+  .back-to-top.show{display:inline-flex}
+  .back-to-top:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
+  .back-to-top:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+  .back-to-top .btt-ico{font-size:16px;line-height:1}
+  body[data-theme="murekkep"] .back-to-top,body[data-theme="gece"] .back-to-top,
+  body[data-theme="neon"] .back-to-top,body[data-theme="terminal"] .back-to-top,
+  body[data-theme="kagitkoyu"] .back-to-top{color:var(--bg)}
+  @media (max-width:620px){.back-to-top{right:12px;bottom:12px;padding:9px 13px;font-size:13px}}
+  @media (prefers-reduced-motion:reduce){.back-to-top{transition:none}}
 </style>
 
 <script id="ta2iw-theme-early">(function(){try{var t=localStorage.getItem("ta2iw-theme");var ok=['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:'cizgi');}catch(e){}})();</script>
@@ -1663,6 +1678,10 @@
   </div>
 
 </footer>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Sayfanın başına dön">
+  <span class="btt-ico" aria-hidden="true">↑</span> Başa dön
+</button>
+
 
 
 
@@ -2860,6 +2879,25 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
   })();
 
+
+  /* ---- Başa dön ---- */
+  (function () {
+    var b = document.getElementById('back-to-top');
+    if (!b) return;
+    function toggle() {
+      if (window.pageYOffset > 420) b.classList.add('show');
+      else b.classList.remove('show');
+    }
+    window.addEventListener('scroll', toggle, { passive: true });
+    toggle();
+    b.addEventListener('click', function () {
+      var soft = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try { window.scrollTo({ top: 0, behavior: soft ? 'smooth' : 'auto' }); }
+      catch (e) { window.scrollTo(0, 0); }
+      var h = document.querySelector('h1');
+      if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    });
+  })();
 </script>
 
 </body>
