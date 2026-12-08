@@ -967,6 +967,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ---- Başa dön ---- */
   (function () {
+    function initBackToTop() {
     var b = document.getElementById('back-to-top');
     if (!b) return;
     function toggle() {
@@ -986,6 +987,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
       var h = document.querySelector('h1');
       if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     });
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initBackToTop); } else { initBackToTop(); }
   })();
 </script>
 

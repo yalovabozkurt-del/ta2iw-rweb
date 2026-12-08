@@ -2609,6 +2609,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
   /* ---- Başa dön ---- */
   (function () {
+    function initBackToTop() {
     var b = document.getElementById('back-to-top');
     if (!b) return;
     function toggle() {
@@ -2617,13 +2618,19 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     }
     window.addEventListener('scroll', toggle, { passive: true });
     toggle();
-    b.addEventListener('click', function () {
-      var soft = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      try { window.scrollTo({ top: 0, behavior: soft ? 'smooth' : 'auto' }); }
-      catch (e) { window.scrollTo(0, 0); }
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      // smooth scroll bazı tarayıcılarda çalışmıyor: önce anında sıfırla
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (err) {}
+      window.scrollTo(0, 0);
+      (document.scrollingElement || document.documentElement).scrollTop = 0;
+      document.body.scrollTop = 0;
+      b.classList.remove('show');
       var h = document.querySelector('h1');
       if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     });
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initBackToTop); } else { initBackToTop(); }
   })();
 </script>
 
