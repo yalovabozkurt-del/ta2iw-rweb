@@ -3037,28 +3037,40 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       record.source = source;
       reg.push(record);
       try { localStorage.setItem('ta2iw-registrations', JSON.stringify(reg)); } catch (e) {}
+
+      var first = (name.split(' ')[0] || 'arkadaş');
       if (approved) {
         setStep('review', 'ok', 'onaylandı');
-        setStep('message', 'ok', 'hazır');
-        note.textContent = 'Tebrikler ' + (name.split(' ')[0] || '') + '! ' + call +
-          ' çağrı işaretin onaylandı. Onay mesajını aşağıdaki düğmeyle e-postayla alabilirsin. 73!';
-        var body = 'Merhaba ' + name + ',\n\n' +
-          call + ' çağrı işaretli kaydın TA2IW rehberinde onaylandı.\n' +
-          'Tarih: ' + record.date + '\n\n73!\nTA2IW — ta2iw.rweb.site';
-        mail.href = 'mailto:' + (email || 'yalovabozkurt@gmail.com') +
-          '?subject=' + encodeURIComponent('TA2IW kaydınız onaylandı — ' + call) +
-          '&body=' + encodeURIComponent(body);
-        mail.hidden = false;
-        form.querySelector('.form-msg').textContent = 'Kaydınız onaylandı. 73!';
+        setStep('message', 'ok', 'gönderildi');
+        note.textContent = 'Tebrikler ' + first + '! ' + call + ' çağrı işaretin onaylandı, üyeliğin aktif. 73!';
+        form.querySelector('.form-msg').textContent = 'Kaydınız onaylandı, üyeliğiniz aktif. 73!';
         form.querySelector('.form-msg').classList.add('show');
       } else {
-        setStep('review', 'wait', 'yönetici onayı bekliyor');
+        // Onay isteği yöneticinin e-posta adresine gider
+        var adminBody = 'Yeni kayıt onayı bekliyor\n\n' +
+          'Ad Soyad : ' + name + '\n' +
+          'Çağrı iş.: ' + call + '\n' +
+          'E-posta  : ' + (email || '-') + '\n' +
+          'Şehir    : ' + (city || '-') + '\n' +
+          'Tarih    : ' + record.date + '\n\n' +
+          'Onaylamak için: https://ta2iw.rweb.site/iletisim.html?onay=1#onay\n';
+        var adminHref = 'mailto:' + ONAY_MAIL +
+          '?subject=' + encodeURIComponent('TA2IW üyelik onayı: ' + call) +
+          '&body=' + encodeURIComponent(adminBody);
+        try { window.location.href = adminHref; } catch (e) {}
+
+        setStep('review', 'wait', 'e-posta ile onay bekliyor');
         setStep('message', 'wait', 'onaydan sonra');
-        note.textContent = 'Kaydınız alındı. ' + call + ' çağrı işareti yönetici kontrolüne düştü; ' +
-          'onaylandığında onay mesajı gönderilecek.';
-        form.querySelector('.form-msg').textContent = 'Kaydınız alındı, onay bekliyor. 73!';
+        note.innerHTML = 'Kaydınız alındı. Onay isteği <strong>' + ONAY_MAIL + '</strong> adresine gönderildi; ' +
+          'onaylandığında üyeliğiniz aktif olacak ve size bilgi verilecek. ' +
+          '<a href="' + adminHref + '">İstek açılmadıysa buraya dokun.</a>';
+        form.querySelector('.form-msg').textContent = 'Kaydınız alındı, onay bekleniyor. 73!';
         form.querySelector('.form-msg').classList.add('show');
       }
+      // Formu kilitle, onay bekleyen kayıt tekrar gönderilmesin
+      form.querySelectorAll('input, textarea, select').forEach(function (el) { el.disabled = true; });
+      var sb = form.querySelector('button[type=submit]');
+      if (sb) { sb.disabled = true; sb.textContent = 'Onay bekleniyor'; }
     }
 
     if (endpoint) {
@@ -3080,7 +3092,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     if (!box) return;
     var list = document.getElementById('admin-list');
     var lock = document.getElementById('admin-lock');
-    var PASSWORD = 'ta2iw-onay';
+    var ONAY_MAIL = 'yalovabozkurt@gmail.com';
 
     function regs() {
       try { return JSON.parse(localStorage.getItem('ta2iw-registrations') || '[]'); } catch (e) { return []; }
@@ -3127,6 +3139,21 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
         r[i].status = 'approved';
         r[i].approvedAt = new Date().toISOString().slice(0, 10);
         save(r); render();
+        // Üyeye onay mesajı hazırla
+        var m = r[i];
+        var body = 'Merhaba ' + m.name + ',\n\n' +
+          m.callsign + ' çağrı işaretli TA2IW üyeliğiniz onaylandı ve aktif edildi.\n' +
+          'Onay tarihi: ' + m.approvedAt + '\n\n73!\nTA2IW — https://ta2iw.rweb.site';
+        var href = 'mailto:' + (m.email || ONAY_MAIL) +
+          '?subject=' + encodeURIComponent('TA2IW üyeliğiniz onaylandı — ' + m.callsign) +
+          '&body=' + encodeURIComponent(body);
+        var info = document.createElement('div');
+        info.className = 'admin-note';
+        info.innerHTML = m.callsign + ' üyeliği <strong>aktif</strong>. ' +
+          (m.email ? 'Onay mesajını üyeye gönder: ' : 'Üyenin e-postası yok; kendine gönder: ') +
+          '<a href="' + href + '">onay e-postası</a>';
+        list.insertBefore(info, list.firstChild);
+        try { window.location.href = href; } catch (e) {}
       } else if (u) {
         var k = +u.getAttribute('data-unapprove');
         r[k].status = 'pending';
@@ -3141,7 +3168,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     if (!holder) return;
     var r = [];
     try { r = JSON.parse(localStorage.getItem('ta2iw-registrations') || '[]'); } catch (e) { return; }
-    var ok = r.filter(function (x) { return x.status === 'approved'; });
+    var ok = r.filter(function (x) { return x.status === 'approved'; }); // yalnızca aktif üyeler
     if (!ok.length) return;
     var head = document.createElement('p');
     head.className = 'note';
