@@ -2931,17 +2931,18 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
           'E-posta  : ' + (email || '-') + '\n' +
           'Şehir    : ' + (city || '-') + '\n' +
           'Tarih    : ' + record.date + '\n\n' +
-          'Onaylamak için: https://ta2iw.rweb.site/iletisim.html?onay=1#onay\n';
+          'Onaylamak için: https://ta2iw.rweb.site/yonetim.html\n';
         var adminHref = 'mailto:' + ONAY_MAIL +
           '?subject=' + encodeURIComponent('TA2IW üyelik onayı: ' + call) +
           '&body=' + encodeURIComponent(adminBody);
-        try { window.location.href = adminHref; } catch (e) {}
+        // mailto otomatik açılmıyor (tarayıcılar engelliyor): düğmeye bırak
 
-        setStep('review', 'wait', 'e-posta ile onay bekliyor');
+        setStep('review', 'wait', 'yönetici onayı bekliyor');
         setStep('message', 'wait', 'onaydan sonra');
-        note.innerHTML = 'Kaydınız alındı. Onay isteği <strong>' + ONAY_MAIL + '</strong> adresine gönderildi; ' +
-          'onaylandığında üyeliğiniz aktif olacak ve size bilgi verilecek. ' +
-          '<a href="' + adminHref + '">İstek açılmadıysa buraya dokun.</a>';
+        note.innerHTML = 'Kaydınız sunucuya işlendi ve <strong>onay bekliyor</strong>. ' +
+          'Aşağıdaki düğmeyle onay isteğini <strong>' + ONAY_MAIL + '</strong> adresine e-posta olarak gönderebilirsin. ' +
+          'Onaylandığında üyeliğin aktif olur.';
+        if (mail) { mail.href = adminHref; mail.hidden = false; }
         form.querySelector('.form-msg').textContent = 'Kaydınız alındı, onay bekleniyor. 73!';
         form.querySelector('.form-msg').classList.add('show');
       }
@@ -3036,6 +3037,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   })();
 
   /* ==== Supabase ayarları ==== */
+  var ONAY_MAIL = 'yalovabozkurt@gmail.com';
   var TA2IW_SUPABASE = {
     url: 'https://yqhvlmdkeosojsnxwcur.supabase.co',
     anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxaHZsbWRrZW9zb2pzbnh3Y3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDk5NzUsImV4cCI6MjExMjMyNTk3NX0.8ePn30VBg8M-DDP9XAFBKl-ur1kOc1gGY8DDEir_jaE',
