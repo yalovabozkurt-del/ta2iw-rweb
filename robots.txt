@@ -1,1 +1,3 @@
-VXNlci1hZ2VudDogKg0KQWxsb3c6IC8NClNpdGVtYXA6IGh0dHBzOi8vdGEyaXctcmVoYmVyLmRlZWQucGFnZS9zaXRlbWFwLnhtbA0K
+User-agent: *
+Allow: /
+Sitemap: https://yalovabozkurt-del.github.io/ta2iw-rweb/sitemap.xml
