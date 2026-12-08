@@ -2884,7 +2884,9 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     var call = form.querySelector('[name=callsign]').value.trim().toUpperCase().replace(/\s/g, '');
     var email = form.querySelector('[name=email]').value.trim();
     var city = form.querySelector('[name=city]') ? form.querySelector('[name=city]').value.trim() : '';
-    var endpoint = form.getAttribute('data-endpoint') || '';
+    var SB = window.TA2IW_SUPABASE || { url: '', anon: '', table: 'uyelik' };
+    var key = SB.anon || '';
+    var endpoint = (SB.url && SB.anon) ? (SB.url.replace(/\/$/, '') + '/rest/v1/' + SB.table) : (form.getAttribute('data-endpoint') || '');
 
     function setStep(key, state, text) {
       var li = box.querySelector('[data-step="' + key + '"]');
@@ -2973,16 +2975,32 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     }
 
     if (endpoint) {
+      // Supabase REST: aynı çağrı işareti varsa 409 döner (unique index)
       fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(record)
-      }).then(function (r) { return r.json(); })
-        .then(function (d) { finish(!!d.approved, 'server'); })
-        .catch(function () { finish(false, 'offline'); });
+        headers: { 'Content-Type': 'application/json', 'apikey': key, 'Authorization': 'Bearer ' + key, 'Prefer': 'return=representation' },
+        body: JSON.stringify([record])
+      }).then(function (r) {
+        if (r.status === 409) { return { conflict: true }; }
+        if (!r.ok) { throw new Error('HTTP ' + r.status); }
+        return r.json();
+      }).then(function (d) {
+        if (d && d.conflict) {
+          setStep('duplicate', 'bad', 'kayıtlı');
+          note.textContent = call + ' çağrı işareti sistemde zaten kayıtlı. Aynı çağrı işaretiyle ikinci kayıt alınmaz.';
+          setStep('review', 'bad', 'atlandı');
+          setStep('message', 'bad', 'atlandı');
+          return;
+        }
+        finish(false, 'supabase');
+      }).catch(function () {
+        note.textContent = 'Sunucuya ulaşılamadı. Kaydınız bu tarayıcıda tutuldu; daha sonra tekrar deneyin.';
+        finish(false, 'offline');
+      });
     } else {
       finish(false, 'local');
     }
+  }
   }
 
   /* ---- Yönetici onay paneli ---- */
@@ -3105,6 +3123,13 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     }
     if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initBackToTop); } else { initBackToTop(); }
   })();
+
+  /* ==== Supabase ayarları ==== */
+  var TA2IW_SUPABASE = {
+    url: '',        // örn. https://abcd1234.supabase.co
+    anon: '',       // anon public anahtarı (herkese açık olması normal)
+    table: 'uyelik'
+  };
 </script>
 
 </body>
