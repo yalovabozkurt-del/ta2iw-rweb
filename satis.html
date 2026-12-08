@@ -470,6 +470,8 @@
     background:var(--brand);color:var(--card);font-family:inherit;font-size:14px;font-weight:800;
     letter-spacing:.3px;box-shadow:4px 4px 0 var(--shadow);transition:transform .12s,box-shadow .12s}
   .back-to-top.show{display:inline-flex}
+  body{padding-bottom:0}
+  footer{padding-bottom:76px !important}
   .back-to-top:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
   .back-to-top:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
   .back-to-top .btt-ico{font-size:16px;line-height:1}
@@ -972,10 +974,14 @@ document.getElementById('year').textContent = new Date().getFullYear();
     }
     window.addEventListener('scroll', toggle, { passive: true });
     toggle();
-    b.addEventListener('click', function () {
-      var soft = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      try { window.scrollTo({ top: 0, behavior: soft ? 'smooth' : 'auto' }); }
-      catch (e) { window.scrollTo(0, 0); }
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      // Önce ani sıçrama: smooth + overflow-x:hidden bazı tarayıcılarda kaydırmıyor
+      var root = document.scrollingElement || document.documentElement;
+      root.scrollTop = 0;
+      window.scrollTo(0, 0);
+      document.body.scrollTop = 0;
+      b.classList.remove('show');
       var h = document.querySelector('h1');
       if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     });
