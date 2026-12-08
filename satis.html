@@ -978,12 +978,16 @@ document.getElementById('year').textContent = new Date().getFullYear();
     toggle();
     b.addEventListener('click', function (e) {
       e.preventDefault();
-      // Önce ani sıçrama: smooth + overflow-x:hidden bazı tarayıcılarda kaydırmıyor
-      var root = document.scrollingElement || document.documentElement;
+      var root = document.documentElement;
+      // html{scroll-behavior:smooth} yüzünden scrollTo kaydırmıyor: geçici olarak kapat
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
       root.scrollTop = 0;
-      window.scrollTo(0, 0);
       document.body.scrollTop = 0;
+      try { window.scrollTo(0, 0); } catch (err) {}
       b.classList.remove('show');
+      // geri yükle
+      setTimeout(function () { root.style.scrollBehavior = prev; }, 60);
       var h = document.querySelector('h1');
       if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     });

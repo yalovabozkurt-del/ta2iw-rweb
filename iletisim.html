@@ -3089,12 +3089,16 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     toggle();
     b.addEventListener('click', function (e) {
       e.preventDefault();
-      // smooth scroll bazı tarayıcılarda çalışmıyor: önce anında sıfırla
-      try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (err) {}
-      window.scrollTo(0, 0);
-      (document.scrollingElement || document.documentElement).scrollTop = 0;
+      var root = document.documentElement;
+      // html{scroll-behavior:smooth} yüzünden scrollTo kaydırmıyor: geçici olarak kapat
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      root.scrollTop = 0;
       document.body.scrollTop = 0;
+      try { window.scrollTo(0, 0); } catch (err) {}
       b.classList.remove('show');
+      // geri yükle
+      setTimeout(function () { root.style.scrollBehavior = prev; }, 60);
       var h = document.querySelector('h1');
       if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     });
