@@ -1061,6 +1061,8 @@
   .rs-steps li.wait .rs-state{background:var(--head);color:var(--ink)}
   .rs-note{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
   #reg-mail{width:auto}
+  #reg-clear{width:auto;margin-left:8px;border-color:#c0392b !important;color:#c0392b !important}
+  #reg-clear:hover{background:#c0392b !important;color:#fff !important}
 
   /* ==== Başa dön düğmesi ==== */
   .back-to-top{position:fixed;right:20px;bottom:20px;z-index:70;display:none;align-items:center;gap:8px;
@@ -1361,6 +1363,7 @@
           </ol>
           <p class="rs-note" id="reg-note"></p>
           <a class="btn btn-ghost" id="reg-mail" href="#" hidden>Onay mesajını e-postayla gönder</a>
+          <button class="btn btn-ghost" id="reg-clear" type="button" hidden>Bu tarayıcıdaki kayıtları temizle</button>
         </div>
         
 
@@ -3018,6 +3021,23 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     }
     } // gonder() sonu
   }
+
+  /* ---- Bu tarayıcıdaki kayıtları temizle ---- */
+  (function () {
+    var btn = document.getElementById('reg-clear');
+    if (!btn) return;
+    var reg = [];
+    try { reg = JSON.parse(localStorage.getItem('ta2iw-registrations') || '[]'); } catch (e) {}
+    if (reg.length) btn.hidden = false;
+
+    btn.addEventListener('click', function () {
+      if (!confirm('Bu tarayıcıda saklı ' + reg.length + ' kayıt silinecek. Sunucudaki kayıtlar etkilenmez. Devam edilsin mi?')) return;
+      try { localStorage.removeItem('ta2iw-registrations'); } catch (e) {}
+      btn.hidden = true;
+      var note = document.getElementById('reg-note');
+      if (note) note.textContent = 'Bu tarayıcıdaki kayıtlar temizlendi. Artık aynı çağrı işaretiyle tekrar kayıt olabilirsin.';
+    });
+  })();
 
   /* Yönetici paneli ayrı sayfaya taşındı: yonetim.html */
 
