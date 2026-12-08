@@ -1081,6 +1081,9 @@
   .adm-lock input{width:100%;box-sizing:border-box;padding:12px 14px;font-size:15px;border:2px solid var(--line);
     border-radius:8px;background:var(--soft);color:var(--ink);margin-bottom:12px;font-family:inherit}
   .adm-lock input:focus{outline:3px solid var(--brand-soft);border-color:var(--brand)}
+  .adm-remember{display:flex;align-items:center;gap:8px;justify-content:center;
+    font-size:13px;color:var(--muted);margin:0 0 14px;cursor:pointer;user-select:none}
+  .adm-remember input{width:17px;height:17px;accent-color:var(--brand);cursor:pointer;margin:0}
   .adm-lock .btn{width:100%;padding:12px}
   .adm-err{color:#c0392b;font-size:13px;margin:10px 0 0;min-height:18px}
   .adm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 8px}
@@ -1268,6 +1271,7 @@
       <p>Üye kayıtlarını onaylamak için yönetici şifresini gir.</p>
       <form id="adm-form" autocomplete="off">
         <input type="password" id="adm-pw" placeholder="Yönetici şifresi" aria-label="Yönetici şifresi" autofocus>
+        <label class="adm-remember"><input type="checkbox" id="adm-remember"> <span>Şifreyi bu cihazda hatırla</span></label>
         <button class="btn btn-primary" type="submit">Giriş yap</button>
       </form>
       <p class="adm-err" id="adm-err"></p>
@@ -1298,7 +1302,7 @@
 
     <div class="adm-card">
       <h2>Onaylı üyeler</h2>
-      <p class="sub">Yanlış onay verdiysen Geri al ile bekleyene çevirebilirsin.</p>
+      <p class="sub">Onaylanan üyeler burada listelenir.</p>
       <div id="adm-ok-list"><p class="adm-empty">Yükleniyor…</p></div>
     </div>
   </section>
@@ -1501,9 +1505,7 @@
         '</div>' +
       '</div>' +
       '<div class="acts">' +
-        (onayli
-          ? '<button class="btn btn-ghost" type="button" data-geri="' + esc(x.callsign) + '">Geri al</button>'
-          : '<button class="btn btn-primary" type="button" data-onayla="' + esc(x.callsign) + '">✓ Onayla</button>') +
+        (onayli ? '' : '<button class="btn btn-primary" type="button" data-onayla="' + esc(x.callsign) + '">✓ Onayla</button>') +
       '</div>' +
     '</div>';
   }
@@ -1544,7 +1546,11 @@
     e.preventDefault();
     var v = $('adm-pw').value;
     if (v === SIFRE) {
-      try { sessionStorage.setItem('ta2iw-yonetici', '1'); } catch (err) {}
+      var hatirla = $('adm-remember') && $('adm-remember').checked;
+      try {
+        if (hatirla) { localStorage.setItem('ta2iw-yonetici-hatirla', '1'); sessionStorage.setItem('ta2iw-yonetici', '1'); }
+        else { localStorage.removeItem('ta2iw-yonetici-hatirla'); sessionStorage.setItem('ta2iw-yonetici', '1'); }
+      } catch (err) {}
       $('adm-err').textContent = '';
       ac();
     } else {
@@ -1555,7 +1561,7 @@
   });
 
   $('adm-out').addEventListener('click', function () {
-    try { sessionStorage.removeItem('ta2iw-yonetici'); } catch (err) {}
+    try { sessionStorage.removeItem('ta2iw-yonetici'); localStorage.removeItem('ta2iw-yonetici-hatirla'); } catch (err) {}
     panel.hidden = true;
     lock.hidden = false;
     $('adm-pw').value = '';
@@ -1571,7 +1577,6 @@
   // Onayla / Geri al
   panel.addEventListener('click', function (e) {
     var a = e.target.closest('[data-onayla]');
-    var g = e.target.closest('[data-geri]');
 
     if (a) {
       var c = a.getAttribute('data-onayla');
@@ -1586,26 +1591,14 @@
       });
     }
 
-    if (g) {
-      var c2 = g.getAttribute('data-geri');
-      g.disabled = true; g.textContent = 'Geri alınıyor…';
-      api('rpc/geri_al', {
-        method: 'POST',
-        body: JSON.stringify({ p_callsign: c2, p_sifre: ONAY_SIFRE })
-      }).then(function (r) { return r.json(); }).then(function (d) {
-        if (d && d.ok) { toast(c2 + ' bekleyene alındı'); }
-        else { toast('Geri alınamadı: ' + ((d && d.hata) || 'bilinmiyor')); }
-        return yukle();
-      }).catch(function () {
-        toast('Sunucuya ulaşılamadı');
-        return yukle();
-      });
-    }
   });
 
   // Oturum açıksa doğrudan panele
   try {
-    if (sessionStorage.getItem('ta2iw-yonetici') === '1') { ac(); }
+    var hatirlaAktif = localStorage.getItem('ta2iw-yonetici-hatirla') === '1';
+    var oturumAcik  = sessionStorage.getItem('ta2iw-yonetici') === '1';
+    if (hatirlaAktif || oturumAcik) { ac(); }
+    else if ($('adm-remember')) { $('adm-remember').checked = false; }
   } catch (err) {}
 })();
 </script>
