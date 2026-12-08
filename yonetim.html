@@ -1090,6 +1090,8 @@
   .adm-head h1{margin:0;font-size:26px}
   .adm-head .acts{display:flex;gap:8px;flex-wrap:wrap}
   .adm-head .btn{width:auto;padding:9px 16px;font-size:13.5px}
+  #adm-temizle{border-color:#c0392b !important;color:#c0392b !important}
+  #adm-temizle:hover{background:#c0392b !important;color:#fff !important}
   .adm-stat{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 20px}
   .adm-pill{background:var(--soft);border:2px solid var(--line);border-radius:999px;padding:6px 14px;
     font-size:13px;font-weight:700}
@@ -1284,6 +1286,7 @@
       <h1>Yönetici onay paneli</h1>
       <div class="acts">
         <button class="btn btn-ghost" type="button" id="adm-refresh">↻ Yenile</button>
+        <button class="btn btn-ghost" type="button" id="adm-temizle">🗑 Tüm kayıtları sil</button>
         <button class="btn btn-ghost" type="button" id="adm-out">Çıkış</button>
       </div>
     </div>
@@ -1560,6 +1563,37 @@
       $('adm-pw').value = '';
       $('adm-pw').focus();
     }
+  });
+
+  $('adm-temizle').addEventListener('click', function () {
+    if (!confirm('TÜM üye kayıtları sunucudan silinecek. Bu işlem geri alınamaz.\n\nDevam edilsin mi?')) return;
+    var ikinci = prompt('Onaylamak için SİL yaz:');
+    if (!ikinci || ikinci.trim().toUpperCase() !== 'SİL') { toast('İptal edildi'); return; }
+
+    var b = $('adm-temizle');
+    b.disabled = true; b.textContent = 'Siliniyor…';
+
+    api('rpc/tumunu_sil', {
+      method: 'POST',
+      body: JSON.stringify({ p_sifre: ONAY_SIFRE })
+    }).then(function (r) {
+      if (r.status === 404) { throw new Error('fonksiyon-yok'); }
+      return r.json();
+    }).then(function (d) {
+      if (d && d.ok) { toast(d.sayisi + ' kayıt silindi'); }
+      else if (d && d.hata === 'sifre') { toast('Onay şifresi sunucuda farklı'); }
+      else { toast('Silinemedi'); }
+      return yukle();
+    }).catch(function (err) {
+      if (String(err && err.message) === 'fonksiyon-yok') {
+        toast('Sunucuda tumunu_sil fonksiyonu yok — SQL Editor\'de geri-al-kurulum.sql çalıştır');
+      } else {
+        toast('Sunucuya ulaşılamadı');
+      }
+      return yukle();
+    }).then(function () {
+      b.disabled = false; b.textContent = '🗑 Tüm kayıtları sil';
+    });
   });
 
   $('adm-out').addEventListener('click', function () {
