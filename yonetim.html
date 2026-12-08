@@ -1566,7 +1566,14 @@
   });
 
   $('adm-temizle').addEventListener('click', function () {
-    if (!confirm('TÜM üye kayıtları sunucudan silinecek. Bu işlem geri alınamaz.\n\nDevam edilsin mi?')) return;
+    var say = {
+      bekle: document.querySelectorAll('#adm-wait-list [data-onayla]').length,
+      ok: document.querySelectorAll('#adm-ok-list [data-geri]').length
+    };
+    if (!confirm('TÜM üye kayıtları silinecek:\n\n' +
+        '• Bekleyen: ' + say.bekle + ' kayıt\n' +
+        '• Onaylı: ' + say.ok + ' kayıt\n\n' +
+        'Bu işlem geri alınamaz. Devam edilsin mi?')) return;
     var ikinci = prompt('Onaylamak için SİL yaz:');
     if (!ikinci || ikinci.trim().toUpperCase() !== 'SİL') { toast('İptal edildi'); return; }
 
@@ -1580,7 +1587,12 @@
       if (r.status === 404) { throw new Error('fonksiyon-yok'); }
       return r.json();
     }).then(function (d) {
-      if (d && d.ok) { toast(d.sayisi + ' kayıt silindi'); }
+      if (d && d.ok) {
+        var n = (typeof d.sayisi === 'number') ? d.sayisi : 0;
+        toast(n + ' kayıt silindi');
+        // tarayıcı hafızasındaki kayıtları da temizle
+        try { localStorage.removeItem('ta2iw-registrations'); } catch (e) {}
+      }
       else if (d && d.hata === 'sifre') { toast('Onay şifresi sunucuda farklı'); }
       else { toast('Silinemedi'); }
       return yukle();
