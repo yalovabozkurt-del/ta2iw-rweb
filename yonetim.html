@@ -1302,7 +1302,7 @@
 
     <div class="adm-card">
       <h2>Onaylı üyeler</h2>
-      <p class="sub">Onaylanan üyeler burada listelenir.</p>
+      <p class="sub">Yanlış onay verdiysen <strong>↩ Geri al</strong> ile kaydı tekrar bekleyene çevirebilirsin.</p>
       <div id="adm-ok-list"><p class="adm-empty">Yükleniyor…</p></div>
     </div>
   </section>
@@ -1505,7 +1505,9 @@
         '</div>' +
       '</div>' +
       '<div class="acts">' +
-        (onayli ? '' : '<button class="btn btn-primary" type="button" data-onayla="' + esc(x.callsign) + '">✓ Onayla</button>') +
+        (onayli
+          ? '<button class="btn btn-ghost" type="button" data-geri="' + esc(x.callsign) + '">↩ Geri al</button>'
+          : '<button class="btn btn-primary" type="button" data-onayla="' + esc(x.callsign) + '">✓ Onayla</button>') +
       '</div>' +
     '</div>';
   }
@@ -1577,6 +1579,7 @@
   // Onayla / Geri al
   panel.addEventListener('click', function (e) {
     var a = e.target.closest('[data-onayla]');
+    var g = e.target.closest('[data-geri]');
 
     if (a) {
       var c = a.getAttribute('data-onayla');
@@ -1591,6 +1594,32 @@
       });
     }
 
+
+    if (g) {
+      var c2 = g.getAttribute('data-geri');
+      if (!confirm(c2 + ' çağrı işaretli üyeliği tekrar "bekliyor" durumuna almak istiyor musun?')) return;
+      g.disabled = true; g.textContent = 'Geri alınıyor…';
+      api('rpc/geri_al', {
+        method: 'POST',
+        body: JSON.stringify({ p_callsign: c2, p_sifre: ONAY_SIFRE })
+      }).then(function (r) {
+        if (r.status === 404) { throw new Error('fonksiyon-yok'); }
+        return r.json();
+      }).then(function (d) {
+        if (d && d.ok) { toast(c2 + ' bekleyene alındı'); }
+        else if (d && d.hata === 'sifre') { toast('Onay şifresi sunucuda farklı'); }
+        else if (d && d.hata === 'bulunamadi') { toast(c2 + ' bulunamadı'); }
+        else { toast('Geri alınamadı'); }
+        return yukle();
+      }).catch(function (err) {
+        if (String(err && err.message) === 'fonksiyon-yok') {
+          toast('Sunucuda geri_al fonksiyonu yok — SQL Editor\'de geri-al-kurulum.sql çalıştır');
+        } else {
+          toast('Sunucuya ulaşılamadı');
+        }
+        return yukle();
+      });
+    }
   });
 
   // Oturum açıksa doğrudan panele
