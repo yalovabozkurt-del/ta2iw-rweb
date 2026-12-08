@@ -2884,7 +2884,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     var call = form.querySelector('[name=callsign]').value.trim().toUpperCase().replace(/\s/g, '');
     var email = form.querySelector('[name=email]').value.trim();
     var city = form.querySelector('[name=city]') ? form.querySelector('[name=city]').value.trim() : '';
-    var SB = window.TA2IW_SUPABASE || { url: '', anon: '', table: 'uyelik' };
+    var SB = window.TA2IW_SUPABASE || { url: 'https://yqhvlmdkeosojsnxwcur.supabase.co', anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxaHZsbWRrZW9zb2pzbnh3Y3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDk5NzUsImV4cCI6MjExMjMyNTk3NX0.8ePn30VBg8M-DDP9XAFBKl-ur1kOc1gGY8DDEir_jaE', table: 'uyelik' };
     var key = SB.anon || '';
     var endpoint = (SB.url && SB.anon) ? (SB.url.replace(/\/$/, '') + '/rest/v1/' + SB.table) : (form.getAttribute('data-endpoint') || '');
 
