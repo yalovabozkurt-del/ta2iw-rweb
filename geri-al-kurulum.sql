@@ -16,7 +16,8 @@ begin
     return json_build_object('ok', false, 'hata', 'sifre');
   end if;
 
-  delete from public.uyelik;
+  -- Supabase guvenli mod: WHERE olmadan DELETE reddedilir, bu yuzden id > 0
+  delete from public.uyelik where id > 0;
   get diagnostics adet = row_count;
 
   return json_build_object('ok', true, 'sayisi', adet);
