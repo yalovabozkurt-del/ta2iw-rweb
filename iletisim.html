@@ -1066,6 +1066,8 @@
   .admin-box{margin-top:22px;border:3px solid var(--line);border-radius:10px;background:var(--card);
     box-shadow:4px 4px 0 var(--shadow);padding:18px 20px}
   .admin-box[hidden]{display:none}
+  .admin-sayi{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--brand);color:#fff;font-size:12px;vertical-align:middle}
+  .admin-sayi:empty{display:none}
   .admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
   .admin-head h3{margin:0;font-size:16px}
   .admin-head .btn{width:auto;padding:7px 14px;font-size:13px}
@@ -1381,10 +1383,10 @@
         </div>
         <div class="admin-box" id="admin-box" hidden>
           <div class="admin-head">
-            <h3>Yönetici onay paneli</h3>
+            <h3>Yönetici onay paneli <span id="admin-sayi" class="admin-sayi"></span></h3>
             <button type="button" class="btn btn-ghost" id="admin-lock">Kilitle</button>
           </div>
-          <p class="admin-note">Bu panel yalnızca bu tarayıcıda tutulur. Onaylanan kayıtlar topluluk listesine geçer.</p>
+          <p class="admin-note">Kayıtlar sunucudan (Supabase) gelir. <strong>Onayla</strong> sunucuya da işler; onaylanan çağrı işareti topluluk listesine geçer.</p>
           <div class="admin-list" id="admin-list"></div>
         </div>
 
@@ -3028,6 +3030,9 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
     function render() {
       var r = regs();
+      var sayac = document.getElementById('admin-sayi');
+      var bekleyen = r.filter(function (x) { return x.status !== 'approved'; }).length;
+      if (sayac) { sayac.textContent = bekleyen ? (bekleyen + ' bekliyor') : (r.length ? 'tamamı onaylı' : ''); }
       if (!r.length) {
         list.innerHTML = '<p class="admin-note">Henüz kayıt yok.</p>';
         return;
@@ -3045,7 +3050,15 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       }).join('');
     }
 
-    function open() { box.hidden = false; render(); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    function open() {
+      box.hidden = false;
+      render();
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      box.style.transition = 'box-shadow .35s';
+      var eski = box.style.boxShadow;
+      box.style.boxShadow = '0 0 0 6px var(--brand)';
+      setTimeout(function () { box.style.boxShadow = eski; }, 1400);
+    }
     function close() { box.hidden = true; }
 
     // Gizli açılış: ?onay=1 ya da URL'de #onay
