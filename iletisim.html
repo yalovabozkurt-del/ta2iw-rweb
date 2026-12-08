@@ -2889,18 +2889,47 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       return;
     }
 
-    // 2) Aynı çağrı işareti daha önce kayıtlı mı?
+    // 2) Aynı çağrı işareti daha önce kayıtlı mı? (tarayıcı + sunucu)
     var reg = [];
     try { reg = JSON.parse(localStorage.getItem('ta2iw-registrations') || '[]'); } catch (e) {}
-    var dup = reg.filter(function (r) { return r.callsign === call; })[0];
-    if (dup) {
-      setStep('duplicate', 'bad', 'kayıtlı');
-      note.textContent = call + ' çağrı işareti zaten kayıtlı (' + dup.date + '). Aynı çağrı işaretiyle ikinci kayıt alınmaz.';
-      setStep('review', 'bad', 'atlandı');
-      setStep('message', 'bad', 'atlandı');
-      return;
+
+    function devam() {
+      var dup = reg.filter(function (r) { return r.callsign === call; })[0];
+      if (dup) {
+        setStep('duplicate', 'bad', 'kayıtlı');
+        note.textContent = call + ' çağrı işareti zaten kayıtlı' +
+          (dup.date ? ' (' + dup.date + ')' : '') + '. Aynı çağrı işaretiyle ikinci kayıt alınmaz.';
+        setStep('review', 'bad', 'atlandı');
+        setStep('message', 'bad', 'atlandı');
+        return;
+      }
+      setStep('duplicate', 'ok', 'yeni');
+      gonder();
     }
-    setStep('duplicate', 'ok', 'yeni');
+
+    function sunucudaVar() {
+      if (!endpoint) return Promise.resolve(false);
+      var q = endpoint + '?select=callsign&callsign=ilike.' + encodeURIComponent(call) + '&limit=1';
+      return fetch(q, { headers: { 'apikey': key, 'Authorization': 'Bearer ' + key } })
+        .then(function (r) { return r.ok ? r.json() : []; })
+        .then(function (a) { return Array.isArray(a) && a.length > 0; })
+        .catch(function () { return false; });
+    }
+
+    setStep('duplicate', 'wait', 'kontrol ediliyor');
+    sunucudaVar().then(function (var_mi) {
+      if (var_mi) {
+        // Sunucuda var: tarayıcı kaydını da tazele, kullanıcıya göster
+        setStep('duplicate', 'bad', 'kayıtlı');
+        note.textContent = call + ' çağrı işareti sunucuda zaten kayıtlı. Aynı çağrı işaretiyle ikinci kayıt alınmaz.';
+        setStep('review', 'bad', 'atlandı');
+        setStep('message', 'bad', 'atlandı');
+        return;
+      }
+      devam();
+    });
+
+    function gonder() {
 
     // 3) Yönetici onayı (bağlı servis varsa oradan, yoksa beklemede)
     setStep('review', 'wait', 'bekliyor');
@@ -2987,6 +3016,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     } else {
       finish(false, 'local');
     }
+    } // gonder() sonu
   }
 
   /* Yönetici paneli ayrı sayfaya taşındı: yonetim.html */
