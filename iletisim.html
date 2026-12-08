@@ -3063,6 +3063,18 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       var r = regs();
       if (a) {
         var i = +a.getAttribute('data-approve');
+        // Sunucuya da işle (onayla fonksiyonu) — başarısızsa kullanıcıya söyle
+        (function (kayit) {
+          var S = window.TA2IW_SUPABASE || {};
+          if (!S.url || !S.anon || !kayit || !kayit.callsign) return;
+          fetch(S.url.replace(/\/$/, '') + '/rest/v1/rpc/onayla', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': S.anon, 'Authorization': 'Bearer ' + S.anon },
+            body: JSON.stringify({ p_callsign: kayit.callsign, p_sifre: 'ta2iw-onay-2026' })
+          }).then(function (x) { return x.json(); }).then(function (d) {
+            if (!d || !d.ok) { alert('UYARI: Onay sunucuya yazılamadı (' + ((d && d.hata) || 'bilinmeyen') + '). Yerel listede onaylandı görünüyor ama Supabase\'de güncellenmedi.'); }
+          }).catch(function () { alert('UYARI: Sunucuya ulaşılamadı. Onay yalnızca bu tarayıcıda geçerli.'); });
+        })(r[i]);
         r[i].status = 'approved';
         r[i].approvedAt = new Date().toISOString().slice(0, 10);
         save(r); render();
