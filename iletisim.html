@@ -2979,11 +2979,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'apikey': key, 'Authorization': 'Bearer ' + key, 'Prefer': 'return=representation' },
-        body: JSON.stringify([record])
+        body: JSON.stringify(record)
       }).then(function (r) {
         if (r.status === 409) { return { conflict: true }; }
         if (!r.ok) { throw new Error('HTTP ' + r.status); }
-        return r.json();
+        return r.text().then(function (t) { try { return t ? JSON.parse(t) : null; } catch (e) { return null; } });
       }).then(function (d) {
         if (d && d.conflict) {
           setStep('duplicate', 'bad', 'kayıtlı');
@@ -3010,6 +3010,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     var list = document.getElementById('admin-list');
     var lock = document.getElementById('admin-lock');
     var ONAY_MAIL = 'yalovabozkurt@gmail.com';
+    var PASSWORD = 'ta2iw-onay';
 
     function regs() {
       try { return JSON.parse(localStorage.getItem('ta2iw-registrations') || '[]'); } catch (e) { return []; }
@@ -3126,8 +3127,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
   /* ==== Supabase ayarları ==== */
   var TA2IW_SUPABASE = {
-    url: '',        // örn. https://abcd1234.supabase.co
-    anon: '',       // anon public anahtarı (herkese açık olması normal)
+    url: 'https://yqhvlmdkeosojsnxwcur.supabase.co',
+    anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxaHZsbWRrZW9zb2pzbnh3Y3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDk5NzUsImV4cCI6MjExMjMyNTk3NX0.8ePn30VBg8M-DDP9XAFBKl-ur1kOc1gGY8DDEir_jaE',
     table: 'uyelik'
   };
 </script>
