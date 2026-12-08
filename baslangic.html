@@ -40,44 +40,37 @@
 
 <style>
 
-    /* ==== Tema paletleri ==== */
-  :root{
-    --ink:#141414;--muted:#3d3d3d;--line:#1a1a1a;--bg:#fdf6e3;--soft:#ffffff;
+    /* ==== Tema paletleri (12) ==== */
+    :root{
+    --bg:#fdf6e3;--card:#ffffff;--soft:#ffffff;--ink:#141414;--muted:#3d3d3d;--line:#1a1a1a;
     --brand:#e8332a;--brand-dark:#b81f18;--brand-soft:#ffe3a3;--accent:#f5a623;
-    --card:#ffffff;--head:#ffe3a3;--shadow:#1a1a1a;--stripe1:#ffe3a3;--stripe2:#ffd47a;
-    --radius:10px;
-    --shadow-soft:6px 6px 0 var(--shadow);
+    --head:#ffe3a3;--stripe1:#ffe3a3;--stripe2:#ffd47a;--shadow:#1a1a1a;
+    --radius:10px;--shadow-soft:6px 6px 0 var(--shadow);
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+    /* pastel başlık renkleri (açık temalar) */
+    --h1:#f2a9c4;--h2a:#a8d5e2;--h2b:#b9e4c9;--h2c:#d9c2f0;
+    --h3a:#ffd6a5;--h3b:#c7e9b0;--h4a:#f7c6d9;--h4b:#bcd4f0;--h4c:#e8d5b7;--h4d:#c9e4de;
+    --hout:#141414;
   }
-  body[data-theme="cizgi"]{
-    --ink:#141414;--muted:#3d3d3d;--line:#1a1a1a;--bg:#fdf6e3;--soft:#ffffff;
-    --brand:#e8332a;--brand-dark:#b81f18;--brand-soft:#ffe3a3;--accent:#f5a623;
-    --card:#ffffff;--head:#ffe3a3;--shadow:#1a1a1a;--stripe1:#ffe3a3;--stripe2:#ffd47a;
-  }
-  body[data-theme="murekkep"]{
-    --ink:#f2f2f0;--muted:#a8a8a4;--line:#0b0b0b;--bg:#1a1a1a;--soft:#232323;
-    --brand:#f5f5f5;--brand-dark:#cfcfcf;--brand-soft:#2e2e2e;--accent:#ffd400;
-    --card:#232323;--head:#ffd400;--shadow:#000000;--stripe1:#2b2b2b;--stripe2:#333333;
-  }
-  body[data-theme="gece"]{
-    --ink:#e8f4ff;--muted:#9db4cc;--line:#1c4a6b;--bg:#08111c;--soft:#0f1e2e;
-    --brand:#38e1ff;--brand-dark:#0fb3d6;--brand-soft:#0d2a3d;--accent:#ffd166;
-    --card:#0f1e2e;--head:#0d2a3d;--shadow:#38e1ff;--stripe1:#0d2a3d;--stripe2:#123a52;
-  }
-  body[data-theme="neon"]{
-    --ink:#f6f0ff;--muted:#c3a8e8;--line:#7b2cbf;--bg:#140a24;--soft:#1d0f33;
-    --brand:#ff2e97;--brand-dark:#c9107a;--brand-soft:#2a1046;--accent:#00f0c8;
-    --card:#1d0f33;--head:#2a1046;--shadow:#ff2e97;--stripe1:#2a1046;--stripe2:#3a1660;
-  }
-  body[data-theme="orman"]{
-    --ink:#14261a;--muted:#3d5a46;--line:#12281a;--bg:#eef7e6;--soft:#ffffff;
-    --brand:#1f7a3d;--brand-dark:#145c2b;--brand-soft:#d6f0c8;--accent:#e0a80d;
-    --card:#ffffff;--head:#d6f0c8;--shadow:#12281a;--stripe1:#d6f0c8;--stripe2:#bfe4ac;
-  }
-  body[data-theme="gunbatimi"]{
-    --ink:#2a1220;--muted:#5c3a4a;--line:#3a1526;--bg:#fff2e6;--soft:#ffffff;
-    --brand:#e2571f;--brand-dark:#b23f10;--brand-soft:#ffd9bf;--accent:#8b2fa0;
-    --card:#ffffff;--head:#ffd9bf;--shadow:#3a1526;--stripe1:#ffd9bf;--stripe2:#ffc4a0;
+
+  body[data-theme="cizgi"]{--bg:#fdf6e3;--card:#ffffff;--soft:#ffffff;--ink:#141414;--muted:#3d3d3d;--line:#1a1a1a;--brand:#e8332a;--brand-dark:#b81f18;--brand-soft:#ffe3a3;--accent:#f5a623;--head:#ffe3a3;--stripe1:#ffe3a3;--stripe2:#ffd47a;--shadow:#1a1a1a}
+  body[data-theme="murekkep"]{--bg:#1a1a1a;--card:#232323;--soft:#232323;--ink:#f2f2f0;--muted:#a8a8a4;--line:#0b0b0b;--brand:#ffd400;--brand-dark:#cfcfcf;--brand-soft:#2e2e2e;--accent:#ffd400;--head:#ffd400;--stripe1:#ffd400;--stripe2:#333333;--shadow:#000000}
+  body[data-theme="gece"]{--bg:#08111c;--card:#0f1e2e;--soft:#0f1e2e;--ink:#e8f4ff;--muted:#9db4cc;--line:#1c4a6b;--brand:#38e1ff;--brand-dark:#0fb3d6;--brand-soft:#0d2a3d;--accent:#ffd166;--head:#0d2a3d;--stripe1:#0d2a3d;--stripe2:#123a52;--shadow:#38e1ff}
+  body[data-theme="neon"]{--bg:#140a24;--card:#1d0f33;--soft:#1d0f33;--ink:#f6f0ff;--muted:#c3a8e8;--line:#7b2cbf;--brand:#ff2e97;--brand-dark:#c9107a;--brand-soft:#2a1046;--accent:#00f0c8;--head:#2a1046;--stripe1:#2a1046;--stripe2:#3a1660;--shadow:#ff2e97}
+  body[data-theme="orman"]{--bg:#eef7e6;--card:#ffffff;--soft:#ffffff;--ink:#14261a;--muted:#3d5a46;--line:#12281a;--brand:#1f7a3d;--brand-dark:#145c2b;--brand-soft:#d6f0c8;--accent:#e0a80d;--head:#d6f0c8;--stripe1:#d6f0c8;--stripe2:#bfe4ac;--shadow:#12281a}
+  body[data-theme="gunbatimi"]{--bg:#fff2e6;--card:#ffffff;--soft:#ffffff;--ink:#2a1220;--muted:#5c3a4a;--line:#3a1526;--brand:#e2571f;--brand-dark:#b23f10;--brand-soft:#ffd9bf;--accent:#8b2fa0;--head:#ffd9bf;--stripe1:#ffd9bf;--stripe2:#ffc4a0;--shadow:#3a1526}
+  body[data-theme="okyanus"]{--bg:#eaf6fb;--card:#ffffff;--soft:#ffffff;--ink:#0b2433;--muted:#3a5a70;--line:#0d3b52;--brand:#0077b6;--brand-dark:#005a8c;--brand-soft:#c9e8f7;--accent:#00a8a8;--head:#c9e8f7;--stripe1:#c9e8f7;--stripe2:#b3ddf0;--shadow:#0d3b52}
+  body[data-theme="lavanta"]{--bg:#f6f2ff;--card:#ffffff;--soft:#ffffff;--ink:#241a3d;--muted:#544a70;--line:#2c1f52;--brand:#7c5cd6;--brand-dark:#5c40ad;--brand-soft:#e4d9ff;--accent:#e06cb0;--head:#e4d9ff;--stripe1:#e4d9ff;--stripe2:#d6c8f7;--shadow:#2c1f52}
+  body[data-theme="kagit"]{--bg:#f7f7f4;--card:#ffffff;--soft:#ffffff;--ink:#1c1c1c;--muted:#5a5a5a;--line:#2b2b2b;--brand:#2b2b2b;--brand-dark:#000000;--brand-soft:#e8e8e2;--accent:#b07d2b;--head:#e8e8e2;--stripe1:#e8e8e2;--stripe2:#dcdcd4;--shadow:#2b2b2b}
+  body[data-theme="terminal"]{--bg:#04120a;--card:#0a1f12;--soft:#0a1f12;--ink:#d8ffe8;--muted:#7fd6a5;--line:#12663a;--brand:#00ff88;--brand-dark:#00c46a;--brand-soft:#0c2a19;--accent:#7dffc4;--head:#0c2a19;--stripe1:#0c2a19;--stripe2:#0f3520;--shadow:#00ff88}
+  body[data-theme="kagitkoyu"]{--bg:#151515;--card:#1f1f1f;--soft:#1f1f1f;--ink:#efe8d8;--muted:#b0a894;--line:#3a3a3a;--brand:#c9a227;--brand-dark:#a8871c;--brand-soft:#2a2620;--accent:#d8b45c;--head:#2a2620;--stripe1:#2a2620;--stripe2:#2f2b24;--shadow:#000000}
+  body[data-theme="pembe"]{--bg:#fff0f5;--card:#ffffff;--soft:#ffffff;--ink:#3a1226;--muted:#6d4356;--line:#4a1b30;--brand:#e05c8a;--brand-dark:#b83f6b;--brand-soft:#ffd6e5;--accent:#8e5cd9;--head:#ffd6e5;--stripe1:#ffd6e5;--stripe2:#ffc2d8;--shadow:#4a1b30}
+  /* Koyu temalarda başlık renkleri daha parlak, kontur siyah */
+  body[data-theme="murekkep"],body[data-theme="gece"],body[data-theme="neon"],
+  body[data-theme="terminal"],body[data-theme="kagitkoyu"]{
+    --h1:#ffc9de;--h2a:#a8e6f0;--h2b:#bdf0d0;--h2c:#e0c8ff;
+    --h3a:#ffe0b3;--h3b:#d4f0a8;--h4a:#ffd1e3;--h4b:#c8dcff;--h4c:#f0dfb8;--h4d:#c4ece4;
+    --hout:#000000;
   }
 
   *{box-sizing:border-box}
@@ -930,12 +923,18 @@
   .theme-menu button:hover{background:var(--brand-soft);color:var(--ink)}
   .theme-menu button[aria-current="true"]{background:var(--head);outline:2px solid var(--line)}
   .sw{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:inline-block}
-  .sw-cizgi{background:linear-gradient(135deg,#fdf6e3 50%,#e8332a 50%)}
-  .sw-murekkep{background:linear-gradient(135deg,#1a1a1a 50%,#ffd400 50%)}
-  .sw-gece{background:linear-gradient(135deg,#08111c 50%,#38e1ff 50%)}
-  .sw-neon{background:linear-gradient(135deg,#140a24 50%,#ff2e97 50%)}
-  .sw-orman{background:linear-gradient(135deg,#eef7e6 50%,#1f7a3d 50%)}
-  .sw-gunbatimi{background:linear-gradient(135deg,#fff2e6 50%,#e2571f 50%)}
+  .sw-cizgi{background:linear-gradient(135deg,#e8332a 50%,#1a1a1a 50%)}
+  .sw-murekkep{background:linear-gradient(135deg,#ffd400 50%,#0b0b0b 50%)}
+  .sw-gece{background:linear-gradient(135deg,#38e1ff 50%,#1c4a6b 50%)}
+  .sw-neon{background:linear-gradient(135deg,#ff2e97 50%,#7b2cbf 50%)}
+  .sw-orman{background:linear-gradient(135deg,#1f7a3d 50%,#12281a 50%)}
+  .sw-gunbatimi{background:linear-gradient(135deg,#e2571f 50%,#3a1526 50%)}
+  .sw-okyanus{background:linear-gradient(135deg,#0077b6 50%,#0d3b52 50%)}
+  .sw-lavanta{background:linear-gradient(135deg,#7c5cd6 50%,#2c1f52 50%)}
+  .sw-kagit{background:linear-gradient(135deg,#2b2b2b 50%,#2b2b2b 50%)}
+  .sw-terminal{background:linear-gradient(135deg,#00ff88 50%,#12663a 50%)}
+  .sw-kagitkoyu{background:linear-gradient(135deg,#c9a227 50%,#3a3a3a 50%)}
+  .sw-pembe{background:linear-gradient(135deg,#e05c8a 50%,#4a1b30 50%)}
 
   /* ==== Kartlar: tema değişkenlerine bağla ==== */
   .card,.sale-card,.table-wrap,.callout,.note,.signal-card,.mini-stat,.glossary,.qsl-builder,
@@ -1039,61 +1038,6 @@
   body[data-theme="murekkep"] a.card *,body[data-theme="gece"] a.card *,
   body[data-theme="neon"] a.card *{color:var(--ink) !important}
 
-  /* ==== Pastel başlık renkleri ==== */
-  body{--h1:#f2a9c4;--h2a:#a8d5e2;--h2b:#b9e4c9;--h2c:#d9c2f0;--h3a:#ffd6a5;--h3b:#c7e9b0;
-    --h4a:#f7c6d9;--h4b:#bcd4f0;--h4c:#e8d5b7;--h4d:#c9e4de}
-  body[data-theme="murekkep"]{--h1:#f2a9c4;--h2a:#a8d5e2;--h2b:#b9e4c9;--h2c:#d9c2f0;--h3a:#ffd6a5;--h3b:#c7e9b0;
-    --h4a:#f7c6d9;--h4b:#bcd4f0;--h4c:#e8d5b7;--h4d:#c9e4de}
-  body[data-theme="gece"]{--h1:#ffc9de;--h2a:#a8e6f0;--h2b:#bdf0d0;--h2c:#e0c8ff;--h3a:#ffe0b3;--h3b:#d4f0a8;
-    --h4a:#ffd1e3;--h4b:#c8dcff;--h4c:#f0dfb8;--h4d:#c4ece4}
-  body[data-theme="neon"]{--h1:#ffb3d9;--h2a:#a8e8f5;--h2b:#c0f5c8;--h2c:#e6c4ff;--h3a:#ffd9a8;--h3b:#d8f5a8;
-    --h4a:#ffc4e0;--h4b:#bcd4ff;--h4c:#f0dcb0;--h4d:#bff0e6}
-
-  h1,h2,h3,h4{font-family:inherit}
-  h1,.page-head h1,.hero h1{color:var(--h1) !important;
-    text-shadow:2px 2px 0 #141414,-2px 2px 0 #141414,2px -2px 0 #141414,-2px -2px 0 #141414,4px 4px 0 #14141466 !important}
-  body[data-theme="murekkep"] h1,body[data-theme="murekkep"] .page-head h1,body[data-theme="murekkep"] .hero h1,
-  body[data-theme="gece"] h1,body[data-theme="gece"] .page-head h1,body[data-theme="gece"] .hero h1,
-  body[data-theme="neon"] h1,body[data-theme="neon"] .page-head h1,body[data-theme="neon"] .hero h1{
-    text-shadow:2px 2px 0 #0a0a0a,4px 4px 0 rgba(0,0,0,.55) !important}
-
-  /* H2'ler sırayla üç pastel renk */
-  h2,.section-head h2,.page-head h2{color:var(--h2a) !important;
-    text-shadow:1.5px 1.5px 0 #141414,-1.5px 1.5px 0 #141414,1.5px -1.5px 0 #141414,-1.5px -1.5px 0 #141414 !important}
-  section:nth-of-type(3n+2) h2,section:nth-of-type(3n+2) .section-head h2{color:var(--h2b) !important}
-  section:nth-of-type(3n) h2,section:nth-of-type(3n) .section-head h2{color:var(--h2c) !important}
-  .cards>a:nth-child(3n+1) h2,.cards>a:nth-child(3n+1) h3{color:var(--h2a) !important}
-  .cards>a:nth-child(3n+2) h2,.cards>a:nth-child(3n+2) h3{color:var(--h2b) !important}
-  .cards>a:nth-child(3n) h2,.cards>a:nth-child(3n) h3{color:var(--h2c) !important}
-
-  /* H3'ler iki pastel renk arasında dönüşümlü */
-  h3,.card h3,.sale-card h3,.section-head h3{color:var(--h3a) !important;
-    text-shadow:1.2px 1.2px 0 #141414,-1.2px 1.2px 0 #141414,1.2px -1.2px 0 #141414,-1.2px -1.2px 0 #141414 !important}
-  .card:nth-of-type(even) h3,.cards>a:nth-child(even) h3,.brand-grid>div:nth-child(even) h3,
-  .tool-grid>div:nth-child(even) h3,.tip-grid>div:nth-child(even) h3,.role-grid>div:nth-child(even) h3{color:var(--h3b) !important}
-
-  /* H4'ler dört pastel renk */
-  h4,footer h4,.card h4,.foot-grid h4{color:var(--h4a) !important;
-    text-shadow:1px 1px 0 #141414,-1px 1px 0 #141414,1px -1px 0 #141414,-1px -1px 0 #141414 !important}
-  .foot-grid>div:nth-child(2) h4,.cards>a:nth-child(2) h4{color:var(--h4b) !important}
-  .foot-grid>div:nth-child(3) h4,.cards>a:nth-child(3) h4{color:var(--h4c) !important}
-  .foot-grid>div:nth-child(4) h4,.cards>a:nth-child(4) h4{color:var(--h4d) !important}
-
-  /* Koyu temalarda çerçeve siyah yerine koyu gri */
-  body[data-theme="murekkep"] h1,body[data-theme="murekkep"] h2,body[data-theme="murekkep"] h3,body[data-theme="murekkep"] h4{
-    text-shadow:1.5px 1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px -1.5px 0 #000 !important}
-  body[data-theme="gece"] h1,body[data-theme="gece"] h2,body[data-theme="gece"] h3,body[data-theme="gece"] h4{
-    text-shadow:1.5px 1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px -1.5px 0 #000 !important}
-  body[data-theme="neon"] h1,body[data-theme="neon"] h2,body[data-theme="neon"] h3,body[data-theme="neon"] h4{
-    text-shadow:1.5px 1.5px 0 #000,-1.5px 1.5px 0 #000,1.5px -1.5px 0 #000,-1.5px -1.5px 0 #000 !important}
-
-  /* Bölüm başlığı altındaki çizgi pastel kalsın */
-  .section-head h2{border-bottom-color:var(--line) !important}
-
-  /* Renkli başlıklarda okunabilirlik için gövde metni nötr kalsın */
-  .card p,.card li,.sale-card p,.sale-card li,.lead,.sub{color:var(--muted) !important}
-  .card b,.card strong,.sale-card b,.sale-card strong{color:var(--ink) !important}
-
   /* ==== Reklam alanları ==== */
   .ad-slot{margin:34px auto;max-width:1120px;padding:0 22px}
   .ad-inner{border:3px dashed var(--line);border-radius:10px;background:var(--soft);
@@ -1113,6 +1057,98 @@
     .ad-text{flex:1 1 100%;font-size:13.5px}
     .ad-cta{flex:1 1 100%}
   }
+
+  /* ==== Tüm yüzeyler tema değişkenlerine bağlı ==== */
+  html{background:var(--bg) !important}
+  body{background:var(--bg) !important;color:var(--ink) !important;
+    background-image:radial-gradient(color-mix(in srgb, var(--ink) 8%, transparent) 1.5px, transparent 1.5px);
+    background-size:14px 14px}
+  header,.nav{background:var(--card) !important;border-bottom:3px solid var(--line) !important}
+  .mobile-menu{background:var(--card) !important;border-bottom:3px solid var(--line) !important}
+  .mobile-menu a{color:var(--ink) !important;border-bottom:2px dashed var(--line) !important}
+  .mobile-menu a:hover{color:var(--brand) !important}
+  .nav-links a{color:var(--ink) !important}
+  .nav-links a:hover,.nav-links a.active{color:var(--brand) !important}
+  .nav-links a.active{box-shadow:inset 0 -4px 0 var(--brand)}
+  .icon-btn{background:var(--card) !important;color:var(--ink) !important;border-color:var(--line) !important}
+  .search-bar,.search-inner{background:var(--card) !important}
+  .search-bar input{background:var(--card) !important;color:var(--ink) !important}
+  .search-results,.search-results a{background:var(--card) !important;color:var(--ink) !important}
+  .page-head{background:repeating-linear-gradient(45deg,var(--stripe1),var(--stripe1) 18px,var(--stripe2) 18px,var(--stripe2) 36px) !important;
+    border-bottom:3px solid var(--line) !important;color:var(--ink) !important}
+  .section-head h2{border-bottom-color:var(--line) !important}
+  .lead,.sub,.card p,.sale-card p,.page-head p,.page-head .lead{color:var(--muted) !important}
+  .card,.sale-card,.table-wrap,.callout,.note,.signal-card,.mini-stat,.glossary,.qsl-builder,
+  .exam-grid>div,.tool-grid>div,.tip-grid>div,.brand-grid>div,.role-grid>div,.tg-grid>div,
+  .freq-cols>div,.steps>div,.video-grid>div,.soft-tools>div,.cal-grid>div,.blog-grid>div,
+  .emergency-grid>div,.ant-grid>div,.xlx-grid>div,.q-grid>div,.reg-grid>div,.contact-grid>div,
+  .hero-grid>div,.morse-layout>div,.embed-tool,.ant-card,.legal,.thumb{
+    background:var(--card) !important;color:var(--ink) !important;
+    border-color:var(--line) !important}
+  .callout,.note{background:var(--brand-soft) !important;border-left-color:var(--accent) !important}
+  .callout b,.note b{color:var(--brand-dark) !important}
+  body[data-theme="murekkep"] .callout b,body[data-theme="murekkep"] .note b,
+  body[data-theme="gece"] .callout b,body[data-theme="gece"] .note b,
+  body[data-theme="neon"] .callout b,body[data-theme="neon"] .note b,
+  body[data-theme="terminal"] .callout b,body[data-theme="terminal"] .note b,
+  body[data-theme="kagitkoyu"] .callout b,body[data-theme="kagitkoyu"] .note b{color:var(--accent) !important}
+  .signal-card h3{color:var(--ink) !important}
+  .signal-card .sub,.call-label{color:var(--muted) !important}
+  .call{color:var(--brand) !important}
+  .mini-stat{background:var(--soft) !important;border:3px solid var(--line) !important}
+  .mini-stat b{color:var(--ink) !important}
+  .mini-stat span{color:var(--muted) !important}
+  .mini-spec li{background:var(--soft) !important;color:var(--ink) !important;border:1.5px solid var(--line) !important}
+  .badge{background:var(--head) !important;color:var(--ink) !important;border-color:var(--line) !important}
+  .badge.warn{background:var(--brand-soft) !important;color:var(--ink) !important}
+  code,.mono,.xlx-head h3,td.band,.morse-table .m{background:var(--head);color:var(--ink) !important;border-color:var(--line)}
+  .xlx-head h3{background:transparent !important}
+  .eyebrow{color:var(--brand) !important}
+  a.link,.card a:not(.btn),.sale-card a:not(.btn),.table-wrap a,td a{color:var(--brand) !important}
+  a.card{color:var(--ink) !important}
+  a.card *{color:var(--ink) !important}
+  a.card .link,a.card .sub{color:var(--brand) !important}
+  table{border-color:var(--line) !important}
+  th{background:var(--head) !important;color:var(--ink) !important;border-bottom-color:var(--line) !important}
+  td{color:var(--ink) !important;border-bottom-color:var(--line) !important}
+  tr:nth-child(even) td{background:var(--soft) !important}
+  input,select,textarea{background:var(--card) !important;color:var(--ink) !important;border-color:var(--line) !important}
+  input::placeholder,textarea::placeholder{color:var(--muted) !important}
+  .field label{color:var(--muted) !important}
+  .req{color:var(--brand) !important}
+  .field.invalid input,.field.invalid textarea{border-color:var(--brand) !important}
+  footer{background:var(--card) !important;color:var(--muted) !important;border-top-color:var(--line) !important}
+  footer p,footer a,footer li,.legal,.legal span{color:var(--muted) !important}
+  footer h4,footer .logo,.legal strong{color:var(--ink) !important}
+  footer a:hover{color:var(--brand) !important}
+  .foot-bottom{border-top-color:var(--line) !important;color:var(--muted) !important}
+  .ad-inner{background:var(--soft) !important;border-color:var(--line) !important}
+  .ad-tag{background:var(--head) !important;color:var(--ink) !important;border-color:var(--line) !important}
+  .ad-text{color:var(--muted) !important}
+  .ad-cta{color:var(--brand) !important}
+  ::selection{background:var(--head);color:var(--ink)}
+
+  /* ==== Başlık renkleri ==== */
+  h1,.page-head h1,.hero h1{color:var(--h1) !important;
+    text-shadow:2px 2px 0 var(--hout),-2px 2px 0 var(--hout),2px -2px 0 var(--hout),-2px -2px 0 var(--hout) !important}
+  h2,.section-head h2,.page-head h2{color:var(--h2a) !important;
+    text-shadow:1.5px 1.5px 0 var(--hout),-1.5px 1.5px 0 var(--hout),1.5px -1.5px 0 var(--hout),-1.5px -1.5px 0 var(--hout) !important}
+  section:nth-of-type(3n+2) h2,section:nth-of-type(3n+2) .section-head h2{color:var(--h2b) !important}
+  section:nth-of-type(3n) h2,section:nth-of-type(3n) .section-head h2{color:var(--h2c) !important}
+  .cards>a:nth-child(3n+1) h2,.cards>a:nth-child(3n+1) h3{color:var(--h2a) !important}
+  .cards>a:nth-child(3n+2) h2,.cards>a:nth-child(3n+2) h3{color:var(--h2b) !important}
+  .cards>a:nth-child(3n) h2,.cards>a:nth-child(3n) h3{color:var(--h2c) !important}
+  h3,.card h3,.sale-card h3,.section-head h3{color:var(--h3a) !important;
+    text-shadow:1.2px 1.2px 0 var(--hout),-1.2px 1.2px 0 var(--hout),1.2px -1.2px 0 var(--hout),-1.2px -1.2px 0 var(--hout) !important}
+  .card:nth-of-type(even) h3,.cards>a:nth-child(even) h3,.brand-grid>div:nth-child(even) h3,
+  .tool-grid>div:nth-child(even) h3,.tip-grid>div:nth-child(even) h3,.role-grid>div:nth-child(even) h3{color:var(--h3b) !important}
+  h4,footer h4,.card h4,.foot-grid h4{color:var(--h4a) !important;
+    text-shadow:1px 1px 0 var(--hout),-1px 1px 0 var(--hout),1px -1px 0 var(--hout),-1px -1px 0 var(--hout) !important}
+  .foot-grid>div:nth-child(2) h4,.cards>a:nth-child(2) h4{color:var(--h4b) !important}
+  .foot-grid>div:nth-child(3) h4,.cards>a:nth-child(3) h4{color:var(--h4c) !important}
+  .foot-grid>div:nth-child(4) h4,.cards>a:nth-child(4) h4{color:var(--h4d) !important}
+  .card b,.card strong,.sale-card b,.sale-card strong{color:var(--ink) !important}
+  .ad-mail{color:var(--brand);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
 </style>
 
 <script id="ta2iw-theme-early">(function(){try{var t=localStorage.getItem("ta2iw-theme");document.documentElement.setAttribute("data-theme",t||"cizgi");}catch(e){}})();</script>
@@ -1150,7 +1186,20 @@
 
     <div class="nav-right">
 
-      <div class="theme-wrap"><button class="icon-btn" id="theme-toggle" type="button" aria-label="Tema seç" aria-expanded="false" title="Tema seç">🎨</button><div class="theme-menu" id="theme-menu" role="menu"><button type="button" data-theme-set="cizgi" role="menuitem"><span class="sw sw-cizgi"></span>Çizgi roman</button><button type="button" data-theme-set="murekkep" role="menuitem"><span class="sw sw-murekkep"></span>Mürekkep (koyu)</button><button type="button" data-theme-set="gece" role="menuitem"><span class="sw sw-gece"></span>Gece mavisi</button><button type="button" data-theme-set="neon" role="menuitem"><span class="sw sw-neon"></span>Neon mor</button><button type="button" data-theme-set="orman" role="menuitem"><span class="sw sw-orman"></span>Orman</button><button type="button" data-theme-set="gunbatimi" role="menuitem"><span class="sw sw-gunbatimi"></span>Gün batımı</button></div></div>
+      <div class="theme-wrap"><button class="icon-btn" id="theme-toggle" type="button" aria-label="Tema seç" aria-expanded="false" title="Tema seç">🎨</button><div class="theme-menu" id="theme-menu" role="menu">
+            <button type="button" data-theme-set="cizgi" role="menuitem"><span class="sw sw-cizgi"></span>Çizgi roman</button>
+            <button type="button" data-theme-set="murekkep" role="menuitem"><span class="sw sw-murekkep"></span>Mürekkep</button>
+            <button type="button" data-theme-set="gece" role="menuitem"><span class="sw sw-gece"></span>Gece mavisi</button>
+            <button type="button" data-theme-set="neon" role="menuitem"><span class="sw sw-neon"></span>Neon mor</button>
+            <button type="button" data-theme-set="orman" role="menuitem"><span class="sw sw-orman"></span>Orman</button>
+            <button type="button" data-theme-set="gunbatimi" role="menuitem"><span class="sw sw-gunbatimi"></span>Gün batımı</button>
+            <button type="button" data-theme-set="okyanus" role="menuitem"><span class="sw sw-okyanus"></span>Okyanus</button>
+            <button type="button" data-theme-set="lavanta" role="menuitem"><span class="sw sw-lavanta"></span>Lavanta</button>
+            <button type="button" data-theme-set="kagit" role="menuitem"><span class="sw sw-kagit"></span>Kağıt (sade)</button>
+            <button type="button" data-theme-set="terminal" role="menuitem"><span class="sw sw-terminal"></span>Terminal</button>
+            <button type="button" data-theme-set="kagitkoyu" role="menuitem"><span class="sw sw-kagitkoyu"></span>Gece kağıdı</button>
+            <button type="button" data-theme-set="pembe" role="menuitem"><span class="sw sw-pembe"></span>Pembe şeker</button>
+          </div></div>
 <button class="icon-btn" id="search-toggle" type="button" aria-label="Ara" title="Sitede ara">🔍</button>
 
       
@@ -1246,8 +1295,8 @@
     <div class="ad-inner">
       <span class="ad-tag">Üst reklam alanı</span>
       <p class="ad-text">Bu alan reklam için ayrıldı. Amatör telsizcilikle ilgili bir ürün, ekipman mağazası
-        veya kulüp duyurusu burada yer alabilir.</p>
-      <a class="ad-cta" href="iletisim.html#kayit">Reklam vermek için yaz →</a>
+        veya kulüp duyurusu burada yer alabilir. İletişim: <a class="ad-mail" href="mailto:yalovabozkurt@gmail.com">yalovabozkurt@gmail.com</a></p>
+      <a class="ad-cta" href="mailto:yalovabozkurt@gmail.com?subject=TA2IW%20reklam">Reklam vermek için yaz →</a>
     </div>
   </aside>
 
@@ -1263,8 +1312,8 @@
     <div class="ad-inner">
       <span class="ad-tag">İçerik arası reklam alanı</span>
       <p class="ad-text">Bu alan reklam için ayrıldı. Amatör telsizcilikle ilgili bir ürün, ekipman mağazası
-        veya kulüp duyurusu burada yer alabilir.</p>
-      <a class="ad-cta" href="iletisim.html#kayit">Reklam vermek için yaz →</a>
+        veya kulüp duyurusu burada yer alabilir. İletişim: <a class="ad-mail" href="mailto:yalovabozkurt@gmail.com">yalovabozkurt@gmail.com</a></p>
+      <a class="ad-cta" href="mailto:yalovabozkurt@gmail.com?subject=TA2IW%20reklam">Reklam vermek için yaz →</a>
     </div>
   </aside>
 <section id="nedir">
@@ -1727,10 +1776,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   var KEY = 'ta2iw-theme';
   var btn = document.getElementById('theme-toggle');
   var menu = document.getElementById('theme-menu');
-  var list = ['cizgi','murekkep','gece','neon','orman','gunbatimi'];
+  var list = ['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];
   function apply(t) {
     if (list.indexOf(t) < 0) t = 'cizgi';
     document.body.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-theme', t);
     document.body.classList.remove('light');
     if (menu) {
       var items = menu.querySelectorAll('[data-theme-set]');
@@ -1751,9 +1801,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     menu.addEventListener('click', function (e) {
       var b = e.target.closest ? e.target.closest('[data-theme-set]') : null;
       if (!b) return;
-      var t = b.getAttribute('data-theme-set');
-      apply(t);
-      try { localStorage.setItem(KEY, t); } catch (e) {}
+      apply(b.getAttribute('data-theme-set'));
+      try { localStorage.setItem(KEY, b.getAttribute('data-theme-set')); } catch (e) {}
       menu.classList.remove('open');
       btn.setAttribute('aria-expanded', 'false');
     });
