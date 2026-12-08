@@ -2861,8 +2861,9 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     var email = form.querySelector('[name=email]').value.trim();
     var city = form.querySelector('[name=city]') ? form.querySelector('[name=city]').value.trim() : '';
     var SB = window.TA2IW_SUPABASE || { url: 'https://yqhvlmdkeosojsnxwcur.supabase.co', anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxaHZsbWRrZW9zb2pzbnh3Y3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDk5NzUsImV4cCI6MjExMjMyNTk3NX0.8ePn30VBg8M-DDP9XAFBKl-ur1kOc1gGY8DDEir_jaE', table: 'uyelik' };
-    var key = SB.anon || '';
-    var endpoint = (SB.url && SB.anon) ? (SB.url.replace(/\/$/, '') + '/rest/v1/' + SB.table) : (form.getAttribute('data-endpoint') || '');
+    var key = (SB.anon || '').trim();
+    var sbUrl = (SB.url || '').trim().replace(/\/$/, '');
+    var endpoint = (sbUrl && key) ? (sbUrl + '/rest/v1/' + (SB.table || 'uyelik')) : (form.getAttribute('data-endpoint') || '');
 
     function setStep(key, state, text) {
       var li = box.querySelector('[data-step="' + key + '"]');
@@ -2958,7 +2959,13 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
         body: JSON.stringify({ name: record.name, callsign: record.callsign, email: record.email, city: record.city, status: 'pending' })
       }).then(function (r) {
         if (r.status === 409) { return { conflict: true }; }
-        if (!r.ok) { throw new Error('HTTP ' + r.status); }
+        if (!r.ok) {
+          return r.text().then(function (t) {
+            var det = '';
+            try { det = (JSON.parse(t) || {}).message || ''; } catch (e) { det = t || ''; }
+            throw new Error('HTTP ' + r.status + (det ? ' — ' + det : ''));
+          });
+        }
         return r.text().then(function (t) { try { return t ? JSON.parse(t) : null; } catch (e) { return null; } });
       }).then(function (d) {
         if (d && d.conflict) {
@@ -2969,8 +2976,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
           return;
         }
         finish(false, 'supabase');
-      }).catch(function () {
-        note.textContent = 'Sunucuya ulaşılamadı. Kaydınız bu tarayıcıda tutuldu; daha sonra tekrar deneyin.';
+      }).catch(function (err) {
+        var m = String((err && err.message) || '');
+        note.innerHTML = 'Sunucuya ulaşılamadı. Kaydınız bu tarayıcıda tutuldu; daha sonra tekrar deneyin.' +
+          (m ? '<br><small style="opacity:.75">Teknik ayrıntı: ' + m.replace(/</g, '&lt;') + '</small>' : '');
+        try { console.error('[TA2IW kayit]', err); } catch (e) {}
         finish(false, 'offline');
       });
     } else {
