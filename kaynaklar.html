@@ -1038,119 +1038,6 @@
   body[data-theme="murekkep"] a.card *,body[data-theme="gece"] a.card *,
   body[data-theme="neon"] a.card *{color:var(--ink) !important}
 
-  /* ==== Reklam alanları ==== */
-  .ad-slot{margin:34px auto;max-width:1120px;padding:0 22px}
-  .ad-inner{border:3px dashed var(--line);border-radius:10px;background:var(--soft);
-    box-shadow:4px 4px 0 var(--shadow);padding:20px 22px;display:flex;flex-wrap:wrap;
-    align-items:center;gap:8px 18px;position:relative}
-  .ad-tag{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
-    background:var(--head);color:var(--ink);border:2px solid var(--line);border-radius:6px;
-    padding:3px 8px;flex:0 0 auto}
-  .ad-text{margin:0;flex:1 1 320px;font-size:14px;color:var(--muted)}
-  .ad-cta{font-weight:800;font-size:14px;color:var(--brand);text-decoration:underline;
-    text-decoration-thickness:2px;text-underline-offset:3px;flex:0 0 auto}
-  .ad-cta:hover{color:var(--brand-dark)}
-  .ad-slot--mid .ad-inner{border-style:solid;background:var(--card)}
-  @media (max-width:620px){
-    .ad-slot{padding:0 16px;margin:26px auto}
-    .ad-inner{padding:16px;box-shadow:3px 3px 0 var(--shadow)}
-    .ad-text{flex:1 1 100%;font-size:13.5px}
-    .ad-cta{flex:1 1 100%}
-  }
-
-  /* ==== Tüm yüzeyler tema değişkenlerine bağlı ==== */
-  html{background:var(--bg) !important;color-scheme:light}
-  html[data-theme="murekkep"],html[data-theme="gece"],html[data-theme="neon"],html[data-theme="terminal"],html[data-theme="kagitkoyu"]{background:#141414 !important}
-  body{background:var(--bg) !important;color:var(--ink) !important;
-    background-image:radial-gradient(color-mix(in srgb, var(--ink) 8%, transparent) 1.5px, transparent 1.5px);
-    background-size:14px 14px}
-  header,.nav{background:var(--card) !important;border-bottom:3px solid var(--line) !important}
-  .mobile-menu{background:var(--card) !important;border-bottom:3px solid var(--line) !important}
-  .mobile-menu a{color:var(--ink) !important;border-bottom:2px dashed var(--line) !important}
-  .mobile-menu a:hover{color:var(--brand) !important}
-  .nav-links a{color:var(--ink) !important}
-  .nav-links a:hover,.nav-links a.active{color:var(--brand) !important}
-  .nav-links a.active{box-shadow:inset 0 -4px 0 var(--brand)}
-  .icon-btn{background:var(--card) !important;color:var(--ink) !important;border-color:var(--line) !important}
-  .search-bar,.search-inner{background:var(--card) !important}
-  .search-bar input{background:var(--card) !important;color:var(--ink) !important}
-  .search-results,.search-results a{background:var(--card) !important;color:var(--ink) !important}
-  .page-head{background:repeating-linear-gradient(45deg,var(--stripe1),var(--stripe1) 18px,var(--stripe2) 18px,var(--stripe2) 36px) !important;
-    border-bottom:3px solid var(--line) !important;color:var(--ink) !important}
-  .section-head h2{border-bottom-color:var(--line) !important}
-  .lead,.sub,.card p,.sale-card p,.page-head p,.page-head .lead{color:var(--muted) !important}
-  .card,.sale-card,.table-wrap,.callout,.note,.signal-card,.mini-stat,.glossary,.qsl-builder,
-  .exam-grid>div,.tool-grid>div,.tip-grid>div,.brand-grid>div,.role-grid>div,.tg-grid>div,
-  .freq-cols>div,.steps>div,.video-grid>div,.soft-tools>div,.cal-grid>div,.blog-grid>div,
-  .emergency-grid>div,.ant-grid>div,.xlx-grid>div,.q-grid>div,.reg-grid>div,.contact-grid>div,
-  .hero-grid>div,.morse-layout>div,.embed-tool,.ant-card,.legal,.thumb{
-    background:var(--card) !important;color:var(--ink) !important;
-    border-color:var(--line) !important}
-  .callout,.note{background:var(--brand-soft) !important;border-left-color:var(--accent) !important}
-  .callout b,.note b{color:var(--brand-dark) !important}
-  body[data-theme="murekkep"] .callout b,body[data-theme="murekkep"] .note b,
-  body[data-theme="gece"] .callout b,body[data-theme="gece"] .note b,
-  body[data-theme="neon"] .callout b,body[data-theme="neon"] .note b,
-  body[data-theme="terminal"] .callout b,body[data-theme="terminal"] .note b,
-  body[data-theme="kagitkoyu"] .callout b,body[data-theme="kagitkoyu"] .note b{color:var(--accent) !important}
-  .signal-card h3{color:var(--ink) !important}
-  .signal-card .sub,.call-label{color:var(--muted) !important}
-  .call{color:var(--brand) !important}
-  .mini-stat{background:var(--soft) !important;border:3px solid var(--line) !important}
-  .mini-stat b{color:var(--ink) !important}
-  .mini-stat span{color:var(--muted) !important}
-  .mini-spec li{background:var(--soft) !important;color:var(--ink) !important;border:1.5px solid var(--line) !important}
-  .badge{background:var(--head) !important;color:var(--ink) !important;border-color:var(--line) !important}
-  .badge.warn{background:var(--brand-soft) !important;color:var(--ink) !important}
-  code,.mono,.xlx-head h3,td.band,.morse-table .m{background:var(--head);color:var(--ink) !important;border-color:var(--line)}
-  .xlx-head h3{background:transparent !important}
-  .eyebrow{color:var(--brand) !important}
-  a.link,.card a:not(.btn),.sale-card a:not(.btn),.table-wrap a,td a{color:var(--brand) !important}
-  a.card{color:var(--ink) !important}
-  a.card *{color:var(--ink) !important}
-  a.card .link,a.card .sub{color:var(--brand) !important}
-  table{border-color:var(--line) !important}
-  th{background:var(--head) !important;color:var(--ink) !important;border-bottom-color:var(--line) !important}
-  td{color:var(--ink) !important;border-bottom-color:var(--line) !important}
-  tr:nth-child(even) td{background:var(--soft) !important}
-  input,select,textarea{background:var(--card) !important;color:var(--ink) !important;border-color:var(--line) !important}
-  input::placeholder,textarea::placeholder{color:var(--muted) !important}
-  .field label{color:var(--muted) !important}
-  .req{color:var(--brand) !important}
-  .field.invalid input,.field.invalid textarea{border-color:var(--brand) !important}
-  footer{background:var(--card) !important;color:var(--muted) !important;border-top-color:var(--line) !important}
-  footer p,footer a,footer li,.legal,.legal span{color:var(--muted) !important}
-  footer h4,footer .logo,.legal strong{color:var(--ink) !important}
-  footer a:hover{color:var(--brand) !important}
-  .foot-bottom{border-top-color:var(--line) !important;color:var(--muted) !important}
-  .ad-inner{background:var(--soft) !important;border-color:var(--line) !important}
-  .ad-tag{background:var(--head) !important;color:var(--ink) !important;border-color:var(--line) !important}
-  .ad-text{color:var(--muted) !important}
-  .ad-cta{color:var(--brand) !important}
-  ::selection{background:var(--head);color:var(--ink)}
-
-  /* ==== Başlık renkleri ==== */
-  h1,.page-head h1,.hero h1{color:var(--h1) !important;
-    text-shadow:2px 2px 0 var(--hout),-2px 2px 0 var(--hout),2px -2px 0 var(--hout),-2px -2px 0 var(--hout) !important}
-  h2,.section-head h2,.page-head h2{color:var(--h2a) !important;
-    text-shadow:1.5px 1.5px 0 var(--hout),-1.5px 1.5px 0 var(--hout),1.5px -1.5px 0 var(--hout),-1.5px -1.5px 0 var(--hout) !important}
-  section:nth-of-type(3n+2) h2,section:nth-of-type(3n+2) .section-head h2{color:var(--h2b) !important}
-  section:nth-of-type(3n) h2,section:nth-of-type(3n) .section-head h2{color:var(--h2c) !important}
-  .cards>a:nth-child(3n+1) h2,.cards>a:nth-child(3n+1) h3{color:var(--h2a) !important}
-  .cards>a:nth-child(3n+2) h2,.cards>a:nth-child(3n+2) h3{color:var(--h2b) !important}
-  .cards>a:nth-child(3n) h2,.cards>a:nth-child(3n) h3{color:var(--h2c) !important}
-  h3,.card h3,.sale-card h3,.section-head h3{color:var(--h3a) !important;
-    text-shadow:1.2px 1.2px 0 var(--hout),-1.2px 1.2px 0 var(--hout),1.2px -1.2px 0 var(--hout),-1.2px -1.2px 0 var(--hout) !important}
-  .card:nth-of-type(even) h3,.cards>a:nth-child(even) h3,.brand-grid>div:nth-child(even) h3,
-  .tool-grid>div:nth-child(even) h3,.tip-grid>div:nth-child(even) h3,.role-grid>div:nth-child(even) h3{color:var(--h3b) !important}
-  h4,footer h4,.card h4,.foot-grid h4{color:var(--h4a) !important;
-    text-shadow:1px 1px 0 var(--hout),-1px 1px 0 var(--hout),1px -1px 0 var(--hout),-1px -1px 0 var(--hout) !important}
-  .foot-grid>div:nth-child(2) h4,.cards>a:nth-child(2) h4{color:var(--h4b) !important}
-  .foot-grid>div:nth-child(3) h4,.cards>a:nth-child(3) h4{color:var(--h4c) !important}
-  .foot-grid>div:nth-child(4) h4,.cards>a:nth-child(4) h4{color:var(--h4d) !important}
-  .card b,.card strong,.sale-card b,.sale-card strong{color:var(--ink) !important}
-  .ad-mail{color:var(--brand);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
-
   /* Koyu temalarda tablo başlığı ve vurgu kolonları okunur kalsın */
   body[data-theme="murekkep"] th,body[data-theme="gece"] th,body[data-theme="neon"] th,
   body[data-theme="terminal"] th,body[data-theme="kagitkoyu"] th{
@@ -1299,14 +1186,7 @@
   </div>
 
 </header>
-  <aside class="ad-slot" data-ad-slot="ta2iw-ust" aria-label="Üst reklam alanı">
-    <div class="ad-inner">
-      <span class="ad-tag">Üst reklam alanı</span>
-      <p class="ad-text">Bu alan reklam için ayrıldı. Amatör telsizcilikle ilgili bir ürün, ekipman mağazası
-        veya kulüp duyurusu burada yer alabilir. İletişim: <a class="ad-mail" href="mailto:yalovabozkurt@gmail.com">yalovabozkurt@gmail.com</a></p>
-      <a class="ad-cta" href="mailto:yalovabozkurt@gmail.com?subject=TA2IW%20reklam">Reklam vermek için yaz →</a>
-    </div>
-  </aside>
+  
 
 
 
@@ -1316,14 +1196,7 @@
   <section class="page-head"><div class="wrap"><span class="eyebrow">TA2IW · Bölüm</span><h1>Kaynaklar</h1><p class="lead">Videolar, uygulamalar, Telegram, QSL, sözlük, acil durum</p></div></section>
 
   
-  <aside class="ad-slot ad-slot--mid" data-ad-slot="ta2iw-orta" aria-label="İçerik arası reklam alanı">
-    <div class="ad-inner">
-      <span class="ad-tag">İçerik arası reklam alanı</span>
-      <p class="ad-text">Bu alan reklam için ayrıldı. Amatör telsizcilikle ilgili bir ürün, ekipman mağazası
-        veya kulüp duyurusu burada yer alabilir. İletişim: <a class="ad-mail" href="mailto:yalovabozkurt@gmail.com">yalovabozkurt@gmail.com</a></p>
-      <a class="ad-cta" href="mailto:yalovabozkurt@gmail.com?subject=TA2IW%20reklam">Reklam vermek için yaz →</a>
-    </div>
-  </aside>
+  
 <section id="videolar" class="soft">
 
     <div class="wrap">
