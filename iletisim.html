@@ -3012,6 +3012,15 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     var ONAY_MAIL = 'yalovabozkurt@gmail.com';
     var PASSWORD = 'ta2iw-onay';
 
+    
+    // Sunucudaki (Supabase) kayıtları çek — panel için
+    function sbListe() {
+      var SB = window.TA2IW_SUPABASE || {};
+      if (!SB.url || !SB.anon) return Promise.resolve([]);
+      return fetch(SB.url.replace(/\/$/, '') + '/rest/v1/' + SB.table + '?select=*&order=id.desc', {
+        headers: { 'apikey': SB.anon, 'Authorization': 'Bearer ' + SB.anon }
+      }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    }
     function regs() {
       try { return JSON.parse(localStorage.getItem('ta2iw-registrations') || '[]'); } catch (e) { return []; }
     }
@@ -3042,7 +3051,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     // Gizli açılış: ?onay=1 ya da URL'de #onay
     if (/[?&]onay=1/.test(location.search) || location.hash === '#onay') {
       var pw = window.prompt('Yönetici şifresi');
-      if (pw === PASSWORD) open();
+      if (pw === PASSWORD) { sbListe().then(function (uzak) { if (uzak && uzak.length) { try { var yerel = regs(); var var_ = yerel.map(function (x) { return (x.callsign||'').toUpperCase(); }); uzak.forEach(function (u) { if (var_.indexOf((u.callsign||'').toUpperCase()) < 0) { u.source = 'supabase'; u.date = (u.created_at||'').slice(0,10); yerel.push(u); } }); localStorage.setItem('ta2iw-registrations', JSON.stringify(yerel)); } catch (e) {} } open(); }); }
       else if (pw !== null) window.alert('Şifre yanlış.');
     }
 
