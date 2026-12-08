@@ -77,7 +77,7 @@
 
   html,body{max-width:100%;overflow-x:hidden}
 
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:auto} /* başa dön düğmesi için: smooth bazı tarayıcılarda kaydırmıyor */
 
   body{
 
@@ -2901,7 +2901,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     b.addEventListener('click', function (e) {
       e.preventDefault();
       var root = document.documentElement;
-      // html{scroll-behavior:smooth} yüzünden scrollTo kaydırmıyor: geçici olarak kapat
+      // html{scroll-behavior:auto} /* başa dön düğmesi için: smooth bazı tarayıcılarda kaydırmıyor */ yüzünden scrollTo kaydırmıyor: geçici olarak kapat
       var prev = root.style.scrollBehavior;
       root.style.scrollBehavior = 'auto';
       root.scrollTop = 0;
