@@ -1550,6 +1550,13 @@
     }).then(function (r) { return r.json(); });
   }
 
+  function tekSil(callsign) {
+    return api('rpc/uye_sil', {
+      method: 'POST',
+      body: JSON.stringify({ p_callsign: callsign, p_sifre: ONAY_SIFRE })
+    }).then(function (r) { return r.json(); });
+  }
+
   function satir(x) {
     var onayli = x.status === 'approved';
     var tarih = (x.created_at || '').slice(0, 10);
@@ -1569,6 +1576,7 @@
         (onayli
           ? '<button class="btn btn-ghost" type="button" data-geri="' + esc(x.callsign) + '">↩ Geri al</button>'
           : '<button class="btn btn-primary" type="button" data-onayla="' + esc(x.callsign) + '">✓ Onayla</button>') +
+        '<button class="btn btn-ghost" type="button" data-sil="' + esc(x.callsign) + '" title="Bu kaydı sil">🗑 Sil</button>' +
       '</div>' +
     '</div>';
   }
@@ -1684,6 +1692,27 @@
   panel.addEventListener('click', function (e) {
     var a = e.target.closest('[data-onayla]');
     var g = e.target.closest('[data-geri]');
+    var s = e.target.closest('[data-sil]');
+
+    if (s) {
+      var cs = s.getAttribute('data-sil');
+      if (!confirm(cs + ' çağrı işaretli kayıt silinecek.\n\nBu işlem geri alınamaz. Devam edilsin mi?')) return;
+      s.disabled = true; s.textContent = 'Siliniyor…';
+      tekSil(cs).then(function (d) {
+        if (d && d.ok) {
+          toast('Silindi: ' + cs + (d.sayisi ? ' (' + d.sayisi + ' kayıt)' : ''));
+          try { localStorage.removeItem('ta2iw-registrations'); } catch (e2) {}
+        }
+        else if (d && d.hata === 'sifre') { toast('Onay şifresi sunucuda farklı'); }
+        else if (d && d.hata === 'bulunamadi') { toast(cs + ' bulunamadı (zaten silinmiş olabilir)'); }
+        else { toast('Silinemedi: ' + ((d && d.hata) || 'bilinmeyen')); }
+        return yukle();
+      }).catch(function () {
+        toast('Sunucuda uye_sil fonksiyonu yok — SQL Editor\'de geri-al-kurulum.sql çalıştır');
+        return yukle();
+      });
+      return;
+    }
 
     if (a) {
       var c = a.getAttribute('data-onayla');
