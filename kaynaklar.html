@@ -3310,20 +3310,28 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     var x = c.getContext('2d');
     x.scale(scale, scale);
 
-    var pal = {
-      klasik:  { bg1: '#1b2a4a', bg2: '#0f172a', border: '#3b82f6', fg: '#e2e8f0', accent: '#60a5fa' },
-      modern:  { bg1: '#0f172a', bg2: '#0f172a', border: '#334155', fg: '#f8fafc', accent: '#38bdf8' },
-      vintage: { bg1: '#fef3c7', bg2: '#fde68a', border: '#78350f', fg: '#451a03', accent: '#78350f' },
-      dx:      { bg1: '#064e3b', bg2: '#022c22', border: '#10b981', fg: '#ecfdf5', accent: '#34d399' },
-      clean:   { bg1: '#ffffff', bg2: '#f8fafc', border: '#cbd5e1', fg: '#0f172a', accent: '#1e293b' }
-    }[tpl];
+    var pal = KART_PALET[tpl];
 
     var g = x.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, pal.bg1); g.addColorStop(1, pal.bg2);
     x.fillStyle = g; x.fillRect(0, 0, W, H);
 
     drawArt(x, tpl, W, H);
+    cizKart(x, tpl, d, W, H, pal);
+    return c;
+  }
 
+  /* Şablon renkleri */
+  var KART_PALET = {
+    klasik:  { bg1: '#1b2a4a', bg2: '#0f172a', border: '#3b82f6', fg: '#e2e8f0', accent: '#60a5fa' },
+    modern:  { bg1: '#0f172a', bg2: '#0f172a', border: '#334155', fg: '#f8fafc', accent: '#38bdf8' },
+    vintage: { bg1: '#fef3c7', bg2: '#fde68a', border: '#78350f', fg: '#451a03', accent: '#78350f' },
+    dx:      { bg1: '#064e3b', bg2: '#022c22', border: '#10b981', fg: '#ecfdf5', accent: '#34d399' },
+    clean:   { bg1: '#ffffff', bg2: '#f8fafc', border: '#cbd5e1', fg: '#0f172a', accent: '#1e293b' }
+  };
+
+  /* Kartın geri kalanı: çerçeve, yazılar, alt şerit */
+  function cizKart(x, tpl, d, W, H, pal) {
     var bw = tpl === 'vintage' ? 10 : 6;
     x.strokeStyle = pal.border; x.lineWidth = bw;
     x.strokeRect(bw / 2, bw / 2, W - bw, H - bw);
@@ -3389,10 +3397,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     x.fillText('73 · ' + d.mycall, W - P, fy - 26);
     x.textAlign = 'left';
 
-    return c;
   }
 
-  /* Arka plan görselini canvas'a çiz (PNG çıktısı için) */
   function drawArt(x, tpl, W, H) {
     if (currentImg) {
       var hazir = drawImgToCanvas(x, W, H);
@@ -3457,6 +3463,17 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
      Görsel kütüphane nesnesinden değil, doğrudan adresinden yüklenir;
      böylece data URL (yükleme) ve dosya yolu (kütüphane) aynı yoldan çalışır. */
   var cizimImgs = {};
+
+  /* Görsel yüklenene kadar kısa aralıklarla bekle, sonra devam et */
+  function bekleVeCiz(yap, zamanAsimi) {
+    var deneme = 0;
+    (function dene() {
+      if (gorselHazirMi() || deneme > 25) { yap(); return; }
+      deneme++;
+      setTimeout(dene, 120);
+    })();
+  }
+
   function drawImgToCanvas(x, W, H) {
     var src = currentImg;
     if (!src) return false;
@@ -3650,27 +3667,41 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     return !!(im && im.complete && im.naturalWidth);
   }
 
-  function bekleVeIndir(deneme) {
-    deneme = deneme || 0;
-    if (gorselHazirMi() || deneme > 20) { indirPng(); return; }
-    setTimeout(function () { bekleVeIndir(deneme + 1); }, 200);
-  }
-
-  function downloadPng() { bekleVeIndir(0); }
+  function downloadPng() { indirPng(); }
 
   function indirPng() {
     try {
       var c = drawCardToCanvas(2);
       var name = 'QSL-' + readForm().mycall + '-' + readForm().to + '.png';
-      c.toBlob(function (blob) {
-        if (!blob) { toast('PNG oluşturulamadı, tarayıcıyı kontrol et.', true); return; }
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = url; a.download = name;
-        document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-        toast('PNG indirildi: ' + name);
-      }, 'image/png');
+      var kaydet = function () {
+        c.toBlob(function (blob) {
+          if (!blob) { toast('PNG oluşturulamadı, tarayıcıyı kontrol et.', true); return; }
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url; a.download = name;
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+          toast('PNG indirildi: ' + name);
+        }, 'image/png');
+      };
+      /* Fotoğraf henüz yüklenmediyse bekle, yüklenince yeniden çiz ve kaydet */
+      if (currentImg && !gorselHazirMi()) {
+        toast('Görsel hazırlanıyor…');
+        bekleVeCiz(function () {
+          var c2 = drawCardToCanvas(2);
+          c2.toBlob(function (blob) {
+            if (!blob) { toast('PNG oluşturulamadı.', true); return; }
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url; a.download = name;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+            toast('PNG indirildi: ' + name);
+          }, 'image/png');
+        });
+        return;
+      }
+      kaydet();
     } catch (e) {
       toast('PNG oluşturulamadı: ' + e.message, true);
     }
