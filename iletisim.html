@@ -1061,6 +1061,8 @@
   .rs-steps li.wait .rs-state{background:var(--head);color:var(--ink)}
   .rs-note{margin:0 0 12px;font-size:13.5px;color:var(--muted)}
   #reg-mail{width:auto}
+  #reg-copy{width:auto;margin-left:8px}
+  #reg-copy-note{margin:10px 0 0}
   #reg-clear{width:auto;margin-left:8px;border-color:#c0392b !important;color:#c0392b !important}
   #reg-clear:hover{background:#c0392b !important;color:#fff !important}
 
@@ -1363,6 +1365,8 @@
           </ol>
           <p class="rs-note" id="reg-note"></p>
           <a class="btn btn-ghost" id="reg-mail" href="#" hidden>Onay mesajını e-postayla gönder</a>
+          <button class="btn btn-ghost" id="reg-copy" type="button" hidden>📋 Onay mesajını kopyala</button>
+          <p class="rs-note" id="reg-copy-note" hidden></p>
           <button class="btn btn-ghost" id="reg-clear" type="button" hidden>Bu tarayıcıdaki kayıtları temizle</button>
         </div>
         
@@ -2983,6 +2987,34 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
           'Aşağıdaki düğmeyle onay isteğini <strong>' + ONAY_MAIL + '</strong> adresine e-posta olarak gönderebilirsin. ' +
           'Onaylandığında üyeliğin aktif olur.';
         if (mail) { mail.href = adminHref; mail.hidden = false; }
+        var cp = document.getElementById('reg-copy');
+        var cpNote = document.getElementById('reg-copy-note');
+        var cpText = 'Konu: TA2IW üyelik onayı: ' + call + '\n\n' + adminBody;
+        if (cp) { cp.hidden = false; }
+        if (cp && !cp.dataset.bagli) {
+          cp.dataset.bagli = '1';
+          cp.addEventListener('click', function () {
+            function ok() {
+              if (cpNote) { cpNote.hidden = false; cpNote.textContent = 'Onay mesajı kopyalandı. WhatsApp, Telegram veya e-postaya yapıştırabilirsin.'; }
+              cp.textContent = '✓ Kopyalandı';
+              setTimeout(function () { cp.textContent = '📋 Onay mesajını kopyala'; }, 2500);
+            }
+            function yedek() {
+              var ta = document.createElement('textarea');
+              ta.value = cpText;
+              ta.style.position = 'fixed'; ta.style.opacity = '0';
+              document.body.appendChild(ta); ta.select();
+              var basarili = false;
+              try { basarili = document.execCommand('copy'); } catch (e) {}
+              document.body.removeChild(ta);
+              if (basarili) { ok(); }
+              else if (cpNote) { cpNote.hidden = false; cpNote.textContent = 'Kopyalanamadı. Mesajı elle seçip kopyala:\n' + cpText; }
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(cpText).then(ok).catch(yedek);
+            } else { yedek(); }
+          });
+        }
         form.querySelector('.form-msg').textContent = 'Kaydınız alındı, onay bekleniyor. 73!';
         form.querySelector('.form-msg').classList.add('show');
       }
