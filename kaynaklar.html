@@ -1497,11 +1497,11 @@
 
 
 
-      <div class="qsl-builder">
+      <div   <section class="qsl-builder">
 
         <h3 class="sub-title">QSL Kart Oluşturucu</h3>
 
-        <p class="muted" style="margin-bottom:16px">Şablon seçin, formu doldurun, kartı görüntüleyin ve PNG olarak indirin.</p>
+        <p class="muted" style="margin-bottom:16px">Şablon seçin, formu doldurun, kartı görüntüleyin ve PNG olarak indirin ya da yazdırın.</p>
 
         <!-- Şablon Seçici -->
         <div class="qsl-template-selector" style="margin-bottom:20px">
@@ -1517,25 +1517,29 @@
 
         <!-- Önizleme Kartı -->
         <div class="qsl-preview-wrap" style="position:relative">
-          <div class="qsl-card-bg" style="position:absolute;inset:0;border-radius:16px;padding:32px 24px;display:flex;flex-direction:column;justify-content:space-between">
-            <!-- Şablonlar -->
-            <div class="qsl-template-box" id="qsl-klasik" style="display:none">
+          <div class="qsl-card-bg" style="position:absolute;inset:0;border-radius:16px;padding:32px 24px;display:flex;flex-direction:column;justify-content:space-between;">
+            <!-- Klasik şablon -->
+            <div class="qsl-template-box" id="qsl-klasik" style="display:none;">
               <div class="qsl-head"><span class="qsl-call-box" id="qsl-c1">TA2IW</span><span class="qsl-to" id="qsl-c2">TO RADIO: —</span></div>
               <div class="qsl-body"><div><span>Date / UTC</span><b id="qsl-c3">—</b></div><div><span>Freq</span><b id="qsl-c4">—</b></div><div><span>Mode</span><b id="qsl-c5">—</b></div><div><span>RST</span><b id="qsl-c6">—</b></div></div>
               <div class="qsl-foot">73 · TA2IW</div>
             </div>
+            <!-- Modern şablon -->
             <div class="qsl-template-box" id="qsl-modern" style="display:none">
               <div class="qsl-call-box" id="qsl-c1-mod">TA2IW</div>
               <div class="qsl-qso-info"><span>Date UTC</span><b id="qsl-c3-mod">—</b></div><div><span>Freq</span><b id="qsl-c4-mod">—</b></div><div><span>Mode</span><b id="qsl-c5-mod">—</b></div>
             </div>
+            <!-- Vintage şablon -->
             <div class="qsl-template-box" id="qsl-vintage" style="display:none">
               <div class="qsl-call-box-vintage" id="qsl-c1-vintage">TA2IW</div>
               <p class="qsl-qso-desc" id="qsl-c2-vintage">TO RADIO: —</p>
             </div>
+            <!-- DX şablonu -->
             <div class="qsl-template-box" id="qsl-dx" style="display:none">
               <div class="qsl-call-box-dx" id="qsl-c1-dx">TA2IW</div>
               <div class="qsl-qso-grid"><span>Grid: <b id="qsl-c2-dx">—</b></span><span>Mode: <b id="qsl-c3-dx">—</b></span></div>
             </div>
+            <!-- Clean şablon -->
             <div class="qsl-template-box" id="qsl-clean" style="display:none">
               <div class="qsl-call-box-clean" id="qsl-c1-clean">TA2IW</div>
               <div class="qsl-qso-clean"><span>Date</span><b id="qsl-c2-clean">—</b></div><div><span>Freq</span><b id="qsl-c3-clean">—</b></div><div><span>Mode</span><b id="qsl-c4-clean">—</b></div><div><span>RST</span><b id="qsl-c5-clean">—</b></div>
@@ -1592,7 +1596,7 @@
 
           <div class="field"><label for="q-notes">Notlar / Ekstra</label><input id="q-notes" type="text" placeholder="TNX QSO 73 de TA2IW"></div>
 
-          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn" id="qsl-update" type="button">🔄 Kartı Güncelle</button>
             <button class="btn btn-ghost" id="qsl-download" type="button">💾 PNG Olarak İndir</button>
             <button class="btn btn-ghost" id="qsl-print" type="button">🖨️ Yazdır</button>
@@ -1601,15 +1605,7 @@
 
         </div>
 
-      </div>
-
-    </div>
-
-  </section>
-
-
-
-  <section id="sozluk" class="soft">
+      </div><section id="sozluk" class="soft">
 
     <div class="wrap">
 
