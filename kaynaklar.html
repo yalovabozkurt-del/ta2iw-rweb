@@ -805,7 +805,8 @@
   .qsl-thumb span{font-size:11px;text-align:center;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .qsl-thumb{position:relative}
   .qsl-thumb[aria-pressed="true"]{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand);background:var(--brand-soft)}
-  .qsl-thumb[aria-pressed="true"]::after{content:"✓ KARTTA";position:absolute;top:6px;right:6px;background:var(--brand);color:var(--card);font-size:9.5px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:5px}
+  .qsl-tick{display:none;position:absolute;top:6px;right:6px;background:#10b981;color:#fff;font-size:9.5px;font-weight:800;font-style:normal;letter-spacing:.06em;padding:2px 6px;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+  .qsl-thumb[aria-pressed="true"] .qsl-tick{display:block}
   .qsl-up{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
   .qsl-up label{font-weight:700;font-size:13px}
   .qsl-up input[type="file"]{font-size:13px;max-width:100%}
@@ -3654,7 +3655,10 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       im.src = it.src; im.alt = it.title; im.loading = 'lazy';
       var sp = document.createElement('span');
       sp.textContent = it.title;
-      b.appendChild(im); b.appendChild(sp);
+      var tk = document.createElement('i');
+      tk.className = 'qsl-tick';
+      tk.textContent = '✓ KARTTA';
+      b.appendChild(im); b.appendChild(tk); b.appendChild(sp);
       b.addEventListener('click', function () { libPick(it.src, b); });
       grid.appendChild(b);
     });
