@@ -3453,22 +3453,27 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     return true;
   }
 
-  /* Kütüphaneden seçilen gerçek fotoğrafı tuvale sığdırıp çizer (PNG çıktısı) */
+  /* Seçilen arka plan görselini tuvale çiz (PNG çıktısı).
+     Görsel kütüphane nesnesinden değil, doğrudan adresinden yüklenir;
+     böylece data URL (yükleme) ve dosya yolu (kütüphane) aynı yoldan çalışır. */
+  var cizimImgs = {};
   function drawImgToCanvas(x, W, H) {
-    /* LIB.images anahtarları 'lib-kule', 'up-123' gibidir; currentImg ise
-       'gorseller/kule.jpg' veya data URL tutar. Önce anahtarla, olmazsa
-       kaynak adresi eşleşen görselle dene. */
-    var im = LIB.images[currentImg];
+    var src = currentImg;
+    if (!src) return false;
+    var im = cizimImgs[src];
     if (!im) {
-      for (var k in LIB.images) {
-        if (LIB.images[k] && LIB.images[k].src === currentImg) { im = LIB.images[k]; break; }
-      }
+      im = new Image();
+      im.crossOrigin = 'anonymous';
+      im.onload = function () { try { render(); } catch (e) {} };
+      im.src = src;
+      cizimImgs[src] = im;
+      return false;   /* henüz yüklenmedi; yüklenince render() yeniden çizer */
     }
-    if (!im || !im.el || !im.el.complete || !im.el.naturalWidth) return false;
-    var iw = im.el.naturalWidth, ih = im.el.naturalHeight;
+    if (!im.complete || !im.naturalWidth) return false;
+    var iw = im.naturalWidth, ih = im.naturalHeight;
     var sc = Math.max(W / iw, H / ih), dw = iw * sc, dh = ih * sc;
     x.save();
-    x.drawImage(im.el, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    x.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
     x.restore();
     x.save();
     x.fillStyle = 'rgba(0,0,0,0.42)';
@@ -3638,7 +3643,22 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     r.readAsDataURL(file);
   }
 
-  function downloadPng() {
+  /* Görsel hazır olana kadar indirmeyi bekle (en fazla 4 sn) */
+  function gorselHazirMi() {
+    if (!currentImg) return true;
+    var im = cizimImgs[currentImg];
+    return !!(im && im.complete && im.naturalWidth);
+  }
+
+  function bekleVeIndir(deneme) {
+    deneme = deneme || 0;
+    if (gorselHazirMi() || deneme > 20) { indirPng(); return; }
+    setTimeout(function () { bekleVeIndir(deneme + 1); }, 200);
+  }
+
+  function downloadPng() { bekleVeIndir(0); }
+
+  function indirPng() {
     try {
       var c = drawCardToCanvas(2);
       var name = 'QSL-' + readForm().mycall + '-' + readForm().to + '.png';
