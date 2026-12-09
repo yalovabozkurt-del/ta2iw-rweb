@@ -3054,6 +3054,23 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
           setStep('message', 'bad', 'atlandı');
           return;
         }
+        // Yöneticiye otomatik onay e-postası (Supabase Edge Function → Resend).
+        // Mail gönderilemese bile kayıt akışı bozulmaz; hata sessizce yutulur.
+        try {
+          fetch(sbUrl.replace(/\/$/, '') + '/functions/v1/onay-bildirimi', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': key, 'Authorization': 'Bearer ' + key },
+            body: JSON.stringify({
+              record: {
+                name: record.name,
+                callsign: record.callsign,
+                email: record.email || null,
+                city: record.city || null,
+                created_at: new Date().toISOString()
+              }
+            })
+          }).catch(function () {});
+        } catch (e) {}
         finish(false, 'supabase');
       }).catch(function (err) {
         var m = String((err && err.message) || '');
