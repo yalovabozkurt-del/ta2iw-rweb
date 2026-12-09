@@ -776,11 +776,13 @@
 
   .qsl-card-bg{position:relative;aspect-ratio:3/2;border-radius:16px;padding:26px 26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 
-  .qsl-card-bg::before{content:"";position:absolute;inset:0;background-image:var(--qsl-art);background-size:cover;background-position:center;background-repeat:no-repeat;opacity:var(--qsl-art-opacity,.16);pointer-events:none}
+  .qsl-card-bg::before{content:"";position:absolute;inset:0;background-image:var(--qsl-art);background-size:cover;background-position:center;background-repeat:no-repeat;opacity:var(--qsl-art-opacity,.92);pointer-events:none}
 
   .qsl-card-bg::after{content:"";position:absolute;inset:0;background:var(--qsl-scrim,transparent);pointer-events:none}
 
-  .qsl-card-bg>*{position:relative;z-index:1}
+  .qsl-card-bg::after{z-index:2}
+
+  .qsl-card-bg>*{position:relative;z-index:3}
 
   .qsl-art-picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;padding:0;grid-column:1/-1}
 
@@ -1584,7 +1586,6 @@
             <input type="file" id="qsl-file" accept="image/png,image/jpeg,image/webp">
             <span class="muted">PNG/JPG · en fazla 5 MB · yüklediğiniz görsel tarayıcıda saklanır</span>
           </div>
-        </div>
         </div>
 
         <!-- Şablon Seçici -->
@@ -3192,19 +3193,25 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     var tpl = sel && TEMPLATES.indexOf(sel.value) >= 0 ? sel.value : 'klasik';
     var url = currentImg ? 'url("' + currentImg + '")' : (ART[currentArt] ? ART[currentArt]() : 'none');
     cardBg.style.setProperty('--qsl-art', url);
-    var op = currentArt === 'qkod' ? ART_OPACITY.qkod : (ART_OPACITY[tpl] || .60);
+    /* Fotoğraf tam opak; okunabilirlik için üstüne hafif karartma (::after) biner.
+       Çizgi/sembol arka planlar yarı saydam kalır. */
+    var op = currentImg ? 1 : (currentArt === 'qkod' ? ART_OPACITY.qkod : (ART_OPACITY[tpl] || .60));
     cardBg.style.setProperty('--qsl-art-opacity', String(op));
-    var scrim = tpl === 'clean'
-      ? 'linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.78))'
-      : (currentImg
-          ? 'linear-gradient(180deg,rgba(0,0,0,.46),rgba(0,0,0,.62))'
+    var scrim = currentImg
+      ? 'linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.50))'
+      : (tpl === 'clean'
+          ? 'linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.78))'
           : 'linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.34))');
     var hasArt = !!currentImg || currentArt !== 'yok';
     cardBg.style.setProperty('--qsl-scrim', hasArt ? scrim : 'transparent');
     var btns = document.querySelectorAll('.qsl-art-opt');
     for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-art') === currentArt ? 'true' : 'false');
+      var isArt = btns[i].getAttribute('data-art');
+      var on = currentImg ? (isArt === 'foto') : (isArt === currentArt);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+    var libBtn = el('qsl-lib-open');
+    if (libBtn) libBtn.setAttribute('aria-pressed', currentImg ? 'true' : 'false');
   }
 
   var el = function (id) { return document.getElementById(id); };
@@ -3512,9 +3519,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     if (!raw) return;
     try {
       var arr = JSON.parse(raw) || [];
+      var uc = LIB.cats.filter(function (c) { return c.id === 'yuklenen'; })[0];
+      if (!uc) { uc = { id: 'yuklenen', label: '📤 Yüklediklerim', items: [] }; LIB.cats.push(uc); }
       arr.forEach(function (u) {
         libRegister('up-' + u.id, u.src, 'yuklenen', u.title);
-        LIB.cats.push({ id: 'yuklenen', label: '📤 Yüklediklerim', items: [{ id: 'up-' + u.id, title: u.title, cat: 'yuklenen', src: u.src }] });
+        uc.items.push({ id: 'up-' + u.id, title: u.title, cat: 'yuklenen', src: u.src });
       });
     } catch (e) {}
   }
