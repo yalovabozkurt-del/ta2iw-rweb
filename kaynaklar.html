@@ -3247,7 +3247,7 @@ document.getElementById('qsl-reset').addEventListener('click', function() {
 
 // Başlangıçta klasik template'i göster
 showTemplate('klasik')
-</script></body>
+</script><script>document.addEventListener('DOMContentLoaded', function(){var s=document.getElementById('qsl-template');if(s){s.addEventListener('change',function(){alert("Template degisiyor: "+this.value)})}})</script></body>
 
 </html>
 
