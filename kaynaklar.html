@@ -3223,39 +3223,30 @@ document.getElementById('qsl-update').addEventListener('click', function() {
 
 // PNG İndir butonu
 document.getElementById('qsl-download').addEventListener('click', function() {
-  // Canvas'tan PNG oluştur
-  const card = document.querySelector('#qsl-card')
-  if (!card) return alert('Kart yüklenemedi')
-  
-  // Basit bir canvas oluşturup kartı render et
-  const canvas = document.createElement('canvas')
-  const rect = card.getBoundingClientRect()
-  canvas.width = rect.width
-  canvas.height = rect.height
-  const ctx = canvas.getContext('2d')
-  
-  // Arka planı beyaza yap (print için)
-  ctx.fillStyle = '#fff'
-  ctx.fillRect(0, 0, canvas.width, canvas.height)
-  
-  // Kart içeriğini canvas'a copy et (basit versiyon)
-  // Gerçek kullanım için html2canvas kütphanesine ihtiyaç var
-  alert('PNG dışarı çıktı için kartı ekrana yakın bir alana aktarın ve tarayıcının Print → Save as PDF / PNG özelliğini kullanın.')
+  // Print dialogu aç ve PDF/yazdırma seçeneklerini sun
+  window.print()
+  // Tarayıcı PDF olarak kaydet seçeneğini kullanır
+  alert('Kart yazdırıldı. Tarayıcıdaki "Kaydet" seçeneği ile PDF olarak kaydedebilirsiniz.')
 })
 
 // Sıfırla butonu
 document.getElementById('qsl-reset').addEventListener('click', function() {
-  document.getElementById('q-mycall').value = 'TA2IW'
-  document.getElementById('q-mygrid').value = 'KN12ab'
-  document.getElementById('q-to').value = 'TB2THM'
-  document.getElementById('q-theirgrid').value = 'KN23cd'
-  document.getElementById('q-date').value = new Date().toISOString().slice(0,16).replace('T',' ')
-  document.getElementById('q-freq').value = '145.700'
-  document.getElementById('q-mode').value = 'FM'
-  document.getElementById('q-rst').value = '59'
-  document.getElementById('q-notes').value = 'TNX QSO 73 de TA2IW'
+  // Tüm form alanlarını sıfırla
+  const form = document.querySelector('#qsl-form')
+  if (form) form.reset()
+  // Template'i klasik yap ve göster
   document.getElementById('qsl-template').value = 'klasik'
   showTemplate('klasik')
+  // Başlangıç değerlerini de koru
+  document.getElementById('q-mycall').defaultValue = 'TA2IW'
+  document.getElementById('q-mygrid').defaultValue = 'KN12ab'
+  document.getElementById('q-to').defaultValue = 'TB2THM'
+  document.getElementById('q-theirgrid').defaultValue = 'KN23cd'
+  document.getElementById('q-date').defaultValue = new Date().toISOString().slice(0,16).replace('T',' ')
+  document.getElementById('q-freq').defaultValue = '145.700'
+  document.getElementById('q-mode').defaultValue = 'FM'
+  document.getElementById('q-rst').defaultValue = '59'
+  document.getElementById('q-notes').defaultValue = 'TNX QSO 73 de TA2IW'
 })
 
 // Başlangıçta klasik template'i göster
