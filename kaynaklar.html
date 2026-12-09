@@ -3316,8 +3316,9 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     g.addColorStop(0, pal.bg1); g.addColorStop(1, pal.bg2);
     x.fillStyle = g; x.fillRect(0, 0, W, H);
 
-    drawArt(x, tpl, W, H);
+    var hazir = drawArt(x, tpl, W, H);
     cizKart(x, tpl, d, W, H, pal);
+    c.hazir = hazir;   /* fotoğraf çizilebildiyse true */
     return c;
   }
 
@@ -3669,39 +3670,26 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
   function downloadPng() { indirPng(); }
 
-  function indirPng() {
+  function indirPng(deneme) {
+    deneme = deneme || 0;
     try {
       var c = drawCardToCanvas(2);
       var name = 'QSL-' + readForm().mycall + '-' + readForm().to + '.png';
-      var kaydet = function () {
-        c.toBlob(function (blob) {
-          if (!blob) { toast('PNG oluşturulamadı, tarayıcıyı kontrol et.', true); return; }
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement('a');
-          a.href = url; a.download = name;
-          document.body.appendChild(a); a.click(); a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-          toast('PNG indirildi: ' + name);
-        }, 'image/png');
-      };
-      /* Fotoğraf henüz yüklenmediyse bekle, yüklenince yeniden çiz ve kaydet */
-      if (currentImg && !gorselHazirMi()) {
-        toast('Görsel hazırlanıyor…');
-        bekleVeCiz(function () {
-          var c2 = drawCardToCanvas(2);
-          c2.toBlob(function (blob) {
-            if (!blob) { toast('PNG oluşturulamadı.', true); return; }
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement('a');
-            a.href = url; a.download = name;
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-            toast('PNG indirildi: ' + name);
-          }, 'image/png');
-        });
+      /* Fotoğraf henüz çizilemediyse kısa aralıklarla bekle (en fazla ~4 sn) */
+      if (currentImg && c.hazir === false && deneme < 25) {
+        if (deneme === 0) toast('Görsel hazırlanıyor…');
+        setTimeout(function () { indirPng(deneme + 1); }, 150);
         return;
       }
-      kaydet();
+      c.toBlob(function (blob) {
+        if (!blob) { toast('PNG oluşturulamadı, tarayıcıyı kontrol et.', true); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        toast('PNG indirildi: ' + name);
+      }, 'image/png');
     } catch (e) {
       toast('PNG oluşturulamadı: ' + e.message, true);
     }
