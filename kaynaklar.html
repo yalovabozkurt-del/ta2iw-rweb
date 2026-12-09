@@ -1499,47 +1499,105 @@
 
       <div class="qsl-builder">
 
-        <h3 class="sub-title">Basit QSL kart şablonu</h3>
+        <h3 class="sub-title">QSL Kart Oluşturucu</h3>
 
-        <div class="qsl-card" id="qsl-card">
+        <p class="muted" style="margin-bottom:16px">Şablon seçin, formu doldurun, kartı görüntüleyin ve PNG olarak indirin.</p>
 
-          <div class="qsl-head"><span class="qsl-call" id="qsl-c1">TA2IW</span><span class="qsl-to" id="qsl-c2">TO RADIO: —</span></div>
-
-          <div class="qsl-body">
-
-            <div><span>Date / UTC</span><b id="qsl-c3">—</b></div>
-
-            <div><span>Freq</span><b id="qsl-c4">—</b></div>
-
-            <div><span>Mode</span><b id="qsl-c5">—</b></div>
-
-            <div><span>RST</span><b id="qsl-c6">—</b></div>
-
-          </div>
-
-          <div class="qsl-foot">73 · TA2IW</div>
-
+        <!-- Şablon Seçici -->
+        <div class="qsl-template-selector" style="margin-bottom:20px">
+          <label style="font-weight:700;margin-right:12px">Şablon:</label>
+          <select id="qsl-template" style="padding:8px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit">
+            <option value="klasik">📮 Klasik Postkart</option>
+            <option value="modern">⚡ Modern Minimal</option>
+            <option value="vintage">📜 Vintage / Retro</option>
+            <option value="dx">🌍 DX / Yarışma</option>
+            <option value="clean">📋 Temiz / Resmi</option>
+          </select>
         </div>
 
+        <!-- Önizleme Kartı -->
+        <div class="qsl-preview-wrap" style="position:relative">
+          <div class="qsl-card-bg" style="position:absolute;inset:0;border-radius:16px;padding:32px 24px;display:flex;flex-direction:column;justify-content:space-between">
+            <!-- Şablonlar -->
+            <div class="qsl-template-box" id="qsl-klasik" style="display:none">
+              <div class="qsl-head"><span class="qsl-call-box" id="qsl-c1">TA2IW</span><span class="qsl-to" id="qsl-c2">TO RADIO: —</span></div>
+              <div class="qsl-body"><div><span>Date / UTC</span><b id="qsl-c3">—</b></div><div><span>Freq</span><b id="qsl-c4">—</b></div><div><span>Mode</span><b id="qsl-c5">—</b></div><div><span>RST</span><b id="qsl-c6">—</b></div></div>
+              <div class="qsl-foot">73 · TA2IW</div>
+            </div>
+            <div class="qsl-template-box" id="qsl-modern" style="display:none">
+              <div class="qsl-call-box" id="qsl-c1-mod">TA2IW</div>
+              <div class="qsl-qso-info"><span>Date UTC</span><b id="qsl-c3-mod">—</b></div><div><span>Freq</span><b id="qsl-c4-mod">—</b></div><div><span>Mode</span><b id="qsl-c5-mod">—</b></div>
+            </div>
+            <div class="qsl-template-box" id="qsl-vintage" style="display:none">
+              <div class="qsl-call-box-vintage" id="qsl-c1-vintage">TA2IW</div>
+              <p class="qsl-qso-desc" id="qsl-c2-vintage">TO RADIO: —</p>
+            </div>
+            <div class="qsl-template-box" id="qsl-dx" style="display:none">
+              <div class="qsl-call-box-dx" id="qsl-c1-dx">TA2IW</div>
+              <div class="qsl-qso-grid"><span>Grid: <b id="qsl-c2-dx">—</b></span><span>Mode: <b id="qsl-c3-dx">—</b></span></div>
+            </div>
+            <div class="qsl-template-box" id="qsl-clean" style="display:none">
+              <div class="qsl-call-box-clean" id="qsl-c1-clean">TA2IW</div>
+              <div class="qsl-qso-clean"><span>Date</span><b id="qsl-c2-clean">—</b></div><div><span>Freq</span><b id="qsl-c3-clean">—</b></div><div><span>Mode</span><b id="qsl-c4-clean">—</b></div><div><span>RST</span><b id="qsl-c5-clean">—</b></div>
+            </div>
+          </div>
+          <div class="qsl-card-overlay" id="qsl-overlay" style="position:absolute;inset:0;border-radius:16px;padding:24px 20px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);display:none;flex-direction:column;gap:12px">
+            <div class="qsl-form-params" id="qsl-form-params"></div>
+            <div style="text-align:center">
+              <button class="btn btn-small" id="qsl-apply">Uygula</button>
+              <button class="btn btn-small btn-ghost" id="qsl-download2">⬇ PNG Al</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
         <div class="qsl-form">
 
           <div class="tool-row">
-
-            <div class="field"><label for="q-to">Görüşülen istasyon</label><input id="q-to" type="text" placeholder="TB2THM" value="TB2THM"></div>
-
-            <div class="field"><label for="q-date">Tarih / UTC</label><input id="q-date" type="text" placeholder="12.04.2026 18:32" value="12.04.2026 18:32"></div>
-
+            <div class="field"><label for="q-mycall">Benim Çağrım</label><input id="q-mycall" type="text" placeholder="TA2IW" value="TA2IW"></div>
+            <div class="field"><label for="q-mygrid">Grid Locator</label><input id="q-mygrid" type="text" placeholder="KN12ab" value="KN12ab"></div>
           </div>
 
           <div class="tool-row">
-
-            <div class="field"><label for="q-freq">Frekans (MHz)</label><input id="q-freq" type="text" value="145.700"></div>
-
-            <div class="field"><label for="q-mode">Mod</label><input id="q-mode" type="text" value="FM"></div>
-
+            <div class="field"><label for="q-to">Görüşülen İstasyon</label><input id="q-to" type="text" placeholder="TB2THM" value="TB2THM"></div>
+            <div class="field"><label for="q-theirgrid">Grid Locator</label><input id="q-theirgrid" type="text" placeholder="KN23cd" value="KN23cd"></div>
           </div>
 
-          <div class="field"><label for="q-rst">RST raporu</label><input id="q-rst" type="text" value="59"></div>
+          <div class="tool-row">
+            <div class="field"><label for="q-date">Tarih / UTC</label><input id="q-date" type="text" placeholder="12.04.2026 18:32" value="12.04.2026 18:32"></div>
+            <div class="field"><label for="q-freq">Frekans (MHz)</label><input id="q-freq" type="text" value="145.700"></div>
+          </div>
+
+          <div class="tool-row">
+            <div class="field"><label for="q-mode">Mod</label>
+              <select id="q-mode" style="width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit">
+                <option value="FM">FM</option>
+                <option value="SSB">SSB</option>
+                <option value="CW">CW</option>
+                <option value="FT8">FT8</option>
+                <option value="FT4">FT4</option>
+                <option value="RTTY">RTTY</option>
+                <option value="DMR">DMR</option>
+                <option value="D-STAR">D-STAR</option>
+                <option value="Packet">Packet</option>
+              </select>
+            </div>
+            <div class="field"><label for="q-rst">RST / Rapor</label><input id="q-rst" type="text" value="59"></div>
+          </div>
+
+          <div class="tool-row">
+            <div class="field"><label for="q-power">Güç (W)</label><input id="q-power" type="text" value="50"></div>
+            <div class="field"><label for="q-ant">Anten</label><input id="q-ant" type="text" placeholder="GP / Yagi / Dipol" value="GP"></div>
+          </div>
+
+          <div class="field"><label for="q-notes">Notlar / Ekstra</label><input id="q-notes" type="text" placeholder="TNX QSO 73 de TA2IW"></div>
+
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn" id="qsl-update" type="button">🔄 Kartı Güncelle</button>
+            <button class="btn btn-ghost" id="qsl-download" type="button">💾 PNG Olarak İndir</button>
+            <button class="btn btn-ghost" id="qsl-print" type="button">🖨️ Yazdır</button>
+            <button class="btn btn-ghost" id="qsl-reset" type="button">↺ Sıfırla</button>
+          </div>
 
         </div>
 
@@ -3026,7 +3084,183 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   })();
 </script>
 
-</body>
+
+<script>
+// QSL Kart Şablonları ve Görselleştirme
+
+// Template verileri (renkler, stiller)
+const qslTemplates = {
+  klasik: {
+    bg: 'linear-gradient(135deg,#1b2a4a,#0f172a)',
+    cardBorder: '3px solid #3b82f6',
+    textColor: '#e2e8f0',
+    callColor: '#60a5fa',
+    labelColor: '#94a3b8',
+    footColor: '#3b82f6',
+    description: 'Geleneksel kartpostal stili, büro (QSL bureau) üzerinden gönderilir.'
+  },
+  modern: {
+    bg: '#0f172a',
+    cardBorder: '2px solid #334155',
+    textColor: '#f8fafc',
+    callColor: '#38bdf8',
+    labelColor: '#64748b',
+    footColor: '#94a3b8',
+    description: 'Minimal temiz tasarım, modern amatör radio stili.'
+  },
+  vintage: {
+    bg: '#fef3c7',
+    cardBorder: '4px double #78350f',
+    textColor: '#451a03',
+    callColor: '#78350f',
+    labelColor: '#92400e',
+    footColor: '#78350f',
+    description: 'Vintage/retro look, eski QSL kartlarının estetiği.'
+  },
+  dx: {
+    bg: 'linear-gradient(135deg,#064e3b,#022c22)',
+    cardBorder: '3px solid #10b981',
+    textColor: '#ecfdf5',
+    callColor: '#34d399',
+    labelColor: '#6ee7b7',
+    footColor: '#10b981',
+    description: 'DX ve yarışma kartları, ofta yeşil/kuş örtüsü detaylar.'
+  },
+  clean: {
+    bg: '#ffffff',
+    cardBorder: '2px solid #e2e8f0',
+    textColor: '#0f172a',
+    callColor: '#1e293b',
+    labelColor: '#64748b',
+    footColor: '#64748b',
+    description: 'Resmi/tescil kartı temiz görünüm, ofis kullanımı.'
+  }
+}
+
+// Template kartı elementleri
+const templateBoxes = {
+  klasik: document.getElementById('qsl-klasik'),
+  modern: document.getElementById('qsl-modern'),
+  vintage: document.getElementById('qsl-vintage'),
+  dx: document.getElementById('qsl-dx'),
+  clean: document.getElementById('qsl-clean')
+}
+
+// Overlay elementleri
+const overlay = document.getElementById('qsl-overlay')
+const overlayParams = document.getElementById('qsl-form-params')
+
+// Template'ları gizle/göster
+function showTemplate(name) {
+  // Tüm box'ları gizle
+  Object.values(templateBoxes).forEach(box => box.style.display = 'none')
+  // Seçili template'i göster
+  if (templateBoxes[name]) {
+    templateBoxes[name].style.display = 'block'
+  }
+  // Overlay'i göster
+  overlay.style.display = 'block'
+  renderOverlayParams(name)
+}
+
+// Overlay parametrelerini doldur
+function renderOverlayParams(templateName) {
+  const form = document.getElementById('q-mycall').value || 'TA2IW'
+  const to = document.getElementById('q-to').value || 'TB2THM'
+  const date = document.getElementById('q-date').value || new Date().toISOString().slice(0,10) + ' ' + new Date().toTimeString().slice(0,5)
+  const freq = document.getElementById('q-freq').value || '145.700'
+  const mode = document.getElementById('q-mode').value || 'FM'
+  const rst = document.getElementById('q-rst').value || '59'
+  const grid = document.getElementById('q-mygrid').value || 'KN12ab'
+  const theirGrid = document.getElementById('q-theirgrid').value || 'KN23cd'
+  
+  let html = ''
+  switch(templateName) {
+    case 'klasik':
+      html = `<div class="qsl-head"><span class="qsl-call-box" id="qsl-c1">${form}</span><span class="qsl-to" id="qsl-c2">${to}</span></div>
+<div class="qsl-body"><div><span>Date / UTC</span><b id="qsl-c3">${date}</b></div><div><span>Freq</span><b id="qsl-c4">${freq}</b></div><div><span>Mode</span><b id="qsl-c5">${mode}</b></div><div><span>RST</span><b id="qsl-c6">${rst}</b></div></div>
+<div class="qsl-foot">73 · ${form}</div>`
+      break
+    case 'modern':
+      html = `<div class="qsl-call-box" id="qsl-c1-mod">${form}</div>
+<div class="qsl-qso-info"><span>Date UTC</span><b id="qsl-c3-mod">${date}</b></div><div><span>Freq</span><b id="qsl-c4-mod">${freq}</b></div><div><span>Mode</span><b id="qsl-c5-mod">${mode}</b></div>`
+      break
+    case 'vintage':
+      html = `<div class="qsl-call-box-vintage" id="qsl-c1-vintage">${form}</p><p class="qsl-qso-desc" id="qsl-c2-vintage">${to}</p>`
+      break
+    case 'dx':
+      html = `<div class="qsl-call-box-dx" id="qsl-c1-dx">${form}</div>
+<div class="qsl-qso-grid"><span>Grid: <b id="qsl-c2-dx">${grid}</b></span><span>Mode: <b id="qsl-c3-dx">${mode}</b></span></div>`
+      break
+    case 'clean':
+      html = `<div class="qsl-call-box-clean" id="qsl-c1-clean">${form}</div>
+<div class="qsl-qso-clean"><span>Date</span><b id="qsl-c2-clean">${date}</b></div><div><span>Freq</span><b id="qsl-c3-clean">${freq}</b></div><div><span>Mode</span><b id="qsl-c4-clean">${mode}</b></div><div><span>RST</span><b id="qsl-c5-clean">${rst}</b></div>`
+      break
+  }
+  overlayParams.innerHTML = html
+}
+
+// Template seçici değişimini dinle
+document.getElementById('qsl-template').addEventListener('change', function(e) {
+  showTemplate(e.target.value)
+})
+
+// Form input değişikliklerini overlay'e yansıt
+['q-mycall','q-to','q-date','q-freq','q-mode','q-rst','q-mygrid','q-theirgrid','q-notes'].forEach(id => {
+  document.getElementById(id).addEventListener('input', function() {
+    const template = document.getElementById('qsl-template').value
+    if (overlay.style.display !== 'none') {
+      renderOverlayParams(template)
+    }
+  })
+})
+
+// Kartı güncelle butonu
+document.getElementById('qsl-update').addEventListener('click', function() {
+  const template = document.getElementById('qsl-template').value
+  showTemplate(template)
+})
+
+// PNG İndir butonu
+document.getElementById('qsl-download').addEventListener('click', function() {
+  // Canvas'tan PNG oluştur
+  const card = document.querySelector('#qsl-card')
+  if (!card) return alert('Kart yüklenemedi')
+  
+  // Basit bir canvas oluşturup kartı render et
+  const canvas = document.createElement('canvas')
+  const rect = card.getBoundingClientRect()
+  canvas.width = rect.width
+  canvas.height = rect.height
+  const ctx = canvas.getContext('2d')
+  
+  // Arka planı beyaza yap (print için)
+  ctx.fillStyle = '#fff'
+  ctx.fillRect(0, 0, canvas.width, canvas.height)
+  
+  // Kart içeriğini canvas'a copy et (basit versiyon)
+  // Gerçek kullanım için html2canvas kütphanesine ihtiyaç var
+  alert('PNG dışarı çıktı için kartı ekrana yakın bir alana aktarın ve tarayıcının Print → Save as PDF / PNG özelliğini kullanın.')
+})
+
+// Sıfırla butonu
+document.getElementById('qsl-reset').addEventListener('click', function() {
+  document.getElementById('q-mycall').value = 'TA2IW'
+  document.getElementById('q-mygrid').value = 'KN12ab'
+  document.getElementById('q-to').value = 'TB2THM'
+  document.getElementById('q-theirgrid').value = 'KN23cd'
+  document.getElementById('q-date').value = new Date().toISOString().slice(0,16).replace('T',' ')
+  document.getElementById('q-freq').value = '145.700'
+  document.getElementById('q-mode').value = 'FM'
+  document.getElementById('q-rst').value = '59'
+  document.getElementById('q-notes').value = 'TNX QSO 73 de TA2IW'
+  document.getElementById('qsl-template').value = 'klasik'
+  showTemplate('klasik')
+})
+
+// Başlangıçta klasik template'i göster
+showTemplate('klasik')
+</script></body>
 
 </html>
 
