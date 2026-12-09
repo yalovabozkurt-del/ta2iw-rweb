@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://ta2iw.rweb.site/yonetim.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script id="ta2iw-theme-early">(function(){try{var t=localStorage.getItem("ta2iw-theme");var ok=['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:'cizgi');}catch(e){}})();</script>
+<script id="ta2iw-theme-early">(function(){try{var t=localStorage.getItem("ta2iw-theme");var ok=['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:'neon');}catch(e){}})();</script>
 
 <style>
 
@@ -1143,7 +1143,7 @@
 </style>
 </head>
 
-<body data-theme="cizgi">
+<body data-theme="neon">
 
 <header>
 
@@ -1257,7 +1257,7 @@
 
     <a href="ekipman.html#satin-alma">Satın Alma</a>
 
-    <a href="kaynaklar.html#qsl">QSL Kartı</a>
+    <a href="kaynaklar.html#qsl">QSL Kartları</a>
 
     <a href="kaynaklar.html#acil">Acil Durum</a>
 
@@ -1738,7 +1738,7 @@
       }
     }
     function uygula(t) {
-      if (list.indexOf(t) < 0) t = 'cizgi';
+      if (list.indexOf(t) < 0) t = 'neon';
       document.documentElement.setAttribute('data-theme', t);
       document.body.setAttribute('data-theme', t);
       try { localStorage.setItem('ta2iw-theme', t); } catch (e) {}
@@ -1775,7 +1775,7 @@
   var menu = document.getElementById('theme-menu');
   var list = ['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];
   function apply(t) {
-    if (list.indexOf(t) < 0) t = 'cizgi';
+    if (list.indexOf(t) < 0) t = 'neon';
     document.body.setAttribute('data-theme', t);
     document.documentElement.setAttribute('data-theme', t);
     document.body.classList.remove('light');
@@ -1788,7 +1788,7 @@
   }
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  apply(saved || 'cizgi');
+  apply(saved || 'neon');
   if (btn && menu) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();

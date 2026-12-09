@@ -485,10 +485,10 @@
   @media (prefers-reduced-motion:reduce){.back-to-top{transition:none}}
 </style>
 
-<script id="ta2iw-theme-early">(function(){try{var t=localStorage.getItem("ta2iw-theme");var ok=['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:'cizgi');}catch(e){}})();</script>
+<script id="ta2iw-theme-early">(function(){try{var t=localStorage.getItem("ta2iw-theme");var ok=['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:'neon');}catch(e){}})();</script>
 </head>
 
-<body data-theme="cizgi">
+<body data-theme="neon">
 
 <header>
 
@@ -936,7 +936,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   var menu = document.getElementById('theme-menu');
   var list = ['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];
   function apply(t) {
-    if (list.indexOf(t) < 0) t = 'cizgi';
+    if (list.indexOf(t) < 0) t = 'neon';
     document.body.setAttribute('data-theme', t);
     document.documentElement.setAttribute('data-theme', t);
     document.body.classList.remove('light');
@@ -949,7 +949,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  apply(saved || 'cizgi');
+  apply(saved || 'neon');
   if (btn && menu) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
