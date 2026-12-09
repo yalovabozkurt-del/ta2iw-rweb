@@ -1679,5 +1679,49 @@
 </script>
 
 
+
+<script>
+/* ---- Tema seçici ---- */
+(function () {
+  var KEY = 'ta2iw-theme';
+  var btn = document.getElementById('theme-toggle');
+  var menu = document.getElementById('theme-menu');
+  var list = ['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];
+  function apply(t) {
+    if (list.indexOf(t) < 0) t = 'cizgi';
+    document.body.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-theme', t);
+    document.body.classList.remove('light');
+    if (menu) {
+      var items = menu.querySelectorAll('[data-theme-set]');
+      for (var i = 0; i < items.length; i++) {
+        items[i].setAttribute('aria-current', items[i].getAttribute('data-theme-set') === t ? 'true' : 'false');
+      }
+    }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved || 'cizgi');
+  if (btn && menu) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-theme-set]') : null;
+      if (!b) return;
+      apply(b.getAttribute('data-theme-set'));
+      try { localStorage.setItem(KEY, b.getAttribute('data-theme-set')); } catch (e) {}
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('click', function () {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    });
+  }
+})();
+</script>
 </body>
 </html>
