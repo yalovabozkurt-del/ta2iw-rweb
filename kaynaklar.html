@@ -3394,7 +3394,20 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
   /* Arka plan görselini canvas'a çiz (PNG çıktısı için) */
   function drawArt(x, tpl, W, H) {
-    if (currentImg) { drawImgToCanvas(x, W, H); return true; }
+    if (currentImg) {
+      var hazir = drawImgToCanvas(x, W, H);
+      /* Fotoğraf henüz yüklenmediyse: yüklenince kartı yeniden çiz */
+      if (!hazir) {
+        var kayit = LIB.images[currentImg];
+        if (kayit && kayit.el && !kayit.el.dataset.yeniden) {
+          kayit.el.dataset.yeniden = '1';
+          kayit.el.addEventListener('load', function () {
+            try { render(); } catch (e) {}
+          });
+        }
+      }
+      return true;
+    }
     if (currentArt === 'yok') return false;
     var op = currentArt === 'qkod' ? (ART_OPACITY.qkod * 1.4) : (ART_OPACITY[tpl] || .60);
     x.save();
@@ -3438,17 +3451,17 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   /* Kütüphaneden seçilen gerçek fotoğrafı tuvale sığdırıp çizer (PNG çıktısı) */
   function drawImgToCanvas(x, W, H) {
     var im = LIB.images[currentImg];
-    if (!im || !im.el || !im.el.complete || !im.el.naturalWidth) return;
+    if (!im || !im.el || !im.el.complete || !im.el.naturalWidth) return false;
     var iw = im.el.naturalWidth, ih = im.el.naturalHeight;
     var sc = Math.max(W / iw, H / ih), dw = iw * sc, dh = ih * sc;
     x.save();
-    x.globalAlpha = 0.9;
     x.drawImage(im.el, (W - dw) / 2, (H - dh) / 2, dw, dh);
     x.restore();
     x.save();
-    x.fillStyle = 'rgba(0,0,0,0.46)';
+    x.fillStyle = 'rgba(0,0,0,0.42)';
     x.fillRect(0, 0, W, H);
     x.restore();
+    return true;
   }
 
   /* ===== Görsel kütüphanesi ===== */
