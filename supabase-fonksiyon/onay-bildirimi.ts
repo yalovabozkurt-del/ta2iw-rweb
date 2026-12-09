@@ -1,19 +1,17 @@
-// TA2IW — yeni üye kaydı geldiğinde yöneticiye e-posta gönderir.
-// Supabase Edge Function (Deno). Resend API kullanır.
+// TA2IW — yeni üye kaydı geldiğinde yöneticiye e-posta gönderir (Resend).
+// Supabase Edge Function (Deno). Dosya adı index.ts olmalı.
 //
-// Kurulum:
-//   1) https://resend.com adresinde ücretsiz hesap aç, API key al.
-//   2) Supabase > Project Settings > Edge Functions > Secrets:
-//        RESEND_API_KEY = re_...
-//        ONAY_MAIL      = yalovabozkurt@gmail.com   (isteğe bağlı)
-//   3) supabase functions deploy onay-bildirimi --no-verify-jwt
-//   4) supabase secrets set ... (2. adım)
-//
-// Test:  curl -X POST https://<ref>.supabase.co/functions/v1/onay-bildirimi \
-//          -H "Content-Type: application/json" \
-//          -d '{"record":{"name":"Test","callsign":"TA2TEST","email":"a@b.c","city":"Yalova"}}'
+// Gerekli secret'lar (Supabase > Edge Functions > Secrets):
+//   RESEND_API_KEY = re_...
+//   ONAY_MAIL      = yalovabozkurt@gmail.com   (isteğe bağlı)
+//   GONDEREN       = TA2IW <onboarding@resend.dev>  (isteğe bağlı)
 
 const RESEND_URL = 'https://api.resend.com/emails';
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
 
 interface Uye {
   name?: string;
@@ -23,26 +21,29 @@ interface Uye {
   created_at?: string;
 }
 
-function kacis(s: string): string {
+function json(govde: unknown, durum = 200): Response {
+  return new Response(JSON.stringify(govde), {
+    status: durum,
+    headers: { ...CORS, 'Content-Type': 'application/json' },
+  });
+}
+
+function kacis(s: unknown): string {
   return String(s ?? '').replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string)
   );
 }
 
 Deno.serve(async (req: Request) => {
-  if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ ok: false, hata: 'POST bekleniyor' }), { status: 405 });
-  }
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
+  if (req.method !== 'POST') return json({ ok: false, hata: 'POST bekleniyor' }, 405);
 
   const apiKey = Deno.env.get('RESEND_API_KEY');
   const alici = Deno.env.get('ONAY_MAIL') ?? 'yalovabozkurt@gmail.com';
-  const gonderen = Deno.env.get('GONDEREN') ?? 'TA2IW <onay@ta2iw.rweb.site>';
+  const gonderen = Deno.env.get('GONDEREN') ?? 'TA2IW <onboarding@resend.dev>';
 
   if (!apiKey) {
-    return new Response(JSON.stringify({ ok: false, hata: 'RESEND_API_KEY tanimli degil' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return json({ ok: false, hata: 'RESEND_API_KEY tanimli degil' }, 500);
   }
 
   let uye: Uye = {};
@@ -50,17 +51,14 @@ Deno.serve(async (req: Request) => {
     const govde = await req.json();
     uye = (govde?.record ?? govde ?? {}) as Uye;
   } catch (_e) {
-    return new Response(JSON.stringify({ ok: false, hata: 'gecersiz JSON' }), {
-      status: 400,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    return json({ ok: false, hata: 'gecersiz JSON' }, 400);
   }
 
-  const call = (uye.callsign ?? '-').toUpperCase();
+  const call = String(uye.callsign ?? '-').toUpperCase();
   const ad = uye.name ?? '-';
   const eposta = uye.email ?? '-';
   const sehir = uye.city ?? '-';
-  const tarih = (uye.created_at ?? new Date().toISOString()).slice(0, 10);
+  const tarih = String(uye.created_at ?? new Date().toISOString()).slice(0, 10);
 
   const konu = `TA2IW üyelik onayı: ${call}`;
   const html = `
@@ -94,22 +92,10 @@ Deno.serve(async (req: Request) => {
 
   const yanit = await fetch(RESEND_URL, {
     method: 'POST',
-    headers: {
-      'Authorization': `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: gonderen,
-      to: [alici],
-      subject: konu,
-      html,
-      text: metin,
-    }),
+    headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: gonderen, to: [alici], subject: konu, html, text: metin }),
   });
 
   const sonuc = await yanit.text();
-  return new Response(
-    JSON.stringify({ ok: yanit.ok, durum: yanit.status, resend: sonuc }),
-    { status: yanit.ok ? 200 : 502, headers: { 'Content-Type': 'application/json' } }
-  );
+  return json({ ok: yanit.ok, durum: yanit.status, resend: sonuc }, yanit.ok ? 200 : 502);
 });
