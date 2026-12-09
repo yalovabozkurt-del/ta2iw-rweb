@@ -3402,28 +3402,14 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
   function drawArt(x, tpl, W, H) {
     if (currentImg) {
-      var hazir = drawImgToCanvas(x, W, H);
-      /* Fotoğraf henüz yüklenmediyse: yüklenince kartı yeniden çiz */
-      if (!hazir) {
-        var kayit = LIB.images[currentImg];
-        if (!kayit) {
-          for (var kk in LIB.images) {
-            if (LIB.images[kk] && LIB.images[kk].src === currentImg) { kayit = LIB.images[kk]; break; }
-          }
-        }
-        if (kayit && kayit.el && !kayit.el.dataset.yeniden) {
-          kayit.el.dataset.yeniden = '1';
-          kayit.el.addEventListener('load', function () {
-            try { render(); } catch (e) {}
-          });
-        }
-      }
-      return true;
+      /* Fotoğraf çizilemediyse false döner; drawCardToCanvas bunu c.hazir'a yazar
+         ve indirme işlemi fotoğraf hazır olana kadar bekler. */
+      return drawImgToCanvas(x, W, H);
     }
     if (currentArt === 'yok') return false;
     var op = currentArt === 'qkod' ? (ART_OPACITY.qkod * 1.4) : (ART_OPACITY[tpl] || .60);
     x.save();
-    x.globalAlpha = op;
+    x.globalAlpha = op;   /* çizgi/sembol arka planlar yarı saydam */
     x.strokeStyle = '#ffffff';
     x.fillStyle = '#ffffff';
     x.lineWidth = 6;
@@ -3497,7 +3483,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     x.fillStyle = 'rgba(0,0,0,0.42)';
     x.fillRect(0, 0, W, H);
     x.restore();
-    return true;
+    return true;   /* fotoğraf çizildi */
   }
 
   /* ===== Görsel kütüphanesi ===== */
