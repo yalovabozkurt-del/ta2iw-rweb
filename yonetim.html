@@ -1111,6 +1111,11 @@
   .adm-ok{color:#15803d}
   .adm-wait{color:var(--brand-dark)}
   .adm-empty{color:var(--muted);font-size:14px;padding:8px 0}
+  .adm-temalar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .adm-temalar button{width:auto;padding:10px 12px;font-size:13.5px;font-weight:700;cursor:pointer;
+    border:2px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);font-family:inherit}
+  .adm-temalar button:hover{background:var(--brand-soft)}
+  .adm-temalar button[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand-dark)}
   .adm-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);
     background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:8px;font-size:14px;font-weight:700;
     box-shadow:0 6px 24px rgba(0,0,0,.28);opacity:0;transition:.28s;z-index:999;pointer-events:none}
@@ -1311,6 +1316,27 @@
   </section>
 
   <div class="adm-toast" id="adm-toast"></div>
+
+  <section class="adm-wrap">
+    <div class="adm-card" style="margin-top:26px">
+      <h2>🎨 Renk teması</h2>
+      <p class="sub">Seçtiğin tema tüm sitede hatırlanır.</p>
+      <div class="adm-temalar" id="adm-temalar">
+        <button type="button" data-tema="cizgi">Çizgi roman</button>
+        <button type="button" data-tema="murekkep">Mürekkep</button>
+        <button type="button" data-tema="gece">Gece mavisi</button>
+        <button type="button" data-tema="neon">Neon mor</button>
+        <button type="button" data-tema="orman">Orman</button>
+        <button type="button" data-tema="gunbatimi">Gün batımı</button>
+        <button type="button" data-tema="okyanus">Okyanus</button>
+        <button type="button" data-tema="lavanta">Lavanta</button>
+        <button type="button" data-tema="kagit">Kağıt (sade)</button>
+        <button type="button" data-tema="terminal">Terminal</button>
+        <button type="button" data-tema="kagitkoyu">Kağıt koyu</button>
+        <button type="button" data-tema="pembe">Pembe</button>
+      </div>
+    </div>
+  </section>
 
 </main>
 
@@ -1667,6 +1693,35 @@
       });
     }
   });
+
+  // Renk teması düğmeleri
+  (function () {
+    var kutu = $('adm-temalar');
+    if (!kutu) return;
+    var list = ['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];
+    function isaretle(t) {
+      var bs = kutu.querySelectorAll('[data-tema]');
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].setAttribute('aria-pressed', bs[i].getAttribute('data-tema') === t ? 'true' : 'false');
+      }
+    }
+    function uygula(t) {
+      if (list.indexOf(t) < 0) t = 'cizgi';
+      document.documentElement.setAttribute('data-theme', t);
+      document.body.setAttribute('data-theme', t);
+      try { localStorage.setItem('ta2iw-theme', t); } catch (e) {}
+      isaretle(t);
+    }
+    var aktif = 'cizgi';
+    try { aktif = localStorage.getItem('ta2iw-theme') || 'cizgi'; } catch (e) {}
+    isaretle(aktif);
+    kutu.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-tema]') : null;
+      if (!b) return;
+      uygula(b.getAttribute('data-tema'));
+      toast('Tema: ' + b.textContent);
+    });
+  })();
 
   // Oturum açıksa doğrudan panele
   try {
