@@ -3399,6 +3399,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       /* Fotoğraf henüz yüklenmediyse: yüklenince kartı yeniden çiz */
       if (!hazir) {
         var kayit = LIB.images[currentImg];
+        if (!kayit) {
+          for (var kk in LIB.images) {
+            if (LIB.images[kk] && LIB.images[kk].src === currentImg) { kayit = LIB.images[kk]; break; }
+          }
+        }
         if (kayit && kayit.el && !kayit.el.dataset.yeniden) {
           kayit.el.dataset.yeniden = '1';
           kayit.el.addEventListener('load', function () {
@@ -3450,7 +3455,15 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
   /* Kütüphaneden seçilen gerçek fotoğrafı tuvale sığdırıp çizer (PNG çıktısı) */
   function drawImgToCanvas(x, W, H) {
+    /* LIB.images anahtarları 'lib-kule', 'up-123' gibidir; currentImg ise
+       'gorseller/kule.jpg' veya data URL tutar. Önce anahtarla, olmazsa
+       kaynak adresi eşleşen görselle dene. */
     var im = LIB.images[currentImg];
+    if (!im) {
+      for (var k in LIB.images) {
+        if (LIB.images[k] && LIB.images[k].src === currentImg) { im = LIB.images[k]; break; }
+      }
+    }
     if (!im || !im.el || !im.el.complete || !im.el.naturalWidth) return false;
     var iw = im.el.naturalWidth, ih = im.el.naturalHeight;
     var sc = Math.max(W / iw, H / ih), dw = iw * sc, dh = ih * sc;
