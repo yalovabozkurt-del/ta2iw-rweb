@@ -747,7 +747,7 @@
 
   /* QSL */
 
-  .qsl-builder{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;margin-top:30px;align-items:start}
+  .qsl-builder{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:24px;margin-top:30px;align-items:start}
 
   .qsl-card{background:linear-gradient(135deg,#0d2a44,#123a5c);border:1px solid var(--line);border-radius:14px;padding:22px;color:#e8f2fb}
 
@@ -768,6 +768,64 @@
   .qsl-foot{margin-top:16px;text-align:right;font-family:var(--mono);font-size:14px;color:#7fe3c4}
 
   .qsl-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .qsl-builder .sub-title,.qsl-builder>p{grid-column:1/-1}
+
+  .qsl-preview-wrap{position:relative;display:flex;justify-content:center;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:18px;overflow:hidden}
+
+  .qsl-preview-inner{position:relative;width:100%;max-width:620px}
+
+  .qsl-card-bg{position:relative;aspect-ratio:3/2;border-radius:16px;padding:26px 26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+
+  .qsl-card-bg::before{content:"";position:absolute;inset:0;background-image:var(--qsl-art);background-size:cover;background-position:center;background-repeat:no-repeat;opacity:var(--qsl-art-opacity,.16);pointer-events:none}
+
+  .qsl-card-bg::after{content:"";position:absolute;inset:0;background:var(--qsl-scrim,transparent);pointer-events:none}
+
+  .qsl-card-bg>*{position:relative;z-index:1}
+
+  .qsl-art-picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;padding:0;grid-column:1/-1}
+
+  .qsl-art-picker>span{font-weight:700;margin-right:4px}
+
+  .qsl-art-opt{border:2px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;line-height:1.1}
+
+  .qsl-art-opt[aria-pressed="true"]{background:var(--brand);color:var(--card);border-color:var(--brand);font-weight:700}
+
+  .qsl-card-bg.qsl-klasik{background:linear-gradient(135deg,#1b2a4a,#0f172a);border:3px solid #3b82f6;color:#e2e8f0}
+
+  .qsl-card-bg.qsl-modern{background:#0f172a;border:2px solid #334155;color:#f8fafc}
+
+  .qsl-card-bg.qsl-vintage{background:#fef3c7;border:4px double #78350f;color:#451a03}
+
+  .qsl-card-bg.qsl-dx{background:linear-gradient(135deg,#064e3b,#022c22);border:3px solid #10b981;color:#ecfdf5}
+
+  .qsl-card-bg.qsl-clean{background:#ffffff;border:2px solid #e2e8f0;color:#0f172a}
+
+  .qsl-brand{font-size:12px;letter-spacing:.22em;text-transform:uppercase;opacity:.72;font-family:var(--mono)}
+
+  .qsl-callbox{font-family:var(--mono);font-size:clamp(26px,4.4vw,44px);font-weight:800;letter-spacing:.06em;line-height:1.1}
+
+  .qsl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+
+  .qsl-toradio{font-family:var(--mono);font-size:clamp(14px,2vw,20px);font-weight:700;text-align:right}
+
+  .qsl-toradio small{display:block;font-size:10px;letter-spacing:.16em;opacity:.7;font-weight:600}
+
+  .qsl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:14px}
+
+  .qsl-grid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+
+  .qsl-grid span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;opacity:.7}
+
+  .qsl-grid b{font-family:var(--mono);font-size:clamp(12px,1.7vw,16px);overflow-wrap:anywhere}
+
+  .qsl-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:14px;padding-top:10px;border-top:1px solid currentColor;font-family:var(--mono);font-size:clamp(11px,1.5vw,14px)}
+
+  .qsl-foot .qsl-notes{opacity:.85;font-family:inherit;max-width:70%;overflow-wrap:anywhere}
+
+  .qsl-card-bg.qsl-vintage .qsl-foot,.qsl-card-bg.qsl-vintage .qsl-grid span{opacity:.95}
+
+  @media(max-width:520px){.qsl-card-bg{padding:16px}.qsl-grid{grid-template-columns:1fr 1fr;gap:6px 10px}}
+
 
   @media(max-width:860px){.qsl-builder{grid-template-columns:1fr}}
 
@@ -1066,10 +1124,10 @@
   @media (prefers-reduced-motion:reduce){.back-to-top{transition:none}}
 </style>
 
-<script id="ta2iw-theme-early">(function(){try{var t=localStorage.getItem("ta2iw-theme");var ok=['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:'cizgi');}catch(e){}})();</script>
+<script id="ta2iw-theme-early">(function(){try{var t=localStorage.getItem("ta2iw-theme");var ok=['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:'neon');}catch(e){}})();</script>
 </head>
 
-<body data-theme="cizgi">
+<body data-theme="neon">
 
 
 
@@ -1181,7 +1239,7 @@
 
     <a href="ekipman.html#satin-alma">Satın Alma</a>
 
-    <a href="kaynaklar.html#qsl">QSL Kartı</a>
+    <a href="kaynaklar.html#qsl">QSL Kartları</a>
 
     <a href="kaynaklar.html#acil">Acil Durum</a>
 
@@ -1497,11 +1555,37 @@
 
 
 
-      <div   <section class="qsl-builder">
+      <section class="qsl-builder">
 
         <h3 class="sub-title">QSL Kart Oluşturucu</h3>
 
         <p class="muted" style="margin-bottom:16px">Şablon seçin, formu doldurun, kartı görüntüleyin ve PNG olarak indirin ya da yazdırın.</p>
+
+        <!-- Kart arka plan görseli -->
+        <div class="qsl-art-picker" role="group" aria-label="Kart arka plan görseli">
+          <span>Arka plan:</span>
+          <button type="button" class="qsl-art-opt" data-art="anten" aria-pressed="false">📡 Anten direği</button>
+          <button type="button" class="qsl-art-opt" data-art="dalga" aria-pressed="false">〜 Radyo dalgaları</button>
+          <button type="button" class="qsl-art-opt" data-art="telsiz" aria-pressed="false">📻 Telsiz cihazı</button>
+          <button type="button" class="qsl-art-opt" data-art="harita" aria-pressed="false">🗺️ Dünya haritası</button>
+          <button type="button" class="qsl-art-opt" data-art="qkod" aria-pressed="false">🔠 Q kodları</button>
+          <button type="button" class="qsl-art-opt" data-art="yok" aria-pressed="true">▢ Sade</button>
+          <button type="button" class="qsl-art-opt qsl-art-opt--lib" id="qsl-lib-open" aria-pressed="false" aria-expanded="false">🖼️ Görseller</button>
+        </div>
+
+        <!-- Görsel kütüphanesi -->
+        <div class="qsl-gallery" id="qsl-gallery" hidden>
+          <h4>Arka plan görselleri</h4>
+          <p class="hint">Kategori seç, gerçek fotoğrafa tıkla; kartın arkasına hemen uygulanır. (Fotoğraflar Wikimedia Commons'tan, CC lisanslı.)</p>
+          <div class="qsl-cats" id="qsl-cats" role="group" aria-label="Görsel kategorisi"></div>
+          <div class="qsl-grid" id="qsl-grid"></div>
+          <div class="qsl-up">
+            <label for="qsl-file">Bilgisayarımdan yükle:</label>
+            <input type="file" id="qsl-file" accept="image/png,image/jpeg,image/webp">
+            <span class="muted">PNG/JPG · en fazla 5 MB · yüklediğiniz görsel tarayıcıda saklanır</span>
+          </div>
+        </div>
+        </div>
 
         <!-- Şablon Seçici -->
         <div class="qsl-template-selector" style="margin-bottom:20px">
@@ -1516,42 +1600,9 @@
         </div>
 
         <!-- Önizleme Kartı -->
-        <div class="qsl-preview-wrap" style="position:relative">
-          <div class="qsl-card-bg" style="position:absolute;inset:0;border-radius:16px;padding:32px 24px;display:flex;flex-direction:column;justify-content:space-between;">
-            <!-- Klasik şablon -->
-            <div class="qsl-template-box" id="qsl-klasik" style="display:none;">
-              <div class="qsl-head"><span class="qsl-call-box" id="qsl-c1">TA2IW</span><span class="qsl-to" id="qsl-c2">TO RADIO: —</span></div>
-              <div class="qsl-body"><div><span>Date / UTC</span><b id="qsl-c3">—</b></div><div><span>Freq</span><b id="qsl-c4">—</b></div><div><span>Mode</span><b id="qsl-c5">—</b></div><div><span>RST</span><b id="qsl-c6">—</b></div></div>
-              <div class="qsl-foot">73 · TA2IW</div>
-            </div>
-            <!-- Modern şablon -->
-            <div class="qsl-template-box" id="qsl-modern" style="display:none">
-              <div class="qsl-call-box" id="qsl-c1-mod">TA2IW</div>
-              <div class="qsl-qso-info"><span>Date UTC</span><b id="qsl-c3-mod">—</b></div><div><span>Freq</span><b id="qsl-c4-mod">—</b></div><div><span>Mode</span><b id="qsl-c5-mod">—</b></div>
-            </div>
-            <!-- Vintage şablon -->
-            <div class="qsl-template-box" id="qsl-vintage" style="display:none">
-              <div class="qsl-call-box-vintage" id="qsl-c1-vintage">TA2IW</div>
-              <p class="qsl-qso-desc" id="qsl-c2-vintage">TO RADIO: —</p>
-            </div>
-            <!-- DX şablonu -->
-            <div class="qsl-template-box" id="qsl-dx" style="display:none">
-              <div class="qsl-call-box-dx" id="qsl-c1-dx">TA2IW</div>
-              <div class="qsl-qso-grid"><span>Grid: <b id="qsl-c2-dx">—</b></span><span>Mode: <b id="qsl-c3-dx">—</b></span></div>
-            </div>
-            <!-- Clean şablon -->
-            <div class="qsl-template-box" id="qsl-clean" style="display:none">
-              <div class="qsl-call-box-clean" id="qsl-c1-clean">TA2IW</div>
-              <div class="qsl-qso-clean"><span>Date</span><b id="qsl-c2-clean">—</b></div><div><span>Freq</span><b id="qsl-c3-clean">—</b></div><div><span>Mode</span><b id="qsl-c4-clean">—</b></div><div><span>RST</span><b id="qsl-c5-clean">—</b></div>
-            </div>
-          </div>
-          <div class="qsl-card-overlay" id="qsl-overlay" style="position:absolute;inset:0;border-radius:16px;padding:24px 20px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);display:none;flex-direction:column;gap:12px">
-            <div class="qsl-form-params" id="qsl-form-params"></div>
-            <div style="text-align:center">
-              <button class="btn btn-small" id="qsl-apply">Uygula</button>
-              <button class="btn btn-small btn-ghost" id="qsl-download2">⬇ PNG Al</button>
-            </div>
-          </div>
+        <!-- Önizleme Kartı -->
+        <div class="qsl-preview-wrap">
+          <div class="qsl-card-bg" id="qsl-card-bg"></div>
         </div>
 
         <!-- Form -->
@@ -1602,10 +1653,17 @@
             <button class="btn btn-ghost" id="qsl-print" type="button">🖨️ Yazdır</button>
             <button class="btn btn-ghost" id="qsl-reset" type="button">↺ Sıfırla</button>
           </div>
+          <p id="qsl-toast" aria-live="polite" style="margin:12px 0 0;font-size:13.5px;color:var(--brand-dark);opacity:0;transition:opacity .2s;min-height:18px"></p>
 
         </div>
 
-      </div><section id="sozluk" class="soft">
+      </section>
+
+    </div>
+
+  </section>
+
+  <section id="sozluk" class="soft">
 
     <div class="wrap">
 
@@ -1854,7 +1912,7 @@
 
 var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliyet, çağrı işareti, ilk telsiz ve ilk temas", "ids": ["nedir", "baslangic", "bantlar", "qkod", "sss"]}, {"file": "roleler", "title": "Röleler & DMR", "desc": "Röle mantığı, Yalova röleleri, reflektörler, DMR ID", "ids": ["roleler", "dmrid", "programlama", "dijital"]}, {"file": "araclar", "title": "Araçlar", "desc": "Frekans hesabı, anten boyu, Q kodu, mors, kütük üretici", "ids": ["araclar", "mors", "codeplug"]}, {"file": "sinav", "title": "Ehliyet & Sınav", "desc": "Sınav konuları, deneme testi, sınav takvimi", "ids": ["sinav", "takvim"]}, {"file": "ekipman", "title": "Ekipman", "desc": "Markalar, satın alma rehberi, antenler, marine & PMR", "ids": ["markalar", "satin-alma", "anten", "marin"]}, {"file": "kaynaklar", "title": "Kaynaklar", "desc": "Videolar, uygulamalar, Telegram, QSL, sözlük, acil durum", "ids": ["videolar", "uygulamalar", "telegram", "qsl", "sozluk", "acil", "blog"]}, {"file": "iletisim", "title": "İletişim", "desc": "Kayıt ve iletişim", "ids": ["kayit", "iletisim"]}];
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  (function(){ var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear(); })();
 
   /* ================= TA2IW — site araçları ================= */
 
@@ -1867,7 +1925,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   var menu = document.getElementById('theme-menu');
   var list = ['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];
   function apply(t) {
-    if (list.indexOf(t) < 0) t = 'cizgi';
+    if (list.indexOf(t) < 0) t = 'neon';
     document.body.setAttribute('data-theme', t);
     document.documentElement.setAttribute('data-theme', t);
     document.body.classList.remove('light');
@@ -1880,7 +1938,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   }
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  apply(saved || 'cizgi');
+  apply(saved || 'neon');
   if (btn && menu) {
     btn.addEventListener('click', function (e) {
       e.stopPropagation();
@@ -1992,6 +2050,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
       var hits = 0;
 
+      var frag = document.createDocumentFragment();
+
       index.forEach(function (item) {
 
         var pos = item.body.toLowerCase().indexOf(q);
@@ -2018,7 +2078,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
         a.addEventListener('click', function () { bar.classList.remove('open'); });
 
-        out.appendChild(a);
+        frag.appendChild(a);
 
       });
 
@@ -2030,9 +2090,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
         d.textContent = 'Sonuç bulunamadı.';
 
-        out.appendChild(d);
+        frag.appendChild(d);
 
       }
+
+      out.appendChild(frag);
 
     }
 
@@ -2490,33 +2552,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
 
 
-  // ---- QSL kart ----
-
-  (function () {
-
-    var map = [['q-to','qsl-c2','TO RADIO: '],['q-date','qsl-c3',''],['q-freq','qsl-c4',''],['q-mode','qsl-c5',''],['q-rst','qsl-c6','']];
-
-    var ready = map.every(function (p) { return document.getElementById(p[0]); });
-
-    if (!ready) return;
-
-    function sync() {
-
-      map.forEach(function (p) {
-
-        var v = document.getElementById(p[0]).value.trim();
-
-        document.getElementById(p[1]).textContent = v ? p[2] + v : '—';
-
-      });
-
-    }
-
-    map.forEach(function (p) { document.getElementById(p[0]).addEventListener('input', sync); });
-
-    sync();
-
-  })();
+  // ---- QSL kart ---- (eski, kullanılmayan senkronizasyon kaldırıldı; kartı QSL bloğu çiziyor)
 
 
 
@@ -3082,172 +3118,591 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
 
 <script>
-// QSL Kart Şablonları ve Görselleştirme
+/* ===== QSL Kart Oluşturucu ===== */
+(function () {
+  'use strict';
 
-// Template verileri (renkler, stiller)
-const qslTemplates = {
-  klasik: {
-    bg: 'linear-gradient(135deg,#1b2a4a,#0f172a)',
-    cardBorder: '3px solid #3b82f6',
-    textColor: '#e2e8f0',
-    callColor: '#60a5fa',
-    labelColor: '#94a3b8',
-    footColor: '#3b82f6',
-    description: 'Geleneksel kartpostal stili, büro (QSL bureau) üzerinden gönderilir.'
-  },
-  modern: {
-    bg: '#0f172a',
-    cardBorder: '2px solid #334155',
-    textColor: '#f8fafc',
-    callColor: '#38bdf8',
-    labelColor: '#64748b',
-    footColor: '#94a3b8',
-    description: 'Minimal temiz tasarım, modern amatör radio stili.'
-  },
-  vintage: {
-    bg: '#fef3c7',
-    cardBorder: '4px double #78350f',
-    textColor: '#451a03',
-    callColor: '#78350f',
-    labelColor: '#92400e',
-    footColor: '#78350f',
-    description: 'Vintage/retro look, eski QSL kartlarının estetiği.'
-  },
-  dx: {
-    bg: 'linear-gradient(135deg,#064e3b,#022c22)',
-    cardBorder: '3px solid #10b981',
-    textColor: '#ecfdf5',
-    callColor: '#34d399',
-    labelColor: '#6ee7b7',
-    footColor: '#10b981',
-    description: 'DX ve yarışma kartları, ofta yeşil/kuş örtüsü detaylar.'
-  },
-  clean: {
-    bg: '#ffffff',
-    cardBorder: '2px solid #e2e8f0',
-    textColor: '#0f172a',
-    callColor: '#1e293b',
-    labelColor: '#64748b',
-    footColor: '#64748b',
-    description: 'Resmi/tescil kartı temiz görünüm, ofis kullanımı.'
+  var TEMPLATES = ['klasik', 'modern', 'vintage', 'dx', 'clean'];
+
+  /* --- Arka plan görselleri (SVG ile üretilir, dış dosya gerekmez) --- */
+  function svgUrl(inner, w, h, stroke, fill) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '">' +
+      '<g fill="none" stroke="' + (stroke || '#ffffff') + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">' +
+      inner + '</g></svg>';
+    return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(svg) + '")';
   }
-}
 
-// Template kartı elementleri
-const templateBoxes = {
-  klasik: document.getElementById('qsl-klasik'),
-  modern: document.getElementById('qsl-modern'),
-  vintage: document.getElementById('qsl-vintage'),
-  dx: document.getElementById('qsl-dx'),
-  clean: document.getElementById('qsl-clean')
-}
-
-// Overlay elementleri
-const overlay = document.getElementById('qsl-overlay')
-const overlayParams = document.getElementById('qsl-form-params')
-
-// Template'ları gizle/göster
-function showTemplate(name) {
-  // Tüm box'ları gizle
-  Object.values(templateBoxes).forEach(box => box.style.display = 'none')
-  // Seçili template'i göster
-  if (templateBoxes[name]) {
-    templateBoxes[name].style.display = 'block'
-  }
-  // Overlay'i göster
-  overlay.style.display = 'block'
-  renderOverlayParams(name)
-}
-
-// Overlay parametrelerini doldur
-function renderOverlayParams(templateName) {
-  const form = document.getElementById('q-mycall').value || 'TA2IW'
-  const to = document.getElementById('q-to').value || 'TB2THM'
-  const date = document.getElementById('q-date').value || new Date().toISOString().slice(0,10) + ' ' + new Date().toTimeString().slice(0,5)
-  const freq = document.getElementById('q-freq').value || '145.700'
-  const mode = document.getElementById('q-mode').value || 'FM'
-  const rst = document.getElementById('q-rst').value || '59'
-  const grid = document.getElementById('q-mygrid').value || 'KN12ab'
-  const theirGrid = document.getElementById('q-theirgrid').value || 'KN23cd'
-  
-  let html = ''
-  switch(templateName) {
-    case 'klasik':
-      html = `<div class="qsl-head"><span class="qsl-call-box" id="qsl-c1">${form}</span><span class="qsl-to" id="qsl-c2">${to}</span></div>
-<div class="qsl-body"><div><span>Date / UTC</span><b id="qsl-c3">${date}</b></div><div><span>Freq</span><b id="qsl-c4">${freq}</b></div><div><span>Mode</span><b id="qsl-c5">${mode}</b></div><div><span>RST</span><b id="qsl-c6">${rst}</b></div></div>
-<div class="qsl-foot">73 · ${form}</div>`
-      break
-    case 'modern':
-      html = `<div class="qsl-call-box" id="qsl-c1-mod">${form}</div>
-<div class="qsl-qso-info"><span>Date UTC</span><b id="qsl-c3-mod">${date}</b></div><div><span>Freq</span><b id="qsl-c4-mod">${freq}</b></div><div><span>Mode</span><b id="qsl-c5-mod">${mode}</b></div>`
-      break
-    case 'vintage':
-      html = `<div class="qsl-call-box-vintage" id="qsl-c1-vintage">${form}</p><p class="qsl-qso-desc" id="qsl-c2-vintage">${to}</p>`
-      break
-    case 'dx':
-      html = `<div class="qsl-call-box-dx" id="qsl-c1-dx">${form}</div>
-<div class="qsl-qso-grid"><span>Grid: <b id="qsl-c2-dx">${grid}</b></span><span>Mode: <b id="qsl-c3-dx">${mode}</b></span></div>`
-      break
-    case 'clean':
-      html = `<div class="qsl-call-box-clean" id="qsl-c1-clean">${form}</div>
-<div class="qsl-qso-clean"><span>Date</span><b id="qsl-c2-clean">${date}</b></div><div><span>Freq</span><b id="qsl-c3-clean">${freq}</b></div><div><span>Mode</span><b id="qsl-c4-clean">${mode}</b></div><div><span>RST</span><b id="qsl-c5-clean">${rst}</b></div>`
-      break
-  }
-  overlayParams.innerHTML = html
-}
-
-// Template seçici değişimini dinle
-document.getElementById('qsl-template').addEventListener('change', function(e) {
-  showTemplate(e.target.value)
-})
-
-// Form input değişikliklerini overlay'e yansıt
-['q-mycall','q-to','q-date','q-freq','q-mode','q-rst','q-mygrid','q-theirgrid','q-notes'].forEach(id => {
-  document.getElementById(id).addEventListener('input', function() {
-    const template = document.getElementById('qsl-template').value
-    if (overlay.style.display !== 'none') {
-      renderOverlayParams(template)
+  var ART = {
+    anten: function () {
+      return svgUrl(
+        '<path d="M300 640 L480 120 L660 640"/><path d="M390 400 L570 400"/><path d="M350 520 L610 520"/>' +
+        '<path d="M180 640 L780 640"/><circle cx="480" cy="120" r="16"/>' +
+        '<path d="M480 96 q-70 -60 -140 -10"/><path d="M480 70 q-110 -90 -220 -20"/>' +
+        '<path d="M480 96 q70 -60 140 -10"/><path d="M480 70 q110 -90 220 -20"/>', 960, 720);
+    },
+    dalga: function () {
+      var arcs = '';
+      for (var i = 0; i < 6; i++) {
+        var r = 60 + i * 62;
+        arcs += '<path d="M' + (110 - r) + ' 300 a' + r + ' ' + r + ' 0 0 1 0 ' + (2 * r) + '"/>';
+      }
+      arcs += '<circle cx="110" cy="300" r="14"/><path d="M110 300 L960 300" stroke-dasharray="18 26"/>' +
+              '<path d="M620 180 q90 120 0 240"/><path d="M700 140 q130 160 0 320"/>';
+      return svgUrl(arcs, 960, 600);
+    },
+    telsiz: function () {
+      return svgUrl(
+        '<rect x="330" y="150" width="300" height="430" rx="30"/>' +
+        '<rect x="375" y="205" width="210" height="110" rx="12"/>' +
+        '<circle cx="420" cy="400" r="34"/><circle cx="530" cy="400" r="34"/>' +
+        '<rect x="385" y="470" width="60" height="60" rx="10"/><rect x="465" y="470" width="60" height="60" rx="10"/>' +
+        '<path d="M420 150 L420 60"/><path d="M530 150 L530 60"/>' +
+        '<path d="M260 580 L700 580"/>' +
+        '<path d="M700 300 q90 -70 180 0"/><path d="M730 240 q120 -100 240 0"/>', 960, 720);
+    },
+    harita: function () {
+      return svgUrl(
+        '<circle cx="480" cy="330" r="250"/><ellipse cx="480" cy="330" rx="250" ry="110"/>' +
+        '<ellipse cx="480" cy="330" rx="110" ry="250"/><path d="M230 330 L730 330"/><path d="M480 80 L480 580"/>' +
+        '<path d="M330 200 q60 40 120 0 q60 -40 120 0" /><path d="M340 470 q70 -50 140 0 q70 50 140 0"/>' +
+        '<circle cx="620" cy="250" r="12"/><circle cx="380" cy="420" r="12"/>' +
+        '<path d="M620 250 L380 420" stroke-dasharray="10 18"/>', 960, 660);
+    },
+    qkod: function () {
+      var words = ['QRZ', 'QTH', 'QSL', 'QSO', 'QSY', 'QRM', 'QSB', 'QRT', '73', 'CQ'];
+      var out = '';
+      words.forEach(function (w, i) {
+        var col = i % 2, row = Math.floor(i / 2);
+        var x = 90 + col * 420, y = 150 + row * 120;
+        out += '<text x="' + x + '" y="' + y + '" font-family="ui-monospace,monospace" font-size="84" font-weight="800" fill="currentColor" stroke="none" opacity="1">' + w + '</text>';
+      });
+      return 'url("data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720">' +
+        '<g fill="#ffffff" stroke="none">' + out + '</g></svg>') + '")';
     }
-  })
-})
+  };
 
-// Kartı güncelle butonu
-document.getElementById('qsl-update').addEventListener('click', function() {
-  const template = document.getElementById('qsl-template').value
-  showTemplate(template)
-})
+  var ART_OPACITY = { klasik: .60, modern: .50, vintage: .55, dx: .62, clean: .40, qkod: .28 };
+  var currentArt = 'yok';
+  var currentImg = null;   /* kütüphaneden / yüklemeden gelen görsel (data URL) */
 
-// PNG İndir butonu
-document.getElementById('qsl-download').addEventListener('click', function() {
-  // Print dialogu aç ve PDF/yazdırma seçeneklerini sun
-  window.print()
-  // Tarayıcı PDF olarak kaydet seçeneğini kullanır
-  alert('Kart yazdırıldı. Tarayıcıdaki "Kaydet" seçeneği ile PDF olarak kaydedebilirsiniz.')
-})
+  function applyArt() {
+    if (!cardBg) return;
+    var sel = el('qsl-template');
+    var tpl = sel && TEMPLATES.indexOf(sel.value) >= 0 ? sel.value : 'klasik';
+    var url = currentImg ? 'url("' + currentImg + '")' : (ART[currentArt] ? ART[currentArt]() : 'none');
+    cardBg.style.setProperty('--qsl-art', url);
+    var op = currentArt === 'qkod' ? ART_OPACITY.qkod : (ART_OPACITY[tpl] || .60);
+    cardBg.style.setProperty('--qsl-art-opacity', String(op));
+    var scrim = tpl === 'clean'
+      ? 'linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.78))'
+      : (currentImg
+          ? 'linear-gradient(180deg,rgba(0,0,0,.46),rgba(0,0,0,.62))'
+          : 'linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.34))');
+    var hasArt = !!currentImg || currentArt !== 'yok';
+    cardBg.style.setProperty('--qsl-scrim', hasArt ? scrim : 'transparent');
+    var btns = document.querySelectorAll('.qsl-art-opt');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-art') === currentArt ? 'true' : 'false');
+    }
+  }
 
-// Sıfırla butonu
-document.getElementById('qsl-reset').addEventListener('click', function() {
-  // Tüm form alanlarını sıfırla
-  const form = document.querySelector('#qsl-form')
-  if (form) form.reset()
-  // Template'i klasik yap ve göster
-  document.getElementById('qsl-template').value = 'klasik'
-  showTemplate('klasik')
-  // Başlangıç değerlerini de koru
-  document.getElementById('q-mycall').defaultValue = 'TA2IW'
-  document.getElementById('q-mygrid').defaultValue = 'KN12ab'
-  document.getElementById('q-to').defaultValue = 'TB2THM'
-  document.getElementById('q-theirgrid').defaultValue = 'KN23cd'
-  document.getElementById('q-date').defaultValue = new Date().toISOString().slice(0,16).replace('T',' ')
-  document.getElementById('q-freq').defaultValue = '145.700'
-  document.getElementById('q-mode').defaultValue = 'FM'
-  document.getElementById('q-rst').defaultValue = '59'
-  document.getElementById('q-notes').defaultValue = 'TNX QSO 73 de TA2IW'
-})
+  var el = function (id) { return document.getElementById(id); };
 
-// Başlangıçta klasik template'i göster
-showTemplate('klasik')
-</script><script>document.addEventListener('DOMContentLoaded', function(){var s=document.getElementById('qsl-template');if(s){s.addEventListener('change',function(){alert("Template degisiyor: "+this.value)})}})</script></body>
+  function val(id, fallback) {
+    var n = el(id);
+    var v = n ? String(n.value || '').trim() : '';
+    return v || fallback || '';
+  }
+
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function readForm() {
+    return {
+      mycall: val('q-mycall', 'TA2IW').toUpperCase(),
+      mygrid: val('q-mygrid', '—').toUpperCase(),
+      to: val('q-to', '—').toUpperCase(),
+      theirgrid: val('q-theirgrid', '—').toUpperCase(),
+      date: val('q-date', '—'),
+      freq: val('q-freq', '—'),
+      mode: val('q-mode', 'FM'),
+      rst: val('q-rst', '—'),
+      power: val('q-power', ''),
+      ant: val('q-ant', ''),
+      notes: val('q-notes', '')
+    };
+  }
+
+  function buildCard(tpl, d) {
+    var grid = '<div class="qsl-grid">' +
+      '<div><span>Date / UTC</span><b>' + esc(d.date) + '</b></div>' +
+      '<div><span>Freq (MHz)</span><b>' + esc(d.freq) + '</b></div>' +
+      '<div><span>Mode</span><b>' + esc(d.mode) + '</b></div>' +
+      '<div><span>RST</span><b>' + esc(d.rst) + '</b></div>' +
+      '</div>';
+
+    var foot = '<div class="qsl-foot"><span class="qsl-notes">' + esc(d.notes) + '</span><span>73 · ' + esc(d.mycall) + '</span></div>';
+
+    if (tpl === 'modern') {
+      return '<div class="qsl-top"><div><div class="qsl-brand">QSL · Amateur Radio</div>' +
+        '<div class="qsl-callbox">' + esc(d.mycall) + '</div>' +
+        '<div class="qsl-brand">GRID ' + esc(d.mygrid) + '</div></div>' +
+        '<div class="qsl-toradio"><small>TO RADIO</small>' + esc(d.to) + '<br><small style="margin-top:6px">GRID</small>' + esc(d.theirgrid) + '</div></div>' +
+        grid + foot;
+    }
+    if (tpl === 'vintage') {
+      return '<div class="qsl-brand">Confirms our QSO</div>' +
+        '<div class="qsl-top"><div class="qsl-callbox">' + esc(d.mycall) + '</div>' +
+        '<div class="qsl-toradio"><small>TO RADIO</small>' + esc(d.to) + '</div></div>' +
+        grid + foot;
+    }
+    if (tpl === 'dx') {
+      return '<div class="qsl-top"><div><div class="qsl-brand">DX · Contest QSO</div>' +
+        '<div class="qsl-callbox">' + esc(d.mycall) + '</div></div>' +
+        '<div class="qsl-toradio"><small>WORKED</small>' + esc(d.to) + '</div></div>' +
+        grid +
+        '<div class="qsl-foot"><span class="qsl-notes">MY GRID ' + esc(d.mygrid) + ' · YOUR GRID ' + esc(d.theirgrid) + ' · ' + esc(d.power) + (d.power ? ' W · ' : '') + esc(d.ant) + '</span><span>73</span></div>';
+    }
+    if (tpl === 'clean') {
+      return '<div class="qsl-top"><div><div class="qsl-brand">Radio QSL Card</div>' +
+        '<div class="qsl-callbox">' + esc(d.mycall) + '</div></div>' +
+        '<div class="qsl-toradio"><small>TO RADIO</small>' + esc(d.to) + '</div></div>' +
+        grid + foot;
+    }
+    /* klasik (varsayılan) */
+    return '<div class="qsl-top"><div class="qsl-callbox">' + esc(d.mycall) + '</div>' +
+      '<div class="qsl-toradio"><small>TO RADIO</small>' + esc(d.to) + '</div></div>' +
+      grid + foot;
+  }
+
+  var cardBg = el('qsl-card-bg');
+
+  function render() {
+    var sel = el('qsl-template');
+    var tpl = sel && TEMPLATES.indexOf(sel.value) >= 0 ? sel.value : 'klasik';
+    if (!cardBg) return;
+    TEMPLATES.forEach(function (t) { cardBg.classList.remove('qsl-' + t); });
+    cardBg.classList.add('qsl-' + tpl);
+    cardBg.innerHTML = buildCard(tpl, readForm());
+    applyArt();
+  }
+
+  /* --- PNG üretimi: canvas üzerine kartı yeniden çizer --- */
+  function drawCardToCanvas(scale) {
+    var tplSel = el('qsl-template');
+    var tpl = tplSel && TEMPLATES.indexOf(tplSel.value) >= 0 ? tplSel.value : 'klasik';
+    var d = readForm();
+    var W = 1800, H = 1200;
+    scale = scale || 1;
+    var c = document.createElement('canvas');
+    c.width = W * scale; c.height = H * scale;
+    var x = c.getContext('2d');
+    x.scale(scale, scale);
+
+    var pal = {
+      klasik:  { bg1: '#1b2a4a', bg2: '#0f172a', border: '#3b82f6', fg: '#e2e8f0', accent: '#60a5fa' },
+      modern:  { bg1: '#0f172a', bg2: '#0f172a', border: '#334155', fg: '#f8fafc', accent: '#38bdf8' },
+      vintage: { bg1: '#fef3c7', bg2: '#fde68a', border: '#78350f', fg: '#451a03', accent: '#78350f' },
+      dx:      { bg1: '#064e3b', bg2: '#022c22', border: '#10b981', fg: '#ecfdf5', accent: '#34d399' },
+      clean:   { bg1: '#ffffff', bg2: '#f8fafc', border: '#cbd5e1', fg: '#0f172a', accent: '#1e293b' }
+    }[tpl];
+
+    var g = x.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, pal.bg1); g.addColorStop(1, pal.bg2);
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+
+    drawArt(x, tpl, W, H);
+
+    var bw = tpl === 'vintage' ? 10 : 6;
+    x.strokeStyle = pal.border; x.lineWidth = bw;
+    x.strokeRect(bw / 2, bw / 2, W - bw, H - bw);
+
+    var mono = '"Courier New",ui-monospace,monospace';
+    var sans = '"Segoe UI",system-ui,Arial,sans-serif';
+    var P = 96;
+
+    x.fillStyle = pal.fg;
+    x.textBaseline = 'alphabetic';
+
+    x.font = '600 26px ' + sans;
+    x.globalAlpha = 0.75;
+    x.fillText(tpl === 'dx' ? 'DX · CONTEST QSO' : tpl === 'vintage' ? 'CONFIRMS OUR QSO' : 'QSL · AMATEUR RADIO', P, P + 10);
+    x.globalAlpha = 1;
+
+    x.font = '800 92px ' + mono;
+    x.fillStyle = pal.accent;
+    x.fillText(d.mycall, P, P + 108);
+
+    x.font = '700 40px ' + mono;
+    x.fillStyle = pal.fg;
+    x.textAlign = 'right';
+    x.font = '600 22px ' + sans;
+    x.globalAlpha = 0.75; x.fillText('TO RADIO', W - P, P + 6); x.globalAlpha = 1;
+    x.font = '700 46px ' + mono;
+    x.fillText(d.to, W - P, P + 58);
+    x.font = '600 22px ' + sans;
+    x.globalAlpha = 0.75; x.fillText('GRID', W - P, P + 96); x.globalAlpha = 1;
+    x.font = '700 30px ' + mono;
+    x.fillText(d.theirgrid, W - P, P + 134);
+    x.textAlign = 'left';
+
+    var rows = [
+      ['DATE / UTC', d.date], ['FREQ (MHz)', d.freq],
+      ['MODE', d.mode], ['RST', d.rst]
+    ];
+    var gy = P + 250;
+    rows.forEach(function (r, i) {
+      var col = i % 2, row = Math.floor(i / 2);
+      var rx = P + col * ((W - P * 2) / 2);
+      var ry = gy + row * 110;
+      x.globalAlpha = 0.7;
+      x.font = '600 22px ' + sans;
+      x.fillStyle = pal.fg;
+      x.fillText(r[0], rx, ry);
+      x.globalAlpha = 1;
+      x.font = '700 38px ' + mono;
+      x.fillText(r[1], rx, ry + 44);
+    });
+
+    var fy = H - P;
+    x.strokeStyle = pal.fg; x.globalAlpha = 0.35; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(P, fy - 76); x.lineTo(W - P, fy - 76); x.stroke();
+    x.globalAlpha = 1;
+
+    x.fillStyle = pal.fg;
+    x.font = '600 26px ' + sans;
+    x.fillText(d.notes, P, fy - 26);
+    x.textAlign = 'right';
+    x.font = '700 30px ' + mono;
+    x.fillStyle = pal.accent;
+    x.fillText('73 · ' + d.mycall, W - P, fy - 26);
+    x.textAlign = 'left';
+
+    return c;
+  }
+
+  /* Arka plan görselini canvas'a çiz (PNG çıktısı için) */
+  function drawArt(x, tpl, W, H) {
+    if (currentImg) { drawImgToCanvas(x, W, H); return true; }
+    if (currentArt === 'yok') return false;
+    var op = currentArt === 'qkod' ? (ART_OPACITY.qkod * 1.4) : (ART_OPACITY[tpl] || .60);
+    x.save();
+    x.globalAlpha = op;
+    x.strokeStyle = '#ffffff';
+    x.fillStyle = '#ffffff';
+    x.lineWidth = 6;
+    x.lineCap = 'round';
+    var cx = W / 2, cy = H / 2;
+    if (currentArt === 'anten') {
+      x.beginPath(); x.moveTo(W * .31, H * .89); x.lineTo(cx, H * .17); x.lineTo(W * .69, H * .89); x.stroke();
+      x.beginPath(); x.moveTo(W * .40, H * .56); x.lineTo(W * .60, H * .56); x.stroke();
+      x.beginPath(); x.moveTo(W * .19, H * .89); x.lineTo(W * .81, H * .89); x.stroke();
+      for (var a = 1; a <= 3; a++) { x.beginPath(); x.arc(cx, H * .17, 60 * a, Math.PI * 1.15, Math.PI * 1.85); x.stroke(); }
+    } else if (currentArt === 'dalga') {
+      for (var r = 1; r <= 5; r++) { x.beginPath(); x.arc(W * .12, cy, 70 * r, -Math.PI / 2, Math.PI / 2); x.stroke(); }
+      x.beginPath(); x.moveTo(W * .12, cy); x.lineTo(W, cy); x.stroke();
+    } else if (currentArt === 'telsiz') {
+      x.beginPath(); x.roundRect ? x.roundRect(W * .36, H * .22, W * .28, H * .58, 26) : x.rect(W * .36, H * .22, W * .28, H * .58); x.stroke();
+      x.beginPath(); x.roundRect ? x.roundRect(W * .40, H * .28, W * .20, H * .16, 10) : x.rect(W * .40, H * .28, W * .20, H * .16); x.stroke();
+      x.beginPath(); x.arc(W * .45, H * .56, 26, 0, Math.PI * 2); x.stroke();
+      x.beginPath(); x.arc(W * .55, H * .56, 26, 0, Math.PI * 2); x.stroke();
+      x.beginPath(); x.moveTo(W * .45, H * .22); x.lineTo(W * .45, H * .10); x.stroke();
+    } else if (currentArt === 'harita') {
+      x.beginPath(); x.arc(cx, cy, H * .34, 0, Math.PI * 2); x.stroke();
+      x.beginPath(); x.ellipse(cx, cy, H * .34, H * .15, 0, 0, Math.PI * 2); x.stroke();
+      x.beginPath(); x.ellipse(cx, cy, H * .15, H * .34, 0, 0, Math.PI * 2); x.stroke();
+      x.beginPath(); x.moveTo(cx - H * .34, cy); x.lineTo(cx + H * .34, cy); x.stroke();
+    } else if (currentArt === 'qkod') {
+      var words = ['QRZ', 'QTH', 'QSL', 'QSO', 'QSY', 'QRM'];
+      x.font = '800 96px "Courier New",monospace';
+      words.forEach(function (w, i) {
+        var col = i % 2, row = Math.floor(i / 2);
+        x.fillText(w, W * .10 + col * W * .44, H * .26 + row * H * .26);
+      });
+    }
+    x.restore();
+    return true;
+  }
+
+  /* Kütüphaneden seçilen gerçek fotoğrafı tuvale sığdırıp çizer (PNG çıktısı) */
+  function drawImgToCanvas(x, W, H) {
+    var im = LIB.images[currentImg];
+    if (!im || !im.el || !im.el.complete || !im.el.naturalWidth) return;
+    var iw = im.el.naturalWidth, ih = im.el.naturalHeight;
+    var sc = Math.max(W / iw, H / ih), dw = iw * sc, dh = ih * sc;
+    x.save();
+    x.globalAlpha = 0.9;
+    x.drawImage(im.el, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    x.restore();
+    x.save();
+    x.fillStyle = 'rgba(0,0,0,0.46)';
+    x.fillRect(0, 0, W, H);
+    x.restore();
+  }
+
+  /* ===== Görsel kütüphanesi ===== */
+  var LIB_KEY = 'ta2iw-qsl-uploads';
+  var LIB = {
+    images: {},          /* id -> { cat, title, src, el } */
+    cat: 'telsizcilik',
+    cats: [
+      { id: 'telsizcilik', label: '📡 Telsizcilik', items: [] },
+      { id: 'manzara', label: '🏔️ Manzara', items: [] },
+      { id: 'hayvan', label: '🐾 Kedi & Köpek', items: [] }
+    ]
+  };
+
+  /* Kütüphane görselleri: dış kaynak yok, hepsi SVG olarak üretilir */
+  function libSvg(inner, bg1, bg2) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="' + bg1 + '"/><stop offset="1" stop-color="' + bg2 + '"/>' +
+      '</linearGradient></defs><rect width="600" height="400" fill="url(#g)"/>' + inner + '</svg>';
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
+  /* Gerçek fotoğraflar: gorseller/ klasöründe (Wikimedia Commons, CC lisanslı) */
+  var LIB_PHOTOS = {
+    telsizcilik: [
+      { id: 'kule',  title: 'Radyo kulesi', src: 'gorseller/telsizcilik__kule.jpg', credit: 'Wikimedia Commons · CC BY-SA 4.0' },
+      { id: 'anten', title: 'Anten direği', src: 'gorseller/telsizcilik__anten.jpg', credit: 'Wikimedia Commons · CC0' }
+    ],
+    manzara: [
+      { id: 'daglar', title: 'Dağ manzarası', src: 'gorseller/manzara__daglar.jpg', credit: 'Wikimedia Commons · CC BY-SA 4.0' },
+      { id: 'deniz',  title: 'Deniz & gün batımı', src: 'gorseller/manzara__deniz.jpg', credit: 'Wikimedia Commons · CC BY 4.0' },
+      { id: 'orman',  title: 'Çam ormanı', src: 'gorseller/manzara__orman.jpg', credit: 'Wikimedia Commons · CC BY-SA 4.0' },
+      { id: 'gece',   title: 'Yıldızlı gece', src: 'gorseller/manzara__gece.jpg', credit: 'ESO / Wikimedia Commons · CC BY 4.0' }
+    ],
+    hayvan: [
+      { id: 'kedi',  title: 'Kedi (karda)', src: 'gorseller/hayvan__kedi.jpg', credit: 'Wikimedia Commons · CC BY-SA 3.0' },
+      { id: 'kedi2', title: 'Tekir kedi', src: 'gorseller/hayvan__kedi2.jpg', credit: 'Wikimedia Commons · CC BY-SA 3.0' },
+      { id: 'kopek', title: 'Köpek', src: 'gorseller/hayvan__kopek.jpg', credit: 'Wikimedia Commons · CC BY-SA 3.0' }
+    ]
+  };
+
+  function libBuild() {
+    LIB.cats.forEach(function (c) {
+      c.items = (LIB_PHOTOS[c.id] || []).map(function (it) {
+        return { id: it.id, title: it.title, cat: c.id, src: it.src, credit: it.credit };
+      });
+    });
+  }
+
+  function libRegister(id, src, cat, title) {
+    var el = new Image();
+    el.crossOrigin = 'anonymous';
+    el.src = src;
+    LIB.images[id] = { cat: cat, title: title, src: src, el: el };
+    return LIB.images[id];
+  }
+
+  function libLoadBuiltins() {
+    LIB.cats.forEach(function (c) {
+      c.items.forEach(function (it) { libRegister('lib-' + it.id, it.src, c.id, it.title); });
+    });
+  }
+
+  function libLoadUploads() {
+    var raw = null;
+    try { raw = localStorage.getItem(LIB_KEY); } catch (e) {}
+    if (!raw) return;
+    try {
+      var arr = JSON.parse(raw) || [];
+      arr.forEach(function (u) {
+        libRegister('up-' + u.id, u.src, 'yuklenen', u.title);
+        LIB.cats.push({ id: 'yuklenen', label: '📤 Yüklediklerim', items: [{ id: 'up-' + u.id, title: u.title, cat: 'yuklenen', src: u.src }] });
+      });
+    } catch (e) {}
+  }
+
+  function libRender() {
+    var cats = el('qsl-cats'), grid = el('qsl-grid');
+    if (!cats || !grid) return;
+    cats.innerHTML = '';
+    LIB.cats.forEach(function (c) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qsl-cat';
+      b.setAttribute('data-cat', c.id);
+      b.setAttribute('aria-pressed', c.id === LIB.cat ? 'true' : 'false');
+      b.textContent = c.label;
+      b.addEventListener('click', function () { LIB.cat = c.id; libRender(); });
+      cats.appendChild(b);
+    });
+    grid.innerHTML = '';
+    var cat = LIB.cats.filter(function (c) { return c.id === LIB.cat; })[0];
+    if (!cat || !cat.items.length) {
+      var p = document.createElement('p');
+      p.className = 'muted';
+      p.textContent = 'Bu kategoride henüz görsel yok. Yukarıdan kendi görselinizi yükleyebilirsiniz.';
+      grid.appendChild(p);
+      return;
+    }
+    cat.items.forEach(function (it) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qsl-thumb';
+      b.setAttribute('data-id', it.id);
+      b.setAttribute('aria-pressed', currentImg === it.src ? 'true' : 'false');
+      b.title = it.title;
+      var im = document.createElement('img');
+      im.src = it.src; im.alt = it.title; im.loading = 'lazy';
+      var sp = document.createElement('span');
+      sp.textContent = it.title;
+      b.appendChild(im); b.appendChild(sp);
+      b.addEventListener('click', function () { libPick(it.src, b); });
+      grid.appendChild(b);
+    });
+  }
+
+  function libPick(src, btn) {
+    currentImg = src;
+    currentArt = 'foto';
+    applyArt();
+    var all = document.querySelectorAll('.qsl-thumb');
+    for (var i = 0; i < all.length; i++) all[i].setAttribute('aria-pressed', all[i] === btn ? 'true' : 'false');
+    render();
+    toast('Arka plan görseli uygulandı.');
+  }
+
+  function libHandleUpload(file) {
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { toast('Yalnızca PNG, JPG veya WEBP yükleyebilirsiniz.'); return; }
+    if (file.size > 5 * 1024 * 1024) { toast('Görsel 5 MB\'dan büyük.'); return; }
+    var r = new FileReader();
+    r.onload = function () {
+      var src = String(r.result);
+      var im = new Image();
+      im.onload = function () {
+        var c = document.createElement('canvas');
+        var max = 1400, sc = Math.min(1, max / Math.max(im.width, im.height));
+        c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        var small = c.toDataURL('image/jpeg', 0.82);
+        var id = String(Date.now());
+        var title = file.name.replace(/\.[a-z]+$/i, '').slice(0, 24) || 'Görselim';
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem(LIB_KEY) || '[]'); } catch (e) {}
+        list.push({ id: id, src: small, title: title });
+        try { localStorage.setItem(LIB_KEY, JSON.stringify(list)); }
+        catch (e) { toast('Depolama dolu; görsel yalnızca bu oturumda kullanılacak.'); }
+        libRegister('up-' + id, small, 'yuklenen', title);
+        var uc = LIB.cats.filter(function (c) { return c.id === 'yuklenen'; })[0];
+        if (!uc) { uc = { id: 'yuklenen', label: '📤 Yüklediklerim', items: [] }; LIB.cats.push(uc); }
+        uc.items.push({ id: 'up-' + id, title: title, cat: 'yuklenen', src: small });
+        LIB.cat = 'yuklenen';
+        libRender();
+        libPick(small, null);
+      };
+      im.src = src;
+    };
+    r.readAsDataURL(file);
+  }
+
+  function downloadPng() {
+    try {
+      var c = drawCardToCanvas(2);
+      var name = 'QSL-' + readForm().mycall + '-' + readForm().to + '.png';
+      c.toBlob(function (blob) {
+        if (!blob) { toast('PNG oluşturulamadı, tarayıcıyı kontrol et.', true); return; }
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        toast('PNG indirildi: ' + name);
+      }, 'image/png');
+    } catch (e) {
+      toast('PNG oluşturulamadı: ' + e.message, true);
+    }
+  }
+
+  function toast(msg, isErr) {
+    var t = el('qsl-toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.style.color = isErr ? '#b91c1c' : '';
+    t.style.opacity = '1';
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.style.opacity = '0'; }, 3200);
+  }
+
+  function resetForm() {
+    var sel = el('qsl-template');
+    if (sel) sel.value = 'klasik';
+    [['q-mycall', 'TA2IW'], ['q-mygrid', 'KN12ab'], ['q-to', 'TB2THM'], ['q-theirgrid', 'KN23cd'],
+     ['q-freq', '145.700'], ['q-mode', 'FM'], ['q-rst', '59'], ['q-power', '50'], ['q-ant', 'GP'],
+     ['q-notes', 'TNX QSO 73 de TA2IW']].forEach(function (pair) {
+      var n = el(pair[0]); if (n) n.value = pair[1];
+    });
+    var dt = el('q-date');
+    if (dt) dt.value = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    render();
+    toast('Form sıfırlandı.');
+  }
+
+  function init() {
+    if (!cardBg) return;
+    var sel = el('qsl-template');
+    if (sel) sel.addEventListener('change', render);
+    ['q-mycall', 'q-mygrid', 'q-to', 'q-theirgrid', 'q-date', 'q-freq', 'q-mode', 'q-rst', 'q-power', 'q-ant', 'q-notes']
+      .forEach(function (id) {
+        var n = el(id);
+        if (n) { n.addEventListener('input', render); n.addEventListener('change', render); }
+      });
+    libBuild();
+    libLoadUploads();
+    libLoadBuiltins();
+    libRender();
+
+    var libOpen = el('qsl-lib-open');
+    if (libOpen) {
+      libOpen.addEventListener('click', function () {
+        var g = el('qsl-gallery');
+        if (!g) return;
+        var open = g.hasAttribute('hidden');
+        if (open) { g.removeAttribute('hidden'); } else { g.setAttribute('hidden', ''); }
+        libOpen.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) { libRender(); }
+      });
+    }
+
+    var fileIn = el('qsl-file');
+    if (fileIn) {
+      fileIn.addEventListener('change', function () {
+        libHandleUpload(this.files && this.files[0]);
+        this.value = '';
+      });
+    }
+
+    var artBtns = document.querySelectorAll('.qsl-art-opt');
+    for (var ai = 0; ai < artBtns.length; ai++) {
+      artBtns[ai].addEventListener('click', function () {
+        currentImg = null;
+        currentArt = this.getAttribute('data-art') || 'yok';
+        applyArt();
+      });
+    }
+
+    var upd = el('qsl-update');
+    if (upd) upd.addEventListener('click', function () { render(); toast('Kart güncellendi.'); });
+    var dl = el('qsl-download');
+    if (dl) dl.addEventListener('click', downloadPng);
+    var pr = el('qsl-print');
+    if (pr) pr.addEventListener('click', function () { window.print(); });
+    var rs = el('qsl-reset');
+    if (rs) rs.addEventListener('click', resetForm);
+    render();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script></body>
 
 </html>
 
