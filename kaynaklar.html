@@ -816,6 +816,16 @@
   .qsl-card-bg.qsl-canli .qsl-callbox,
   .qsl-card-bg.qsl-canli .qsl-toradio,
   .qsl-card-bg.qsl-canli .qsl-grid b{font-weight:900}
+  /* Canlı yazı: fotoğraf varsa gölge şiddetlenir */
+  .qsl-card-bg.qsl-canli.qsl-foto-var .qsl-brand,
+  .qsl-card-bg.qsl-canli.qsl-foto-var .qsl-callbox,
+  .qsl-card-bg.qsl-canli.qsl-foto-var .qsl-toradio,
+  .qsl-card-bg.qsl-canli.qsl-foto-var .qsl-grid,
+  .qsl-card-bg.qsl-canli.qsl-foto-var .qsl-foot{text-shadow:0 2px 3px #000,0 4px 16px rgba(0,0,0,.95)}
+  /* Fotoğraf yokken de canlı yazı: hafif kontur gölgesi */
+  .qsl-card-bg.qsl-canli:not(.qsl-foto-var) .qsl-callbox,
+  .qsl-card-bg.qsl-canli:not(.qsl-foto-var) .qsl-toradio,
+  .qsl-card-bg.qsl-canli:not(.qsl-foto-var) .qsl-grid b{text-shadow:0 1px 0 rgba(0,0,0,.45)}
 
   /* ---- Görünüm araç çubuğu ---- */
   .qsl-view{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;margin:0 0 16px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
@@ -3486,7 +3496,9 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       d.className = 'qsl-saved-item';
       var b = document.createElement('button');
       b.type = 'button';
-      b.textContent = (c.to || '?') + ' · ' + (c.date || '—');
+      var ad = (c.d && c.d.to) || c.to || '?';
+      var tr = (c.d && c.d.date) || c.date || '—';
+      b.textContent = ad + ' · ' + tr;
       b.title = 'Bu kartı forma yükle';
       b.addEventListener('click', function () { savedLoad1(i); });
       var x = document.createElement('button');
