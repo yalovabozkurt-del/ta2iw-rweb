@@ -4335,14 +4335,30 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
         renkIsaretle(b.getAttribute('data-hedef'), b.getAttribute('data-renk') || '');
         stilOku(); stilKaydet(); applyArt(); render();
       });
-      /* Özel renk kutusu */
+      /* Özel renk: düğmeye basınca palet açılır, seçim anında uygulanır */
       var inp = box.querySelector('input[type="color"]');
+      var hedef = boxId === 'qsl-vurguler' ? 'vurgu' : 'renk';
       if (inp) {
-        var hedef = boxId === 'qsl-vurguler' ? 'vurgu' : 'renk';
-        inp.addEventListener('input', function () {
-          renkIsaretle(hedef, this.value);
+        var uygula = function (deger) {
+          if (!deger) return;
+          renkIsaretle(hedef, deger);
           stilOku(); stilKaydet(); applyArt(); render();
-        });
+          toast((hedef === 'vurgu' ? 'Vurgu' : 'Yazı') + ' rengi: ' + String(deger).toUpperCase());
+        };
+        /* 'input' sürüklerken canlı, 'change' kapatınca kesin uygula */
+        inp.addEventListener('input', function () { uygula(this.value); });
+        inp.addEventListener('change', function () { uygula(this.value); });
+        /* Düğmeye tıklayınca tarayıcının renk paletini aç */
+        var ozelBtn = box.querySelector('.qsl-renk-ozel');
+        if (ozelBtn) {
+          ozelBtn.addEventListener('click', function (ev) {
+            if (ev.target === inp) return;   /* doğrudan kutuya tıklandıysa karışma */
+            ev.preventDefault();
+            try {
+              if (inp.showPicker) inp.showPicker(); else inp.click();
+            } catch (e) { try { inp.click(); } catch (e2) {} }
+          });
+        }
       }
     });
     var scn = el('qsl-scale');
