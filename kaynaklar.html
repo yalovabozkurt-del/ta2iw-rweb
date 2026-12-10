@@ -4129,6 +4129,20 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     })();
   }
 
+  /* Fotoğrafı karta çizmek için küçük bir kopya hazırla (bellek/taint güvenli) */
+  function kucukKopya(im, enFazla) {
+    var en = enFazla || 1600;
+    var iw = im.naturalWidth, ih = im.naturalHeight;
+    if (!iw || !ih) return null;
+    var sc = Math.min(1, en / Math.max(iw, ih));
+    var cv = document.createElement('canvas');
+    cv.width = Math.max(1, Math.round(iw * sc));
+    cv.height = Math.max(1, Math.round(ih * sc));
+    var cx = cv.getContext('2d');
+    cx.drawImage(im, 0, 0, cv.width, cv.height);
+    return cv;
+  }
+
   function drawImgToCanvas(x, W, H) {
     var src = currentImg;
     if (!src) return false;
@@ -4136,12 +4150,26 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     if (!im) {
       im = new Image();
       im.crossOrigin = 'anonymous';
-      im.onload = function () { try { render(); } catch (e) {} };
+      im.onload = function () {
+        /* küçük kopyayı önceden hazırla */
+        try { im.__kucuk = kucukKopya(im, 1600); } catch (e) { im.__kucuk = null; }
+        try { render(); } catch (e) {}
+      };
       im.src = src;
       cizimImgs[src] = im;
       return false;   /* henüz yüklenmedi; yüklenince render() yeniden çizer */
     }
     if (!im.complete || !im.naturalWidth) return false;
+    /* Kullanılacak kaynak: mümkünse küçük kopya */
+    var kaynak = im;
+    try {
+      if (!im.__kucuk) im.__kucuk = kucukKopya(im, 1600);
+      if (im.__kucuk) kaynak = im.__kucuk;
+    } catch (e) {
+      /* küçük kopya oluşturulamadı (taint) - doğrudan dene */
+      kaynak = im;
+    }
+    im = kaynak;
     var iw = im.naturalWidth, ih = im.naturalHeight;
     var oran = iw / ih, kartOran = W / H;
     var mod = STIL.fit || 'auto';
@@ -4341,9 +4369,15 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
     /* Fotoğrafın oranını öğren: otomatik sığdırma kararı ve tam boy çizim için */
     var im = new Image();
-    im.crossOrigin = 'anonymous';
+    /* Aynı kaynaktaki fotoğraflar için crossOrigin gerekmez; veri URL'leri de sorunsuz.
+       Farklı kaynak olursa zaten canvas'a çizilemez, bu yüzden eklemiyoruz. */
     im.onload = function () {
+      try { im.__kucuk = kucukKopya(im, 1600); } catch (e) { im.__kucuk = null; }
       cizimImgs[src] = im;
+      try { render(); } catch (e) {}
+    };
+    im.onerror = function () {
+      toast('Fotoğraf yüklenemedi, kart arka plansız indirilecek.', true);
       try { render(); } catch (e) {}
     };
     im.src = src;
@@ -4427,8 +4461,27 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
           var dataUrl = c.toDataURL('image/png');
           if (!dataUrl || dataUrl.length < 100) throw new Error('boş görüntü');
           indir(dataUrl, null);
+          return;
         } catch (e2) {
-          toast('PNG oluşturulamadı: ' + (e2.message || neden || 'bilinmeyen hata'), true);
+          /* Canvas kirlendi (taint): fotoğraf olmadan yeniden çiz ve indir */
+          var sakla = currentImg;
+          currentImg = null;
+          var c3 = null;
+          try { c3 = drawCardToCanvas(2); } catch (e3) { c3 = null; }
+          currentImg = sakla;
+          if (c3) {
+            try {
+              var d3 = c3.toDataURL('image/png');
+              if (d3 && d3.length > 100) {
+                indir(d3, null);
+                toast('PNG indirildi (arka plan fotoğrafı eklenemedi: tarayıcı güvenliği).');
+                return;
+              }
+            } catch (e4) { /* aşağıya düş */ }
+          }
+          var ned = (e2 && e2.message) || neden || 'bilinmeyen hata';
+          if (c && c.hata) ned += ' | ' + c.hata;
+          toast('PNG oluşturulamadı: ' + ned, true);
         }
       };
       if (typeof c.toBlob !== 'function') { yedek('toBlob yok'); return; }
