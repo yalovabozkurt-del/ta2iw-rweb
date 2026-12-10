@@ -4274,10 +4274,6 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     }
     var sc = mod === 'contain' ? Math.min(W / iw, H / ih) : Math.max(W / iw, H / ih);
     var dw = iw * sc, dh = ih * sc;
-    if (mod === 'contain') {
-      /* Tamamı görünsün: kalan alan şablon arka planıyla dolar */
-      x.save(); x.globalAlpha = 0.35; x.fillStyle = pal.fg; x.restore();
-    }
     x.save();
     try {
       x.imageSmoothingQuality = 'high';
