@@ -3766,9 +3766,50 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     return savedCards;
   }
 
+  /* Kayıt için fotoğrafı küçült (depo sınırı ~5MB) */
+  function kayitIcinGorsel() {
+    var src = currentImg;
+    if (!src) return null;
+    if (src.indexOf('data:') === 0) return src;   /* yüklenen görsel zaten data URL */
+    var im = cizimImgs[src];
+    if (!im || !im.complete || !im.naturalWidth) return null;
+    try {
+      var iw = im.naturalWidth, ih = im.naturalHeight;
+      var sc = Math.min(1, 900 / Math.max(iw, ih));
+      var cv = document.createElement('canvas');
+      cv.width = Math.max(1, Math.round(iw * sc));
+      cv.height = Math.max(1, Math.round(ih * sc));
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      return cv.toDataURL('image/jpeg', 0.7);
+    } catch (e) {
+      return null;   /* canvas kirlendi ise görseli kaydetme */
+    }
+  }
+
   function savedPersist() {
-    try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedCards)); return true; }
-    catch (e) { toast('Kaydedilemedi: tarayıcı deposu dolu.', true); return false; }
+    var dene = function () {
+      try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedCards)); return true; }
+      catch (e) { return false; }
+    };
+    if (dene()) return true;
+    /* Depo dolduysa: önce fotoğrafları at, sonra en eskileri sil */
+    var kopya = JSON.parse(JSON.stringify(savedCards));
+    kopya.forEach(function (c) { if (c.art) c.art.img = null; });
+    try {
+      localStorage.setItem(SAVED_KEY, JSON.stringify(kopya));
+      savedCards = kopya;
+      toast('Depo doldu: kartlar fotoğrafsız kaydedildi.');
+      return true;
+    } catch (e2) {}
+    while (savedCards.length > 1) {
+      savedCards.shift();
+      if (dene()) {
+        toast('Depo doldu: en eski kartlar silindi, yenisi kaydedildi.', true);
+        return true;
+      }
+    }
+    toast('Kaydedilemedi: tarayıcı deposu dolu.', true);
+    return false;
   }
 
   function savedRender() {
@@ -3813,7 +3854,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       tpl: sel ? sel.value : 'klasik',
       d: d,
       stil: { font: STIL.font, scale: STIL.scale, weight: STIL.weight, canli: STIL.canli, scrim: STIL.scrim, renk: STIL.renk, vurgu: STIL.vurgu, fit: STIL.fit, stil: STIL.stil, alanlar: STIL.alanlar },
-      art: { img: currentImg, art: currentArt },
+      art: { img: kayitIcinGorsel(), art: currentArt },
       ts: Date.now()
     };
   }
@@ -3868,7 +3909,23 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       stilKaydet();
     }
     if (c.art) {
-      currentImg = c.art.img || null;
+      if (c.art.img) {
+        currentImg = c.art.img;
+        /* data URL ise Image'i hazırla ki kartta görünsün */
+        if (!cizimImgs[currentImg]) {
+          (function (src) {
+            var im = new Image();
+            im.onload = function () {
+              try { im.__kucuk = kucukKopya(im, 1600); } catch (e) {}
+              cizimImgs[src] = im;
+              try { render(); } catch (e) {}
+            };
+            im.src = src;
+          })(currentImg);
+        }
+      } else {
+        currentImg = null;
+      }
       currentArt = c.art.art || 'yok';
       applyArt();
     }
