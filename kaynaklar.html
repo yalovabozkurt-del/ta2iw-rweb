@@ -3831,7 +3831,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       d.className = 'qsl-saved-item';
       var b = document.createElement('button');
       b.type = 'button';
-      var ad = (c.d && c.d.to) || c.to || '?';
+      var ad = (c.d && c.d.to) || c.to || c.name || '?';
       var tr = (c.d && c.d.date) || c.date || '—';
       b.textContent = ad + ' · ' + tr;
       b.title = 'Bu kartı forma yükle';
@@ -3877,7 +3877,19 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
   function savedLoad1(i) {
     var c = savedCards[i];
-    if (!c || !c.d) return;
+    if (!c) return;
+    /* Eski kayıtlarda alanlar kök seviyede olabilir: c.d yoksa c'yi kullan */
+    if (!c.d) {
+      c.d = {
+        mycall: c.mycall || '', mygrid: c.mygrid || '', to: c.to || '',
+        theirgrid: c.theirgrid || '', date: c.date || '', freq: c.freq || '',
+        mode: c.mode || '', rst: c.rst || '', power: c.power || '',
+        ant: c.ant || '', notes: c.notes || ''
+      };
+    }
+    /* tarih biçimi farklıysa (2026-01-01 10:00) forma aynen yazılır */
+    if (!c.d.to && c.to) c.d.to = c.to;
+    if (!c.d.date && c.date) c.d.date = c.date;
     var sel = el('qsl-template');
     if (sel && TEMPLATES.indexOf(c.tpl) >= 0) sel.value = c.tpl;
     [['q-mycall', 'mycall'], ['q-mygrid', 'mygrid'], ['q-to', 'to'], ['q-theirgrid', 'theirgrid'],
