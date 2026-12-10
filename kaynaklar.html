@@ -3359,8 +3359,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     /* Hazır renk seçildiyse onu, yoksa renk kutusunu kullan; boş = şablon rengi */
     STIL.renk = rkH && rkH.value ? rkH.value : (rk && rk.value && rk.value !== '#e2e8f0' ? rk.value : '');
     STIL.vurgu = vgH && vgH.value ? vgH.value : (vg && vg.value && vg.value !== '#60a5fa' ? vg.value : '');
-    if (rkH && rkH.value) { if (rk) rk.value = rkH.value; rkH.value = ''; }
-    if (vgH && vgH.value) { if (vg) vg.value = vgH.value; vgH.value = ''; }
+    if (rkH && rkH.value) { if (rk) rk.value = rkH.value; }
+    if (vgH && vgH.value) { if (vg) vg.value = vgH.value; }
+    /* Şablon rengine dönülmek istenirse: renk kutusu varsayılana çekilir */
+    if (rkH && rkH.value === '' && rk) rk.value = '#e2e8f0';
+    if (vgH && vgH.value === '' && vg) vg.value = '#60a5fa';
     STIL.font = f ? f.value : 'mono';
     STIL.scale = sc ? Math.max(0.7, Math.min(1.5, (+sc.value || 100) / 100)) : 1;
     STIL.weight = w ? w.value : '700';
