@@ -805,13 +805,16 @@
   .qsl-card-bg .qsl-foot{font-size:calc(clamp(11px,1.5vw,14px) * var(--qsl-scale,1))}
 
   /* Alan bazlı renkler (her alan ayrı) */
-  .qsl-card-bg.qsl-alan-var-mycall .qsl-callbox{color:var(--qsl-c-mycall)}
-  .qsl-card-bg.qsl-alan-var-to .qsl-toradio{color:var(--qsl-c-to)}
-  .qsl-card-bg.qsl-alan-var-brand .qsl-brand{color:var(--qsl-c-brand)}
-  .qsl-card-bg.qsl-alan-var-etiket .qsl-grid span{color:var(--qsl-c-etiket)}
-  .qsl-card-bg.qsl-alan-var-deger .qsl-grid b{color:var(--qsl-c-deger)}
-  .qsl-card-bg.qsl-alan-var-not .qsl-notes{color:var(--qsl-c-not)}
-  .qsl-card-bg.qsl-alan-var-footer .qsl-foot span:last-child{color:var(--qsl-c-footer)}
+  /* Alan renkleri en yüksek öncelikli: !important ile şablon/vurgu kurallarını ezer */
+  .qsl-card-bg.qsl-alan-var-mycall .qsl-callbox{color:var(--qsl-c-mycall)!important}
+  .qsl-card-bg.qsl-alan-var-to .qsl-toradio,
+  .qsl-card-bg.qsl-alan-var-to .qsl-toradio small{color:var(--qsl-c-to)!important}
+  .qsl-card-bg.qsl-alan-var-brand .qsl-brand,
+  .qsl-card-bg.qsl-alan-var-brand .qsl-top small{color:var(--qsl-c-brand)!important}
+  .qsl-card-bg.qsl-alan-var-etiket .qsl-grid span{color:var(--qsl-c-etiket)!important}
+  .qsl-card-bg.qsl-alan-var-deger .qsl-grid b{color:var(--qsl-c-deger)!important}
+  .qsl-card-bg.qsl-alan-var-not .qsl-notes{color:var(--qsl-c-not)!important}
+  .qsl-card-bg.qsl-alan-var-footer .qsl-foot span:last-child{color:var(--qsl-c-footer)!important}
 
   /* Yazı stili: düz / italik / yatık / harf aralığı / büyük harf */
   .qsl-card-bg.qsl-st-italic .qsl-brand,
