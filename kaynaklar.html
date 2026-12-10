@@ -776,7 +776,7 @@
 
   .qsl-card-bg{position:relative;aspect-ratio:3/2;border-radius:16px;padding:26px 26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 
-  .qsl-card-bg::before{content:"";position:absolute;inset:0;background-image:var(--qsl-art);background-size:cover;background-position:center;background-repeat:no-repeat;opacity:var(--qsl-art-opacity,.92);pointer-events:none}
+  .qsl-card-bg::before{content:"";position:absolute;inset:0;background-image:var(--qsl-art);background-size:var(--qsl-fit-size,cover);background-position:center;background-repeat:no-repeat;opacity:var(--qsl-art-opacity,.92);pointer-events:none}
 
   .qsl-card-bg::after{content:"";position:absolute;inset:0;background:var(--qsl-scrim,transparent);pointer-events:none}
 
@@ -1741,6 +1741,13 @@
                 <option value="#111827">Siyah</option>
               </select>
             </div>
+          </div>
+          <div class="f"><label for="qsl-fit">Görsel sığdırma</label>
+            <select id="qsl-fit">
+              <option value="cover" selected>Kapla (kartı doldur)</option>
+              <option value="contain">Tamamı görünsün</option>
+              <option value="auto">Otomatik (oranına göre)</option>
+            </select>
           </div>
           <div class="f chk"><input type="checkbox" id="qsl-canli"><label for="qsl-canli" style="text-transform:none;letter-spacing:0;font-size:13px;opacity:1">Canlı yazı (gölge)</label></div>
           <div class="f chk"><input type="checkbox" id="qsl-scrim-chk" checked><label for="qsl-scrim-chk" style="text-transform:none;letter-spacing:0;font-size:13px;opacity:1">Okunabilirlik perdesi</label></div>
@@ -3348,7 +3355,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   };
 
   /* Kullanıcı görünüm ayarları */
-  var STIL = { font: 'mono', scale: 1, weight: '700', canli: true, scrim: true, renk: '', vurgu: '' };
+  var STIL = { font: 'mono', scale: 1, weight: '700', canli: true, scrim: true, renk: '', vurgu: '', fit: 'auto' };
   var STIL_KEY = 'ta2iw-qsl-stil';
 
   function stilOku() {
@@ -3364,6 +3371,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     /* Şablon rengine dönülmek istenirse: renk kutusu varsayılana çekilir */
     if (rkH && rkH.value === '' && rk) rk.value = '#e2e8f0';
     if (vgH && vgH.value === '' && vg) vg.value = '#60a5fa';
+    var ft = el('qsl-fit');
+    STIL.fit = ft ? ft.value : 'auto';
     STIL.font = f ? f.value : 'mono';
     STIL.scale = sc ? Math.max(0.7, Math.min(1.5, (+sc.value || 100) / 100)) : 1;
     STIL.weight = w ? w.value : '700';
@@ -3388,6 +3397,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       if (o.weight) STIL.weight = o.weight;
       if (typeof o.canli === 'boolean') STIL.canli = o.canli;
       if (typeof o.scrim === 'boolean') STIL.scrim = o.scrim;
+      if (o.fit) { STIL.fit = o.fit; var ft0 = el('qsl-fit'); if (ft0) ft0.value = o.fit; }
       if (typeof o.renk === 'string') STIL.renk = o.renk;
       if (typeof o.vurgu === 'string') STIL.vurgu = o.vurgu;
       var rk = el('qsl-renk'); if (rk && STIL.renk) rk.value = STIL.renk;
@@ -3426,6 +3436,19 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     cardBg.style.setProperty('--qsl-scale', String(STIL.scale || 1));
     cardBg.style.setProperty('--qsl-font', FONT_STACK[STIL.font] || FONT_STACK.mono);
     cardBg.style.setProperty('--qsl-weight', STIL.weight || '700');
+    /* Görsel sığdırma: kapla / tamamı görünsün / otomatik */
+    var fitMod = STIL.fit || 'auto';
+    if (currentImg) {
+      if (fitMod === 'cover' || fitMod === 'contain') { /* kullanıcı seçti */ }
+      else {
+        /* otomatik: en-boy oranına göre en iyi sonucu veren modu seç */
+        var im0 = cizimImgs[currentImg];
+        var oran = (im0 && im0.naturalWidth) ? (im0.naturalWidth / im0.naturalHeight) : 1.5;
+        fitMod = (oran >= 1.15 && oran <= 1.95) ? 'cover' : (oran > 1.95 ? 'cover' : 'contain');
+      }
+    }
+    cardBg.style.setProperty('--qsl-fit', fitMod);
+    cardBg.style.setProperty('--qsl-fit-size', fitMod === 'contain' ? 'contain' : 'cover');
     cardBg.style.setProperty('--qsl-renk', STIL.renk || '');
     cardBg.style.setProperty('--qsl-vurgu', STIL.vurgu || '');
     cardBg.classList.toggle('qsl-renk-var', !!STIL.renk);
@@ -3574,7 +3597,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     return {
       tpl: sel ? sel.value : 'klasik',
       d: d,
-      stil: { font: STIL.font, scale: STIL.scale, weight: STIL.weight, canli: STIL.canli, scrim: STIL.scrim, renk: STIL.renk, vurgu: STIL.vurgu },
+      stil: { font: STIL.font, scale: STIL.scale, weight: STIL.weight, canli: STIL.canli, scrim: STIL.scrim, renk: STIL.renk, vurgu: STIL.vurgu, fit: STIL.fit },
       art: { img: currentImg, art: currentArt },
       ts: Date.now()
     };
@@ -3615,6 +3638,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       STIL.scrim = typeof c.stil.scrim === 'boolean' ? c.stil.scrim : STIL.scrim;
       STIL.renk = typeof c.stil.renk === 'string' ? c.stil.renk : STIL.renk;
       STIL.vurgu = typeof c.stil.vurgu === 'string' ? c.stil.vurgu : STIL.vurgu;
+      STIL.fit = c.stil.fit || STIL.fit;
+      var ft2 = el('qsl-fit'); if (ft2) ft2.value = STIL.fit;
       var rk2 = el('qsl-renk'); if (rk2) rk2.value = STIL.renk || '#e2e8f0';
       var vg2 = el('qsl-vurgu'); if (vg2) vg2.value = STIL.vurgu || '#60a5fa';
       var f = el('qsl-font'); if (f) f.value = STIL.font;
@@ -3859,8 +3884,20 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     }
     if (!im.complete || !im.naturalWidth) return false;
     var iw = im.naturalWidth, ih = im.naturalHeight;
-    var sc = Math.max(W / iw, H / ih), dw = iw * sc, dh = ih * sc;
+    var oran = iw / ih, kartOran = W / H;
+    var mod = STIL.fit || 'auto';
+    if (mod === 'auto') {
+      /* Otomatik: oran kart oranına yakınsa kapla; çok farklıysa tamamı görünsün */
+      mod = (Math.abs(oran - kartOran) / kartOran <= 0.35) ? 'cover' : 'contain';
+    }
+    var sc = mod === 'contain' ? Math.min(W / iw, H / ih) : Math.max(W / iw, H / ih);
+    var dw = iw * sc, dh = ih * sc;
+    if (mod === 'contain') {
+      /* Tamamı görünsün: kalan alan şablon arka planıyla dolar */
+      x.save(); x.globalAlpha = 0.35; x.fillStyle = pal.fg; x.restore();
+    }
     x.save();
+    x.imageSmoothingQuality = 'high';
     x.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
     x.restore();
     x.save();
@@ -4037,9 +4074,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     }
 
     render();
-    toast('Arka plan görseli uygulandı.');
 
-    /* Fotoğraf henüz yüklenmediyse yüklenince kartı yeniden çiz */
+    /* Fotoğrafın oranını öğren: otomatik sığdırma kararı ve tam boy çizim için */
     var im = new Image();
     im.crossOrigin = 'anonymous';
     im.onload = function () {
@@ -4047,6 +4083,13 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       try { render(); } catch (e) {}
     };
     im.src = src;
+
+    var kisaAd = '';
+    try {
+      var kayit = LIB.images[btn && btn.getAttribute('data-id')];
+      kisaAd = kayit && kayit.title ? kayit.title : '';
+    } catch (e) {}
+    toast('Arka plan uygulandı' + (kisaAd ? ': ' + kisaAd : '') + ' · kartı otomatik doldurdu.');
   }
 
   function libHandleUpload(file) {
@@ -4161,7 +4204,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
     /* Görünüm ayarları: yazı tipi, punto, kalınlık, canlı yazı, perde */
     stilYukle();
-    ['qsl-font', 'qsl-weight', 'qsl-canli', 'qsl-scrim-chk', 'qsl-renk', 'qsl-vurgu', 'qsl-renk-hazir', 'qsl-vurgu-hazir'].forEach(function (id) {
+    ['qsl-font', 'qsl-weight', 'qsl-canli', 'qsl-scrim-chk', 'qsl-renk', 'qsl-vurgu', 'qsl-renk-hazir', 'qsl-vurgu-hazir', 'qsl-fit'].forEach(function (id) {
       var n = el(id);
       if (n) n.addEventListener('change', function () {
         stilOku(); stilKaydet(); applyArt(); render();
