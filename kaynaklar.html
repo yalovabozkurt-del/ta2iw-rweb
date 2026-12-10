@@ -4220,74 +4220,81 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     cv.width = Math.max(1, Math.round(iw * sc));
     cv.height = Math.max(1, Math.round(ih * sc));
     var cx = cv.getContext('2d');
-    cx.drawImage(im, 0, 0, cv.width, cv.height);
+    try {
+      cx.drawImage(im, 0, 0, cv.width, cv.height);
+    } catch (eD) {
+      return null;   /* fotoğraf tuvale çizilemedi (taint / bozuk) */
+    }
     /* Canvas'ı Image gibi davranan bir nesneye çevir: naturalWidth/complete olsun */
-    var k = new Image();
-    k.src = cv.toDataURL('image/jpeg', 0.85);
-    k.naturalWidthFallback = cv.width;
-    return k;
+    try {
+      var k = new Image();
+      k.src = cv.toDataURL('image/jpeg', 0.85);
+      k.naturalWidthFallback = cv.width;
+      return k;
+    } catch (eT) {
+      return null;   /* tuval kirlendi */
+    }
   }
 
   function drawImgToCanvas(x, W, H) {
     var src = currentImg;
     if (!src) return false;
+
+    /* Görsel nesnesini al ya da yükle */
     var im = cizimImgs[src];
     if (!im) {
       im = new Image();
       im.crossOrigin = 'anonymous';
       im.onload = function () {
-        /* küçük kopyayı önceden hazırla */
         try { im.__kucuk = kucukKopya(im, 1600); } catch (e) { im.__kucuk = null; }
         try { render(); } catch (e) {}
       };
       im.src = src;
       cizimImgs[src] = im;
-      return false;   /* henüz yüklenmedi; yüklenince render() yeniden çizer */
+      return false;
     }
     if (!im.complete || !im.naturalWidth) return false;
-    /* Kullanılacak kaynak: mümkünse küçük kopya */
-    var kaynak = im;
-    try {
-      if (!im.__kucuk) im.__kucuk = kucukKopya(im, 1600);
-      /* küçük kopya çözülene kadar aslını kullan */
-      if (im.__kucuk && im.__kucuk.complete && (im.__kucuk.naturalWidth || im.__kucuk.naturalWidthFallback)) {
-        kaynak = im.__kucuk;
-      }
-    } catch (e) {
-      /* küçük kopya oluşturulamadı (taint) - doğrudan dene */
-      kaynak = im;
+
+    /* Çizim için kaynak seç: küçük kopya hazırsa onu, değilse aslını kullan */
+    var kaynak = null;
+    if (im.__kucuk === undefined) {
+      try { im.__kucuk = kucukKopya(im, 1600); } catch (e) { im.__kucuk = null; }
     }
-    im = kaynak;
-    var iw = im.naturalWidth || im.width || im.naturalWidthFallback || 0;
-    var ih = im.naturalHeight || im.height || Math.round((im.naturalWidthFallback || 0) * 0.75) || 0;
-    if (!iw || !ih) {
-      /* kucuk kopya henuz cozulmediyse dogrudan asli kullan */
-      im = cizimImgs[src];
-      iw = im.naturalWidth; ih = im.naturalHeight;
-      if (!iw || !ih) return false;
-    }
+    if (im.__kucuk && im.__kucuk.complete && im.__kucuk.naturalWidth) kaynak = im.__kucuk;
+    if (!kaynak) kaynak = im;
+
+    var iw = kaynak.naturalWidth, ih = kaynak.naturalHeight;
+    if (!iw || !ih) return false;
+
     var oran = iw / ih, kartOran = W / H;
     var mod = STIL.fit || 'auto';
     if (mod === 'auto') {
-      /* Otomatik: oran kart oranına yakınsa kapla; çok farklıysa tamamı görünsün */
       mod = (Math.abs(oran - kartOran) / kartOran <= 0.35) ? 'cover' : 'contain';
     }
     var sc = mod === 'contain' ? Math.min(W / iw, H / ih) : Math.max(W / iw, H / ih);
     var dw = iw * sc, dh = ih * sc;
+
     x.save();
     try {
       x.imageSmoothingQuality = 'high';
-      x.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      x.drawImage(kaynak, (W - dw) / 2, (H - dh) / 2, dw, dh);
     } catch (eD) {
-      x.restore();
-      throw eD;
+      /* küçük kopya çizilemediyse aslını dene */
+      if (kaynak !== im) {
+        try { x.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh); }
+        catch (eD2) { x.restore(); return false; }
+      } else {
+        x.restore(); return false;
+      }
     }
     x.restore();
+
+    /* Okunabilirlik için hafif karartma */
     x.save();
     x.fillStyle = 'rgba(0,0,0,0.42)';
     x.fillRect(0, 0, W, H);
     x.restore();
-    return true;   /* fotoğraf çizildi */
+    return true;   /* fotoğraf gerçekten çizildi */
   }
 
   /* ===== Görsel kütüphanesi ===== */
