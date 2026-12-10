@@ -4470,6 +4470,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       try { im.__kucuk = kucukKopya(im, 1600); } catch (e) { im.__kucuk = null; }
       cizimImgs[src] = im;
       try { render(); } catch (e) {}
+      /* İndirme düğmesi fotoğrafın hazır olduğunu bilsin */
+      if (currentImg === src) toast('Fotoğraf hazır.');
     };
     im.onerror = function () {
       toast('Fotoğraf yüklenemedi, kart arka plansız indirilecek.', true);
@@ -4531,17 +4533,40 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
   function downloadPng() { indirPng(); }
 
+  /* Fotoğrafı indirmeden hemen önce senkron hazırla: ağdan/veri URL'inden yükle */
+  function fotografAni() {
+    if (!currentImg) return true;
+    var im = cizimImgs[currentImg];
+    if (!im) {
+      im = new Image();
+      im.src = currentImg;
+      cizimImgs[currentImg] = im;
+    }
+    if (!im.complete || !im.naturalWidth) return false;
+    return true;
+  }
+
   function indirPng(deneme) {
     deneme = deneme || 0;
     try {
+      if (currentImg && !fotografAni() && deneme < 40) {
+        if (deneme === 0) toast('Fotoğraf hazırlanıyor, lütfen bekleyin…');
+        setTimeout(function () { indirPng(deneme + 1); }, 150);
+        return;
+      }
       var c = drawCardToCanvas(2);
       if (!c || !c.width) { toast('Kart çizilemedi (canvas oluşmadı).', true); return; }
       var name = 'QSL-' + readForm().mycall + '-' + readForm().to + '.png';
-      /* Fotoğraf henüz çizilemediyse kısa aralıklarla bekle (en fazla ~4 sn) */
-      if (currentImg && c.hazir === false && deneme < 25) {
-        if (deneme === 0) toast('Görsel hazırlanıyor…');
-        setTimeout(function () { indirPng(deneme + 1); }, 150);
-        return;
+      /* Fotoğraf henüz çizilemediyse bekle (en fazla ~6 sn).
+         c.hazir true ise fotoğraf karta çizilmiş demektir. */
+      if (currentImg && c.hazir !== true) {
+        if (deneme < 40) {
+          if (deneme === 0) toast('Fotoğraf hazırlanıyor, lütfen bekleyin…');
+          setTimeout(function () { indirPng(deneme + 1); }, 150);
+          return;
+        }
+        /* 6 sn sonra hâlâ hazır değilse: fotoğrafsız indirmek yerine uyar */
+        toast('Fotoğraf yüklenemedi. Kart arka plansız indiriliyor.', true);
       }
       var indir = function (href, url) {
         var a = document.createElement('a');
