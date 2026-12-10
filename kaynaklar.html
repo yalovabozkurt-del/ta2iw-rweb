@@ -784,6 +784,55 @@
 
   .qsl-card-bg>*{position:relative;z-index:3}
 
+  /* ---- Yazı stili: punto ölçeği + canlılık ---- */
+  .qsl-card-bg{font-size:calc(1em * var(--qsl-scale,1))}
+  .qsl-card-bg .qsl-brand,
+  .qsl-card-bg .qsl-callbox,
+  .qsl-card-bg .qsl-toradio,
+  .qsl-card-bg .qsl-toradio small{font-family:var(--qsl-font,var(--mono))}
+  .qsl-card-bg .qsl-grid b,
+  .qsl-card-bg .qsl-foot{font-family:var(--qsl-font,var(--mono))}
+  .qsl-card-bg .qsl-callbox,
+  .qsl-card-bg .qsl-toradio,
+  .qsl-card-bg .qsl-grid b,
+  .qsl-card-bg .qsl-foot span:last-child{font-weight:var(--qsl-weight,700)}
+  .qsl-card-bg .qsl-brand{font-size:calc(12px * var(--qsl-scale,1))}
+  .qsl-card-bg .qsl-callbox{font-size:calc(clamp(26px,4.4vw,44px) * var(--qsl-scale,1))}
+  .qsl-card-bg .qsl-toradio{font-size:calc(clamp(14px,2vw,20px) * var(--qsl-scale,1))}
+  .qsl-card-bg .qsl-toradio small{font-size:calc(10px * var(--qsl-scale,1))}
+  .qsl-card-bg .qsl-grid span{font-size:calc(10px * var(--qsl-scale,1))}
+  .qsl-card-bg .qsl-grid b{font-size:calc(clamp(12px,1.7vw,16px) * var(--qsl-scale,1))}
+  .qsl-card-bg .qsl-foot{font-size:calc(clamp(11px,1.5vw,14px) * var(--qsl-scale,1))}
+
+  /* Fotoğraf üzerinde yazılar: gölge ile canlı ve okunaklı */
+  .qsl-card-bg.qsl-foto-var .qsl-brand,
+  .qsl-card-bg.qsl-foto-var .qsl-callbox,
+  .qsl-card-bg.qsl-foto-var .qsl-toradio,
+  .qsl-card-bg.qsl-foto-var .qsl-grid,
+  .qsl-card-bg.qsl-foto-var .qsl-foot{text-shadow:0 1px 2px rgba(0,0,0,.95),0 2px 10px rgba(0,0,0,.75)}
+  .qsl-card-bg.qsl-foto-var .qsl-callbox{text-shadow:0 2px 4px rgba(0,0,0,.95),0 4px 22px rgba(0,0,0,.8)}
+  .qsl-card-bg.qsl-foto-var .qsl-grid span{opacity:1}
+  .qsl-card-bg.qsl-foto-var .qsl-foot{border-top-color:rgba(255,255,255,.75)}
+  .qsl-card-bg.qsl-canli .qsl-callbox,
+  .qsl-card-bg.qsl-canli .qsl-toradio,
+  .qsl-card-bg.qsl-canli .qsl-grid b{font-weight:900}
+
+  /* ---- Görünüm araç çubuğu ---- */
+  .qsl-view{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;margin:0 0 16px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  .qsl-view .f{display:flex;flex-direction:column;gap:4px;min-width:150px}
+  .qsl-view label{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+  .qsl-view select,.qsl-view input[type="range"]{font:inherit;font-size:13px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+  .qsl-view input[type="range"]{padding:0;border:none;background:transparent;accent-color:var(--brand);width:150px}
+  .qsl-view .val{font-family:var(--mono);font-size:12.5px;color:var(--brand-dark);font-weight:700}
+  .qsl-view .chk{flex-direction:row;align-items:center;gap:8px;min-width:0}
+  .qsl-view .chk input{width:18px;height:18px;accent-color:var(--brand)}
+  .qsl-saved{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 16px}
+  .qsl-saved h4{margin:0 0 8px;font-size:15px}
+  .qsl-saved-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+  .qsl-saved-item{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:9px;background:var(--soft);padding:4px 6px 4px 10px;font-size:12.5px}
+  .qsl-saved-item button{border:none;background:transparent;color:var(--brand-dark);cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;padding:2px 4px}
+  .qsl-saved-item .del{color:#b91c1c}
+
   .qsl-art-picker{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;padding:0;grid-column:1/-1}
 
   .qsl-art-picker>span{font-weight:700;margin-right:4px}
@@ -1624,7 +1673,41 @@
           </select>
         </div>
 
-        <!-- Önizleme Kartı -->
+        <!-- Görünüm araçları -->
+        <div class="qsl-view" id="qsl-view">
+          <div class="f"><label for="qsl-font">Yazı tipi</label>
+            <select id="qsl-font">
+              <option value="mono">Makine (Courier)</option>
+              <option value="sans">Modern (Segoe UI)</option>
+              <option value="serif">Klasik (Georgia)</option>
+              <option value="cond">Sıkı (Roboto Condensed)</option>
+              <option value="hand">El yazısı (Caveat)</option>
+            </select>
+          </div>
+          <div class="f"><label for="qsl-scale">Punto (yazı boyutu) <span class="val" id="qsl-scale-val">100%</span></label>
+            <input type="range" id="qsl-scale" min="70" max="150" step="5" value="100">
+          </div>
+          <div class="f"><label for="qsl-weight">Kalınlık</label>
+            <select id="qsl-weight">
+              <option value="600">Normal</option>
+              <option value="700" selected>Kalın</option>
+              <option value="900">Ekstra kalın</option>
+            </select>
+          </div>
+          <div class="f chk"><input type="checkbox" id="qsl-canli"><label for="qsl-canli" style="text-transform:none;letter-spacing:0;font-size:13px;opacity:1">Canlı yazı (gölge)</label></div>
+          <div class="f chk"><input type="checkbox" id="qsl-scrim-chk" checked><label for="qsl-scrim-chk" style="text-transform:none;letter-spacing:0;font-size:13px;opacity:1">Okunabilirlik perdesi</label></div>
+        </div>
+
+        <!-- Kayıtlı kartlar -->
+        <div class="qsl-saved" id="qsl-saved">
+          <h4>💾 Kayıtlı QSL kartları <span class="val" id="qsl-saved-count">(0)</span></h4>
+          <div class="qsl-saved-list" id="qsl-saved-list"></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn btn-ghost" id="qsl-save" type="button">💾 Bu kartı kaydet</button>
+            <button class="qsl-clear" id="qsl-clear-saved" type="button" disabled>🗑️ Kayıtlı kartları temizle</button>
+          </div>
+        </div>
+
         <!-- Önizleme Kartı -->
         <div class="qsl-preview-wrap">
           <div class="qsl-card-bg" id="qsl-card-bg"></div>
@@ -3207,6 +3290,55 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     }
   };
 
+  /* --- Yazı tipleri (tarayıcıda olan güvenli yığınlar) --- */
+  var FONT_STACK = {
+    mono:  '"Courier New",ui-monospace,monospace',
+    sans:  '"Segoe UI",system-ui,Arial,sans-serif',
+    serif: 'Georgia,"Times New Roman",serif',
+    cond:  '"Arial Narrow","Roboto Condensed","Segoe UI",sans-serif',
+    hand:  '"Segoe Script","Bradley Hand","Comic Sans MS",cursive'
+  };
+
+  /* Kullanıcı görünüm ayarları */
+  var STIL = { font: 'mono', scale: 1, weight: '700', canli: true, scrim: true };
+  var STIL_KEY = 'ta2iw-qsl-stil';
+
+  function stilOku() {
+    var f = el('qsl-font'), sc = el('qsl-scale'), w = el('qsl-weight');
+    var c = el('qsl-canli'), sk = el('qsl-scrim-chk');
+    STIL.font = f ? f.value : 'mono';
+    STIL.scale = sc ? Math.max(0.7, Math.min(1.5, (+sc.value || 100) / 100)) : 1;
+    STIL.weight = w ? w.value : '700';
+    STIL.canli = c ? c.checked : true;
+    STIL.scrim = sk ? sk.checked : true;
+    var lv = el('qsl-scale-val');
+    if (lv) lv.textContent = Math.round(STIL.scale * 100) + '%';
+  }
+
+  function stilKaydet() {
+    try { localStorage.setItem(STIL_KEY, JSON.stringify(STIL)); } catch (e) {}
+  }
+
+  function stilYukle() {
+    var raw = null;
+    try { raw = localStorage.getItem(STIL_KEY); } catch (e) {}
+    if (!raw) return;
+    try {
+      var o = JSON.parse(raw) || {};
+      if (o.font && FONT_STACK[o.font]) STIL.font = o.font;
+      if (o.scale) STIL.scale = o.scale;
+      if (o.weight) STIL.weight = o.weight;
+      if (typeof o.canli === 'boolean') STIL.canli = o.canli;
+      if (typeof o.scrim === 'boolean') STIL.scrim = o.scrim;
+      var f = el('qsl-font'); if (f) f.value = STIL.font;
+      var sc = el('qsl-scale'); if (sc) sc.value = Math.round(STIL.scale * 100);
+      var w = el('qsl-weight'); if (w) w.value = STIL.weight;
+      var c = el('qsl-canli'); if (c) c.checked = STIL.canli;
+      var sk = el('qsl-scrim-chk'); if (sk) sk.checked = STIL.scrim;
+      var lv = el('qsl-scale-val'); if (lv) lv.textContent = Math.round(STIL.scale * 100) + '%';
+    } catch (e) {}
+  }
+
   var ART_OPACITY = { klasik: .60, modern: .50, vintage: .55, dx: .62, clean: .40, qkod: .28 };
   var currentArt = 'yok';
   var currentImg = null;   /* kütüphaneden / yüklemeden gelen görsel (data URL) */
@@ -3226,6 +3358,14 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       : (tpl === 'clean'
           ? 'linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.78))'
           : 'linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.34))');
+    if (!STIL.scrim) scrim = 'none';
+
+    /* Punto ölçeği, yazı tipi ve canlı yazı sınıfları */
+    cardBg.style.setProperty('--qsl-scale', String(STIL.scale || 1));
+    cardBg.style.setProperty('--qsl-font', FONT_STACK[STIL.font] || FONT_STACK.mono);
+    cardBg.style.setProperty('--qsl-weight', STIL.weight || '700');
+    cardBg.classList.toggle('qsl-canli', !!STIL.canli);
+    cardBg.classList.toggle('qsl-foto-var', !!currentImg);
     var hasArt = !!currentImg || currentArt !== 'yok';
     cardBg.style.setProperty('--qsl-scrim', hasArt ? scrim : 'transparent');
     var btns = document.querySelectorAll('.qsl-art-opt');
@@ -3310,6 +3450,137 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       grid + foot;
   }
 
+  /* ---- Kayıtlı QSL kartları (tarayıcıda saklanır) ---- */
+  var SAVED_KEY = 'ta2iw-qsl-kayitli';
+  var savedCards = [];
+
+  function savedLoad() {
+    var raw = null;
+    try { raw = localStorage.getItem(SAVED_KEY); } catch (e) {}
+    try { savedCards = raw ? (JSON.parse(raw) || []) : []; } catch (e) { savedCards = []; }
+    if (!Array.isArray(savedCards)) savedCards = [];
+    return savedCards;
+  }
+
+  function savedPersist() {
+    try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedCards)); return true; }
+    catch (e) { toast('Kaydedilemedi: tarayıcı deposu dolu.', true); return false; }
+  }
+
+  function savedRender() {
+    var list = el('qsl-saved-list'), cnt = el('qsl-saved-count'), clr = el('qsl-clear-saved');
+    if (!list) return;
+    list.innerHTML = '';
+    if (cnt) cnt.textContent = '(' + savedCards.length + ')';
+    if (clr) clr.disabled = savedCards.length === 0;
+    if (!savedCards.length) {
+      var p = document.createElement('p');
+      p.className = 'muted';
+      p.style.margin = '0';
+      p.textContent = 'Henüz kayıtlı kart yok. Formu doldurup “Bu kartı kaydet”e basın.';
+      list.appendChild(p);
+      return;
+    }
+    savedCards.forEach(function (c, i) {
+      var d = document.createElement('div');
+      d.className = 'qsl-saved-item';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = (c.to || '?') + ' · ' + (c.date || '—');
+      b.title = 'Bu kartı forma yükle';
+      b.addEventListener('click', function () { savedLoad1(i); });
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'del';
+      x.textContent = '🗑';
+      x.title = 'Bu kartı sil';
+      x.addEventListener('click', function () { savedDelete(i); });
+      d.appendChild(b); d.appendChild(x);
+      list.appendChild(d);
+    });
+  }
+
+  function savedCurrent() {
+    var d = readForm();
+    var sel = el('qsl-template');
+    return {
+      tpl: sel ? sel.value : 'klasik',
+      d: d,
+      stil: { font: STIL.font, scale: STIL.scale, weight: STIL.weight, canli: STIL.canli, scrim: STIL.scrim },
+      art: { img: currentImg, art: currentArt },
+      ts: Date.now()
+    };
+  }
+
+  function savedSave() {
+    var d = readForm();
+    if (!d.to || d.to === '—') { toast('Önce “Görüşülen İstasyon” alanını doldurun.', true); return; }
+    var kayit = savedCurrent();
+    /* Aynı istasyon + tarih varsa üzerine yaz */
+    var idx = -1;
+    for (var i = 0; i < savedCards.length; i++) {
+      if (savedCards[i].d && savedCards[i].d.to === d.to && savedCards[i].d.date === d.date) { idx = i; break; }
+    }
+    if (idx >= 0) savedCards[idx] = kayit; else savedCards.push(kayit);
+    if (savedCards.length > 50) savedCards = savedCards.slice(savedCards.length - 50);
+    if (!savedPersist()) return;
+    savedRender();
+    toast(idx >= 0 ? 'Kart güncellendi: ' + d.to : 'Kart kaydedildi: ' + d.to);
+  }
+
+  function savedLoad1(i) {
+    var c = savedCards[i];
+    if (!c || !c.d) return;
+    var sel = el('qsl-template');
+    if (sel && TEMPLATES.indexOf(c.tpl) >= 0) sel.value = c.tpl;
+    [['q-mycall', 'mycall'], ['q-mygrid', 'mygrid'], ['q-to', 'to'], ['q-theirgrid', 'theirgrid'],
+     ['q-date', 'date'], ['q-freq', 'freq'], ['q-mode', 'mode'], ['q-rst', 'rst'],
+     ['q-power', 'power'], ['q-ant', 'ant'], ['q-notes', 'notes']].forEach(function (pr) {
+      var n = el(pr[0]);
+      if (n && typeof c.d[pr[1]] === 'string') n.value = c.d[pr[1]];
+    });
+    if (c.stil) {
+      STIL.font = c.stil.font || STIL.font;
+      STIL.scale = c.stil.scale || STIL.scale;
+      STIL.weight = c.stil.weight || STIL.weight;
+      STIL.canli = typeof c.stil.canli === 'boolean' ? c.stil.canli : STIL.canli;
+      STIL.scrim = typeof c.stil.scrim === 'boolean' ? c.stil.scrim : STIL.scrim;
+      var f = el('qsl-font'); if (f) f.value = STIL.font;
+      var sc = el('qsl-scale'); if (sc) sc.value = Math.round(STIL.scale * 100);
+      var w = el('qsl-weight'); if (w) w.value = STIL.weight;
+      var ch = el('qsl-canli'); if (ch) ch.checked = STIL.canli;
+      var sk = el('qsl-scrim-chk'); if (sk) sk.checked = STIL.scrim;
+      var lv = el('qsl-scale-val'); if (lv) lv.textContent = Math.round(STIL.scale * 100) + '%';
+      stilKaydet();
+    }
+    if (c.art) {
+      currentImg = c.art.img || null;
+      currentArt = c.art.art || 'yok';
+      applyArt();
+    }
+    render();
+    toast('Kart yüklendi: ' + (c.d.to || ''));
+  }
+
+  function savedDelete(i) {
+    var c = savedCards[i];
+    if (!c) return;
+    if (!window.confirm((c.d && c.d.to ? c.d.to + ' · ' + (c.d.date || '') : 'Bu kart') + ' silinsin mi?')) return;
+    savedCards.splice(i, 1);
+    if (!savedPersist()) return;
+    savedRender();
+    toast('Kart silindi.');
+  }
+
+  function savedClear() {
+    if (!savedCards.length) { toast('Silinecek kayıtlı kart yok.'); return; }
+    if (!window.confirm(savedCards.length + ' kayıtlı kart silinecek. Emin misiniz?')) return;
+    savedCards = [];
+    try { localStorage.removeItem(SAVED_KEY); } catch (e) {}
+    savedRender();
+    toast('Kayıtlı kartlar temizlendi.');
+  }
+
   var cardBg = el('qsl-card-bg');
 
   function render() {
@@ -3361,32 +3632,46 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     x.strokeStyle = pal.border; x.lineWidth = bw;
     x.strokeRect(bw / 2, bw / 2, W - bw, H - bw);
 
-    var mono = '"Courier New",ui-monospace,monospace';
-    var sans = '"Segoe UI",system-ui,Arial,sans-serif';
+    /* Kullanıcının seçtiği yazı tipi / punto / kalınlık (canvas 1800x1200 ölçeğinde) */
+    var secFont = FONT_STACK[STIL.font] || FONT_STACK.mono;
+    var olcek = STIL.scale || 1;
+    var agirlik = STIL.weight || '700';
+    var fs = function (px) { return Math.round(px * olcek); };
+    var mono = secFont, sans = secFont;
+
     var P = 96;
+    if (olcek > 1.05) P = 96 - (olcek - 1) * 40;
 
     x.fillStyle = pal.fg;
     x.textBaseline = 'alphabetic';
+    /* Canlı yazı: fotoğraf/koyu arka planda okunaklılık için gölge */
+    if (STIL.canli) {
+      x.shadowColor = 'rgba(0,0,0,0.85)';
+      x.shadowBlur = Math.round(10 * olcek);
+      x.shadowOffsetY = Math.round(2 * olcek);
+    } else {
+      x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    }
 
-    x.font = '600 26px ' + sans;
+    x.font = '600 ' + fs(26) + 'px ' + sans;
     x.globalAlpha = 0.75;
     x.fillText(tpl === 'dx' ? 'DX · CONTEST QSO' : tpl === 'vintage' ? 'CONFIRMS OUR QSO' : 'QSL · AMATEUR RADIO', P, P + 10);
     x.globalAlpha = 1;
 
-    x.font = '800 92px ' + mono;
+    x.font = '800 ' + fs(92) + 'px ' + mono;
     x.fillStyle = pal.accent;
     x.fillText(d.mycall, P, P + 108);
 
-    x.font = '700 40px ' + mono;
+    x.font = '700 ' + fs(40) + 'px ' + mono;
     x.fillStyle = pal.fg;
     x.textAlign = 'right';
-    x.font = '600 22px ' + sans;
+    x.font = '600 ' + fs(22) + 'px ' + sans;
     x.globalAlpha = 0.75; x.fillText('TO RADIO', W - P, P + 6); x.globalAlpha = 1;
-    x.font = '700 46px ' + mono;
+    x.font = agirlik + ' ' + fs(46) + 'px ' + mono;
     x.fillText(d.to, W - P, P + 58);
-    x.font = '600 22px ' + sans;
+    x.font = '600 ' + fs(22) + 'px ' + sans;
     x.globalAlpha = 0.75; x.fillText('GRID', W - P, P + 96); x.globalAlpha = 1;
-    x.font = '700 30px ' + mono;
+    x.font = agirlik + ' ' + fs(30) + 'px ' + mono;
     x.fillText(d.theirgrid, W - P, P + 134);
     x.textAlign = 'left';
 
@@ -3398,13 +3683,13 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     rows.forEach(function (r, i) {
       var col = i % 2, row = Math.floor(i / 2);
       var rx = P + col * ((W - P * 2) / 2);
-      var ry = gy + row * 110;
+      var ry = gy + row * Math.round(110 * olcek);
       x.globalAlpha = 0.7;
-      x.font = '600 22px ' + sans;
+      x.font = '600 ' + fs(22) + 'px ' + sans;
       x.fillStyle = pal.fg;
       x.fillText(r[0], rx, ry);
       x.globalAlpha = 1;
-      x.font = '700 38px ' + mono;
+      x.font = agirlik + ' ' + fs(38) + 'px ' + mono;
       x.fillText(r[1], rx, ry + 44);
     });
 
@@ -3414,10 +3699,10 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     x.globalAlpha = 1;
 
     x.fillStyle = pal.fg;
-    x.font = '600 26px ' + sans;
+    x.font = '600 ' + fs(26) + 'px ' + sans;
     x.fillText(d.notes, P, fy - 26);
     x.textAlign = 'right';
-    x.font = '700 30px ' + mono;
+    x.font = agirlik + ' ' + fs(30) + 'px ' + mono;
     x.fillStyle = pal.accent;
     x.fillText('73 · ' + d.mycall, W - P, fy - 26);
     x.textAlign = 'left';
@@ -3798,6 +4083,27 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     libLoadBuiltins();
     libRender();
     libClearDurum();
+
+    /* Görünüm ayarları: yazı tipi, punto, kalınlık, canlı yazı, perde */
+    stilYukle();
+    ['qsl-font', 'qsl-weight', 'qsl-canli', 'qsl-scrim-chk'].forEach(function (id) {
+      var n = el(id);
+      if (n) n.addEventListener('change', function () {
+        stilOku(); stilKaydet(); applyArt(); render();
+      });
+    });
+    var scn = el('qsl-scale');
+    if (scn) scn.addEventListener('input', function () {
+      stilOku(); stilKaydet(); applyArt(); render();
+    });
+
+    /* Kayıtlı kartlar */
+    savedLoad();
+    savedRender();
+    var sv = el('qsl-save');
+    if (sv) sv.addEventListener('click', savedSave);
+    var scl = el('qsl-clear-saved');
+    if (scl) scl.addEventListener('click', savedClear);
 
     var libOpen = el('qsl-lib-open');
     if (libOpen) {
