@@ -804,6 +804,35 @@
   .qsl-card-bg .qsl-grid b{font-size:calc(clamp(12px,1.7vw,16px) * var(--qsl-scale,1))}
   .qsl-card-bg .qsl-foot{font-size:calc(clamp(11px,1.5vw,14px) * var(--qsl-scale,1))}
 
+  /* Yazı stili: düz / italik / yatık / harf aralığı / büyük harf */
+  .qsl-card-bg.qsl-st-italic .qsl-brand,
+  .qsl-card-bg.qsl-st-italic .qsl-callbox,
+  .qsl-card-bg.qsl-st-italic .qsl-toradio,
+  .qsl-card-bg.qsl-st-italic .qsl-grid,
+  .qsl-card-bg.qsl-st-italic .qsl-foot{font-style:italic}
+  .qsl-card-bg.qsl-st-oblique .qsl-brand,
+  .qsl-card-bg.qsl-st-oblique .qsl-callbox,
+  .qsl-card-bg.qsl-st-oblique .qsl-toradio,
+  .qsl-card-bg.qsl-st-oblique .qsl-grid,
+  .qsl-card-bg.qsl-st-oblique .qsl-foot{font-style:oblique 12deg;transform:skewX(-10deg)}
+  .qsl-card-bg.qsl-st-wide .qsl-brand,
+  .qsl-card-bg.qsl-st-wide .qsl-callbox,
+  .qsl-card-bg.qsl-st-wide .qsl-toradio,
+  .qsl-card-bg.qsl-st-wide .qsl-grid b,
+  .qsl-card-bg.qsl-st-wide .qsl-foot{letter-spacing:.12em}
+  .qsl-card-bg.qsl-st-tight .qsl-brand,
+  .qsl-card-bg.qsl-st-tight .qsl-callbox,
+  .qsl-card-bg.qsl-st-tight .qsl-toradio,
+  .qsl-card-bg.qsl-st-tight .qsl-grid b,
+  .qsl-card-bg.qsl-st-tight .qsl-foot{letter-spacing:-.03em}
+  .qsl-card-bg.qsl-st-upper .qsl-callbox,
+  .qsl-card-bg.qsl-st-upper .qsl-toradio,
+  .qsl-card-bg.qsl-st-upper .qsl-grid b,
+  .qsl-card-bg.qsl-st-upper .qsl-foot{text-transform:uppercase}
+  .qsl-card-bg.qsl-st-smallcaps .qsl-callbox,
+  .qsl-card-bg.qsl-st-smallcaps .qsl-toradio,
+  .qsl-card-bg.qsl-st-smallcaps .qsl-grid b{font-variant:small-caps;text-transform:lowercase}
+
   /* Kullanıcı renk seçtiyse şablon rengini ezer */
   .qsl-card-bg.qsl-renk-var{color:var(--qsl-renk)}
   .qsl-card-bg.qsl-renk-var .qsl-brand,
@@ -1741,6 +1770,17 @@
                 <option value="#111827">Siyah</option>
               </select>
             </div>
+          </div>
+          <div class="f"><label for="qsl-style">Yazı stili</label>
+            <select id="qsl-style">
+              <option value="normal" selected>Düz</option>
+              <option value="italic">İtalik (eğik)</option>
+              <option value="oblique">Yatık (oblique)</option>
+              <option value="wide">Geniş harf aralığı</option>
+              <option value="tight">Sıkı harf aralığı</option>
+              <option value="upper">TÜMÜ BÜYÜK</option>
+              <option value="smallcaps">Küçük kaps (S.C.)</option>
+            </select>
           </div>
           <div class="f"><label for="qsl-fit">Görsel sığdırma</label>
             <select id="qsl-fit">
@@ -3355,7 +3395,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   };
 
   /* Kullanıcı görünüm ayarları */
-  var STIL = { font: 'mono', scale: 1, weight: '700', canli: true, scrim: true, renk: '', vurgu: '', fit: 'auto' };
+  var STIL = { font: 'mono', scale: 1, weight: '700', canli: true, scrim: true, renk: '', vurgu: '', fit: 'auto', stil: 'normal' };
   var STIL_KEY = 'ta2iw-qsl-stil';
 
   function stilOku() {
@@ -3373,6 +3413,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     if (vgH && vgH.value === '' && vg) vg.value = '#60a5fa';
     var ft = el('qsl-fit');
     STIL.fit = ft ? ft.value : 'auto';
+    var sy = el('qsl-style');
+    STIL.stil = sy ? sy.value : 'normal';
     STIL.font = f ? f.value : 'mono';
     STIL.scale = sc ? Math.max(0.7, Math.min(1.5, (+sc.value || 100) / 100)) : 1;
     STIL.weight = w ? w.value : '700';
@@ -3398,6 +3440,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       if (typeof o.canli === 'boolean') STIL.canli = o.canli;
       if (typeof o.scrim === 'boolean') STIL.scrim = o.scrim;
       if (o.fit) { STIL.fit = o.fit; var ft0 = el('qsl-fit'); if (ft0) ft0.value = o.fit; }
+      if (o.stil) { STIL.stil = o.stil; var sy0 = el('qsl-style'); if (sy0) sy0.value = o.stil; }
       if (typeof o.renk === 'string') STIL.renk = o.renk;
       if (typeof o.vurgu === 'string') STIL.vurgu = o.vurgu;
       var rk = el('qsl-renk'); if (rk && STIL.renk) rk.value = STIL.renk;
@@ -3453,6 +3496,9 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     cardBg.style.setProperty('--qsl-vurgu', STIL.vurgu || '');
     cardBg.classList.toggle('qsl-renk-var', !!STIL.renk);
     cardBg.classList.toggle('qsl-vurgu-var', !!STIL.vurgu);
+    ['normal', 'italic', 'oblique', 'wide', 'tight', 'upper', 'smallcaps'].forEach(function (t) {
+      cardBg.classList.toggle('qsl-st-' + t, (STIL.stil || 'normal') === t);
+    });
     cardBg.classList.toggle('qsl-canli', !!STIL.canli);
     cardBg.classList.toggle('qsl-foto-var', !!currentImg);
     var hasArt = !!currentImg || currentArt !== 'yok';
@@ -3597,7 +3643,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     return {
       tpl: sel ? sel.value : 'klasik',
       d: d,
-      stil: { font: STIL.font, scale: STIL.scale, weight: STIL.weight, canli: STIL.canli, scrim: STIL.scrim, renk: STIL.renk, vurgu: STIL.vurgu, fit: STIL.fit },
+      stil: { font: STIL.font, scale: STIL.scale, weight: STIL.weight, canli: STIL.canli, scrim: STIL.scrim, renk: STIL.renk, vurgu: STIL.vurgu, fit: STIL.fit, stil: STIL.stil },
       art: { img: currentImg, art: currentArt },
       ts: Date.now()
     };
@@ -3640,6 +3686,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       STIL.vurgu = typeof c.stil.vurgu === 'string' ? c.stil.vurgu : STIL.vurgu;
       STIL.fit = c.stil.fit || STIL.fit;
       var ft2 = el('qsl-fit'); if (ft2) ft2.value = STIL.fit;
+      STIL.stil = c.stil.stil || STIL.stil;
+      var sy2 = el('qsl-style'); if (sy2) sy2.value = STIL.stil;
       var rk2 = el('qsl-renk'); if (rk2) rk2.value = STIL.renk || '#e2e8f0';
       var vg2 = el('qsl-vurgu'); if (vg2) vg2.value = STIL.vurgu || '#60a5fa';
       var f = el('qsl-font'); if (f) f.value = STIL.font;
@@ -3739,6 +3787,21 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     if (STIL.vurgu) pal = Object.assign({}, pal, { accent: STIL.vurgu });
     var mono = secFont, sans = secFont;
 
+    /* Yazı stili: italik / yatık / harf aralığı / büyük harf */
+    var stl = STIL.stil || 'normal';
+    var egik = stl === 'italic' ? 'italic ' : (stl === 'oblique' ? 'italic ' : '');
+    var harfAralik = stl === 'wide' ? Math.round(6 * olcek) : (stl === 'tight' ? -Math.round(2 * olcek) : 0);
+    var metin = function (t) {
+      if (stl === 'upper' || stl === 'smallcaps') return String(t).toUpperCase();
+      return t;
+    };
+    /* Harf aralığı: canvas'ta letterSpacing destekleniyorsa kullan */
+    var aralik = function (px) {
+      if ('letterSpacing' in x) { x.letterSpacing = harfAralik + 'px'; }
+      return px;
+    };
+    if (stl === 'oblique') { x.save(); x.transform(1, 0, -0.12, 1, 0, 0); }
+
     var P = 96;
     if (olcek > 1.05) P = 96 - (olcek - 1) * 40;
 
@@ -3753,26 +3816,26 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
     }
 
-    x.font = '600 ' + fs(26) + 'px ' + sans;
+    x.font = egik + '600 ' + fs(26) + 'px ' + sans; aralik();
     x.globalAlpha = 0.75;
-    x.fillText(tpl === 'dx' ? 'DX · CONTEST QSO' : tpl === 'vintage' ? 'CONFIRMS OUR QSO' : 'QSL · AMATEUR RADIO', P, P + 10);
+    x.fillText(metin(tpl === 'dx' ? 'DX · CONTEST QSO' : tpl === 'vintage' ? 'CONFIRMS OUR QSO' : 'QSL · AMATEUR RADIO'), P, P + 10);
     x.globalAlpha = 1;
 
-    x.font = '800 ' + fs(92) + 'px ' + mono;
+    x.font = egik + '800 ' + fs(92) + 'px ' + mono; aralik();
     x.fillStyle = pal.accent;
-    x.fillText(d.mycall, P, P + 108);
+    x.fillText(metin(d.mycall), P, P + 108);
 
-    x.font = '700 ' + fs(40) + 'px ' + mono;
+    x.font = egik + '700 ' + fs(40) + 'px ' + mono; aralik();
     x.fillStyle = pal.fg;
     x.textAlign = 'right';
-    x.font = '600 ' + fs(22) + 'px ' + sans;
+    x.font = egik + '600 ' + fs(22) + 'px ' + sans; aralik();
     x.globalAlpha = 0.75; x.fillText('TO RADIO', W - P, P + 6); x.globalAlpha = 1;
-    x.font = agirlik + ' ' + fs(46) + 'px ' + mono;
-    x.fillText(d.to, W - P, P + 58);
-    x.font = '600 ' + fs(22) + 'px ' + sans;
+    x.font = egik + agirlik + ' ' + fs(46) + 'px ' + mono; aralik();
+    x.fillText(metin(d.to), W - P, P + 58);
+    x.font = egik + '600 ' + fs(22) + 'px ' + sans; aralik();
     x.globalAlpha = 0.75; x.fillText('GRID', W - P, P + 96); x.globalAlpha = 1;
-    x.font = agirlik + ' ' + fs(30) + 'px ' + mono;
-    x.fillText(d.theirgrid, W - P, P + 134);
+    x.font = egik + agirlik + ' ' + fs(30) + 'px ' + mono; aralik();
+    x.fillText(metin(d.theirgrid), W - P, P + 134);
     x.textAlign = 'left';
 
     var rows = [
@@ -3785,12 +3848,12 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       var rx = P + col * ((W - P * 2) / 2);
       var ry = gy + row * Math.round(110 * olcek);
       x.globalAlpha = 0.7;
-      x.font = '600 ' + fs(22) + 'px ' + sans;
+      x.font = egik + '600 ' + fs(22) + 'px ' + sans; aralik();
       x.fillStyle = pal.fg;
       x.fillText(r[0], rx, ry);
       x.globalAlpha = 1;
-      x.font = agirlik + ' ' + fs(38) + 'px ' + mono;
-      x.fillText(r[1], rx, ry + 44);
+      x.font = egik + agirlik + ' ' + fs(38) + 'px ' + mono; aralik();
+      x.fillText(metin(r[1]), rx, ry + 44);
     });
 
     var fy = H - P;
@@ -3799,13 +3862,15 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     x.globalAlpha = 1;
 
     x.fillStyle = pal.fg;
-    x.font = '600 ' + fs(26) + 'px ' + sans;
-    x.fillText(d.notes, P, fy - 26);
+    x.font = egik + '600 ' + fs(26) + 'px ' + sans; aralik();
+    x.fillText(metin(d.notes), P, fy - 26);
     x.textAlign = 'right';
-    x.font = agirlik + ' ' + fs(30) + 'px ' + mono;
+    x.font = egik + agirlik + ' ' + fs(30) + 'px ' + mono; aralik();
     x.fillStyle = pal.accent;
-    x.fillText('73 · ' + d.mycall, W - P, fy - 26);
+    x.fillText(metin('73 · ' + d.mycall), W - P, fy - 26);
     x.textAlign = 'left';
+    if ('letterSpacing' in x) x.letterSpacing = '0px';
+    if (stl === 'oblique') x.restore();
 
   }
 
@@ -4204,7 +4269,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
     /* Görünüm ayarları: yazı tipi, punto, kalınlık, canlı yazı, perde */
     stilYukle();
-    ['qsl-font', 'qsl-weight', 'qsl-canli', 'qsl-scrim-chk', 'qsl-renk', 'qsl-vurgu', 'qsl-renk-hazir', 'qsl-vurgu-hazir', 'qsl-fit'].forEach(function (id) {
+    ['qsl-font', 'qsl-weight', 'qsl-canli', 'qsl-scrim-chk', 'qsl-renk', 'qsl-vurgu', 'qsl-renk-hazir', 'qsl-vurgu-hazir', 'qsl-fit', 'qsl-style'].forEach(function (id) {
       var n = el(id);
       if (n) n.addEventListener('change', function () {
         stilOku(); stilKaydet(); applyArt(); render();
