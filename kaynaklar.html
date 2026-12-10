@@ -804,6 +804,15 @@
   .qsl-card-bg .qsl-grid b{font-size:calc(clamp(12px,1.7vw,16px) * var(--qsl-scale,1))}
   .qsl-card-bg .qsl-foot{font-size:calc(clamp(11px,1.5vw,14px) * var(--qsl-scale,1))}
 
+  /* Alan bazlı renkler (her alan ayrı) */
+  .qsl-card-bg.qsl-alan-var-mycall .qsl-callbox{color:var(--qsl-c-mycall)}
+  .qsl-card-bg.qsl-alan-var-to .qsl-toradio{color:var(--qsl-c-to)}
+  .qsl-card-bg.qsl-alan-var-brand .qsl-brand{color:var(--qsl-c-brand)}
+  .qsl-card-bg.qsl-alan-var-etiket .qsl-grid span{color:var(--qsl-c-etiket)}
+  .qsl-card-bg.qsl-alan-var-deger .qsl-grid b{color:var(--qsl-c-deger)}
+  .qsl-card-bg.qsl-alan-var-not .qsl-notes{color:var(--qsl-c-not)}
+  .qsl-card-bg.qsl-alan-var-footer .qsl-foot span:last-child{color:var(--qsl-c-footer)}
+
   /* Yazı stili: düz / italik / yatık / harf aralığı / büyük harf */
   .qsl-card-bg.qsl-st-italic .qsl-brand,
   .qsl-card-bg.qsl-st-italic .qsl-callbox,
@@ -875,6 +884,16 @@
   .qsl-view .val{font-family:var(--mono);font-size:12.5px;color:var(--brand-dark);font-weight:700}
   .qsl-view .chk{flex-direction:row;align-items:center;gap:8px;min-width:0}
   .qsl-view .chk input{width:18px;height:18px;accent-color:var(--brand)}
+  /* ---- Alan bazlı renkler ---- */
+  .qsl-alan-renk{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 16px}
+  .qsl-alan-renk h4{margin:0 0 10px;font-size:15px}
+  .qsl-alan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 14px}
+  .qsl-alan-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--soft)}
+  .qsl-alan-item span{font-size:12.5px;font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .qsl-alan-item input[type="color"]{width:34px;height:28px;padding:2px;border:2px solid var(--line);border-radius:7px;background:var(--card);cursor:pointer;flex:none}
+  .qsl-alan-item .sifirla{border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;padding:0 2px;flex:none}
+  .qsl-alan-item .sifirla:hover{color:var(--brand-dark)}
+
   /* ---- Renk düğmeleri (tek tıkla) ---- */
   .qsl-renkler{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:230px}
   .qsl-renk-btn{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--c,#fff);cursor:pointer;padding:0;position:relative;transition:transform .12s,box-shadow .12s}
@@ -1806,6 +1825,13 @@
           </div>
           <div class="f chk"><input type="checkbox" id="qsl-canli"><label for="qsl-canli" style="text-transform:none;letter-spacing:0;font-size:13px;opacity:1">Canlı yazı (gölge)</label></div>
           <div class="f chk"><input type="checkbox" id="qsl-scrim-chk" checked><label for="qsl-scrim-chk" style="text-transform:none;letter-spacing:0;font-size:13px;opacity:1">Okunabilirlik perdesi</label></div>
+        </div>
+
+        <!-- Alan bazlı renkler -->
+        <div class="qsl-alan-renk" id="qsl-alan-renk">
+          <h4>🎨 Yazı alanları — ayrı ayrı renk</h4>
+          <div class="qsl-alan-grid" id="qsl-alan-grid"></div>
+          <button class="btn btn-ghost" id="qsl-alan-sifirla" type="button" style="margin-top:10px">↺ Tüm alan renklerini sıfırla</button>
         </div>
 
         <!-- Kayıtlı kartlar -->
@@ -3410,7 +3436,18 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   };
 
   /* Kullanıcı görünüm ayarları */
-  var STIL = { font: 'mono', scale: 1, weight: '700', canli: true, scrim: true, renk: '', vurgu: '', fit: 'auto', stil: 'normal' };
+  var STIL = { font: 'mono', scale: 1, weight: '700', canli: true, scrim: true, renk: '', vurgu: '', fit: 'auto', stil: 'normal', alanlar: {} };
+
+  /* Ayrı ayrı renklendirilebilen yazı alanları */
+  var ALANLAR = [
+    { id: 'mycall',    ad: 'Çağrı işareti (TA2IW)', sec: '.qsl-callbox',        anahtar: 'accent' },
+    { id: 'to',        ad: 'Görüşülen istasyon',    sec: '.qsl-toradio',        anahtar: 'fg' },
+    { id: 'brand',     ad: 'Üst başlık (QSL · ...)', sec: '.qsl-brand',         anahtar: 'fg' },
+    { id: 'etiket',    ad: 'Etiketler (DATE/RST)',  sec: '.qsl-grid span',      anahtar: 'fg' },
+    { id: 'deger',     ad: 'Değerler (tarih/frekans)', sec: '.qsl-grid b',      anahtar: 'fg' },
+    { id: 'not',       ad: 'Notlar',                sec: '.qsl-notes',          anahtar: 'fg' },
+    { id: 'footer',    ad: 'Alt şerit (73 · TA2IW)', sec: '.qsl-foot span:last-child', anahtar: 'accent' }
+  ];
   var STIL_KEY = 'ta2iw-qsl-stil';
 
   function stilOku() {
@@ -3425,6 +3462,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     STIL.stil = sy ? sy.value : 'normal';
     STIL.font = f ? f.value : 'mono';
     STIL.scale = sc ? Math.max(0.7, Math.min(1.5, (+sc.value || 100) / 100)) : 1;
+    if (!STIL.alanlar) STIL.alanlar = {};
     STIL.weight = w ? w.value : '700';
     STIL.canli = c ? c.checked : true;
     STIL.scrim = sk ? sk.checked : true;
@@ -3472,6 +3510,74 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     }
   }
 
+  /* Alan bazlı renk paneli: her yazı alanı için ayrı renk kutusu */
+  function alanPanelKur() {
+    var grid = el('qsl-alan-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    ALANLAR.forEach(function (a) {
+      var d = document.createElement('div');
+      d.className = 'qsl-alan-item';
+      var sp = document.createElement('span');
+      sp.textContent = a.ad;
+      sp.title = a.ad;
+      var inp = document.createElement('input');
+      inp.type = 'color';
+      inp.id = 'alan-renk-' + a.id;
+      inp.value = (STIL.alanlar && STIL.alanlar[a.id]) || varsayilanRenk(a);
+      inp.title = a.ad + ' rengi';
+      var sif = document.createElement('button');
+      sif.type = 'button';
+      sif.className = 'sifirla';
+      sif.textContent = '↺';
+      sif.title = 'Bu alanı şablon rengine döndür';
+
+      inp.addEventListener('input', function () { alanRenkAyarla(a.id, this.value); });
+      inp.addEventListener('change', function () { alanRenkAyarla(a.id, this.value); });
+      sif.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        alanRenkAyarla(a.id, '');
+        inp.value = varsayilanRenk(a);
+      });
+
+      d.appendChild(sp); d.appendChild(inp); d.appendChild(sif);
+      grid.appendChild(d);
+    });
+
+    var sf = el('qsl-alan-sifirla');
+    if (sf) sf.addEventListener('click', function () {
+      STIL.alanlar = {};
+      ALANLAR.forEach(function (a) {
+        var i2 = el('alan-renk-' + a.id);
+        if (i2) i2.value = varsayilanRenk(a);
+      });
+      stilKaydet(); applyArt(); render();
+      toast('Tüm alan renkleri şablon rengine döndü.');
+    });
+  }
+
+  function varsayilanRenk(a) {
+    var sel = el('qsl-template');
+    var tpl = sel && TEMPLATES.indexOf(sel.value) >= 0 ? sel.value : 'klasik';
+    var pal = KART_PALET[tpl] || KART_PALET.klasik;
+    var r = pal[a.anahtar] || pal.fg;
+    return /^#[0-9a-f]{6}$/i.test(r) ? r : '#e2e8f0';
+  }
+
+  function alanRenkAyarla(id, renk) {
+    if (!STIL.alanlar) STIL.alanlar = {};
+    if (renk) STIL.alanlar[id] = renk;
+    else delete STIL.alanlar[id];
+    stilKaydet(); applyArt(); render();
+  }
+
+  function alanPanelYenile() {
+    ALANLAR.forEach(function (a) {
+      var i2 = el('alan-renk-' + a.id);
+      if (i2) i2.value = (STIL.alanlar && STIL.alanlar[a.id]) || varsayilanRenk(a);
+    });
+  }
+
   function stilKaydet() {
     try { localStorage.setItem(STIL_KEY, JSON.stringify(STIL)); } catch (e) {}
   }
@@ -3491,8 +3597,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       if (o.stil) { STIL.stil = o.stil; var sy0 = el('qsl-style'); if (sy0) sy0.value = o.stil; }
       if (typeof o.renk === 'string') STIL.renk = o.renk;
       if (typeof o.vurgu === 'string') STIL.vurgu = o.vurgu;
+      if (o.alanlar && typeof o.alanlar === 'object') STIL.alanlar = o.alanlar;
       renkIsaretle('renk', STIL.renk);
       renkIsaretle('vurgu', STIL.vurgu);
+      STIL.alanlar = c.stil.alanlar || {};
+      alanPanelYenile();
       var f = el('qsl-font'); if (f) f.value = STIL.font;
       var sc = el('qsl-scale'); if (sc) sc.value = Math.round(STIL.scale * 100);
       var w = el('qsl-weight'); if (w) w.value = STIL.weight;
@@ -3541,6 +3650,12 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     cardBg.style.setProperty('--qsl-fit', fitMod);
     cardBg.style.setProperty('--qsl-fit-size', fitMod === 'contain' ? 'contain' : 'cover');
     cardBg.style.setProperty('--qsl-renk', STIL.renk || '');
+    /* Alan bazlı renkler: --qsl-c-<alan> değişkenleri */
+    ALANLAR.forEach(function (a) {
+      var v = (STIL.alanlar && STIL.alanlar[a.id]) || '';
+      cardBg.style.setProperty('--qsl-c-' + a.id, v);
+      cardBg.classList.toggle('qsl-alan-var-' + a.id, !!v);
+    });
     cardBg.style.setProperty('--qsl-vurgu', STIL.vurgu || '');
     cardBg.classList.toggle('qsl-renk-var', !!STIL.renk);
     cardBg.classList.toggle('qsl-vurgu-var', !!STIL.vurgu);
@@ -3691,7 +3806,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     return {
       tpl: sel ? sel.value : 'klasik',
       d: d,
-      stil: { font: STIL.font, scale: STIL.scale, weight: STIL.weight, canli: STIL.canli, scrim: STIL.scrim, renk: STIL.renk, vurgu: STIL.vurgu, fit: STIL.fit, stil: STIL.stil },
+      stil: { font: STIL.font, scale: STIL.scale, weight: STIL.weight, canli: STIL.canli, scrim: STIL.scrim, renk: STIL.renk, vurgu: STIL.vurgu, fit: STIL.fit, stil: STIL.stil, alanlar: STIL.alanlar },
       art: { img: currentImg, art: currentArt },
       ts: Date.now()
     };
@@ -3839,6 +3954,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     var stl = STIL.stil || 'normal';
     var egik = stl === 'italic' ? 'italic ' : (stl === 'oblique' ? 'italic ' : '');
     var harfAralik = stl === 'wide' ? Math.round(6 * olcek) : (stl === 'tight' ? -Math.round(2 * olcek) : 0);
+    /* Alan bazlı renkler (kullanıcı seçtiyse) */
+    var alanRenk = function (id, varsayilan) {
+      var v = STIL.alanlar && STIL.alanlar[id];
+      return v ? v : varsayilan;
+    };
     var metin = function (t) {
       if (stl === 'upper' || stl === 'smallcaps') return String(t).toUpperCase();
       return t;
@@ -3865,16 +3985,17 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     }
 
     x.font = egik + '600 ' + fs(26) + 'px ' + sans; aralik();
+    x.fillStyle = alanRenk('brand', pal.fg);
     x.globalAlpha = 0.75;
     x.fillText(metin(tpl === 'dx' ? 'DX · CONTEST QSO' : tpl === 'vintage' ? 'CONFIRMS OUR QSO' : 'QSL · AMATEUR RADIO'), P, P + 10);
     x.globalAlpha = 1;
 
     x.font = egik + '800 ' + fs(92) + 'px ' + mono; aralik();
-    x.fillStyle = pal.accent;
+    x.fillStyle = alanRenk('mycall', pal.accent);
     x.fillText(metin(d.mycall), P, P + 108);
 
     x.font = egik + '700 ' + fs(40) + 'px ' + mono; aralik();
-    x.fillStyle = pal.fg;
+    x.fillStyle = alanRenk('to', pal.fg);
     x.textAlign = 'right';
     x.font = egik + '600 ' + fs(22) + 'px ' + sans; aralik();
     x.globalAlpha = 0.75; x.fillText('TO RADIO', W - P, P + 6); x.globalAlpha = 1;
@@ -3897,10 +4018,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       var ry = gy + row * Math.round(110 * olcek);
       x.globalAlpha = 0.7;
       x.font = egik + '600 ' + fs(22) + 'px ' + sans; aralik();
-      x.fillStyle = pal.fg;
+      x.fillStyle = alanRenk('etiket', pal.fg);
       x.fillText(r[0], rx, ry);
       x.globalAlpha = 1;
       x.font = egik + agirlik + ' ' + fs(38) + 'px ' + mono; aralik();
+      x.fillStyle = alanRenk('deger', pal.fg);
       x.fillText(metin(r[1]), rx, ry + 44);
     });
 
@@ -3909,12 +4031,12 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     x.beginPath(); x.moveTo(P, fy - 76); x.lineTo(W - P, fy - 76); x.stroke();
     x.globalAlpha = 1;
 
-    x.fillStyle = pal.fg;
+    x.fillStyle = alanRenk('not', pal.fg);
     x.font = egik + '600 ' + fs(26) + 'px ' + sans; aralik();
     x.fillText(metin(d.notes), P, fy - 26);
     x.textAlign = 'right';
     x.font = egik + agirlik + ' ' + fs(30) + 'px ' + mono; aralik();
-    x.fillStyle = pal.accent;
+    x.fillStyle = alanRenk('footer', pal.accent);
     x.fillText(metin('73 · ' + d.mycall), W - P, fy - 26);
     x.textAlign = 'left';
     if ('letterSpacing' in x) x.letterSpacing = '0px';
@@ -4303,7 +4425,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   function init() {
     if (!cardBg) return;
     var sel = el('qsl-template');
-    if (sel) sel.addEventListener('change', render);
+    if (sel) sel.addEventListener('change', function () { render(); alanPanelYenile(); });
     ['q-mycall', 'q-mygrid', 'q-to', 'q-theirgrid', 'q-date', 'q-freq', 'q-mode', 'q-rst', 'q-power', 'q-ant', 'q-notes']
       .forEach(function (id) {
         var n = el(id);
@@ -4369,6 +4491,9 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     if (scn) scn.addEventListener('input', function () {
       stilOku(); stilKaydet(); applyArt(); render();
     });
+
+    /* Alan bazlı renk paneli */
+    alanPanelKur();
 
     /* Kayıtlı kartlar */
     savedLoad();
