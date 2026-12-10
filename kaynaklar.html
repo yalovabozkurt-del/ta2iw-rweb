@@ -4221,7 +4221,11 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     cv.height = Math.max(1, Math.round(ih * sc));
     var cx = cv.getContext('2d');
     cx.drawImage(im, 0, 0, cv.width, cv.height);
-    return cv;
+    /* Canvas'ı Image gibi davranan bir nesneye çevir: naturalWidth/complete olsun */
+    var k = new Image();
+    k.src = cv.toDataURL('image/jpeg', 0.85);
+    k.naturalWidthFallback = cv.width;
+    return k;
   }
 
   function drawImgToCanvas(x, W, H) {
@@ -4245,13 +4249,23 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     var kaynak = im;
     try {
       if (!im.__kucuk) im.__kucuk = kucukKopya(im, 1600);
-      if (im.__kucuk) kaynak = im.__kucuk;
+      /* küçük kopya çözülene kadar aslını kullan */
+      if (im.__kucuk && im.__kucuk.complete && (im.__kucuk.naturalWidth || im.__kucuk.naturalWidthFallback)) {
+        kaynak = im.__kucuk;
+      }
     } catch (e) {
       /* küçük kopya oluşturulamadı (taint) - doğrudan dene */
       kaynak = im;
     }
     im = kaynak;
-    var iw = im.naturalWidth, ih = im.naturalHeight;
+    var iw = im.naturalWidth || im.width || im.naturalWidthFallback || 0;
+    var ih = im.naturalHeight || im.height || Math.round((im.naturalWidthFallback || 0) * 0.75) || 0;
+    if (!iw || !ih) {
+      /* kucuk kopya henuz cozulmediyse dogrudan asli kullan */
+      im = cizimImgs[src];
+      iw = im.naturalWidth; ih = im.naturalHeight;
+      if (!iw || !ih) return false;
+    }
     var oran = iw / ih, kartOran = W / H;
     var mod = STIL.fit || 'auto';
     if (mod === 'auto') {
