@@ -3925,7 +3925,21 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     g.addColorStop(0, pal.bg1); g.addColorStop(1, pal.bg2);
     x.fillStyle = g; x.fillRect(0, 0, W, H);
 
-    var hazir = drawArt(x, tpl, W, H);
+    var hazir = false;
+    try {
+      hazir = drawArt(x, tpl, W, H);
+    } catch (e1) {
+      /* fotoğraf çizilemedi (CORS/bozuk dosya) - kart yine de çizilsin */
+      hazir = false;
+      c.hata = 'fotoğraf: ' + (e1 && e1.message ? e1.message : e1);
+    }
+    /* Önceki çizimlerden kalan ayarlar metni bozmasın */
+    try { x.restore(); } catch (e2) {}
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.scale(scale, scale);
+    x.globalAlpha = 1;
+    x.shadowColor = 'transparent'; x.shadowBlur = 0; x.shadowOffsetY = 0;
+    x.textAlign = 'left';
     cizKart(x, tpl, d, W, H, pal);
     c.hazir = hazir;   /* fotoğraf çizilebildiyse true */
     return c;
@@ -3942,6 +3956,10 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
   /* Kartın geri kalanı: çerçeve, yazılar, alt şerit */
   function cizKart(x, tpl, d, W, H, pal) {
+    /* Güvenlik: tuval durumunu baştan temizle */
+    try {
+      while (x.saveCount > 0) break;
+    } catch (e) {}
     var bw = tpl === 'vintage' ? 10 : 6;
     x.strokeStyle = pal.border; x.lineWidth = bw;
     x.strokeRect(bw / 2, bw / 2, W - bw, H - bw);
@@ -4138,8 +4156,13 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       x.save(); x.globalAlpha = 0.35; x.fillStyle = pal.fg; x.restore();
     }
     x.save();
-    x.imageSmoothingQuality = 'high';
-    x.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    try {
+      x.imageSmoothingQuality = 'high';
+      x.drawImage(im, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    } catch (eD) {
+      x.restore();
+      throw eD;
+    }
     x.restore();
     x.save();
     x.fillStyle = 'rgba(0,0,0,0.42)';
@@ -4383,6 +4406,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     deneme = deneme || 0;
     try {
       var c = drawCardToCanvas(2);
+      if (!c || !c.width) { toast('Kart çizilemedi (canvas oluşmadı).', true); return; }
       var name = 'QSL-' + readForm().mycall + '-' + readForm().to + '.png';
       /* Fotoğraf henüz çizilemediyse kısa aralıklarla bekle (en fazla ~4 sn) */
       if (currentImg && c.hazir === false && deneme < 25) {
@@ -4390,17 +4414,34 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
         setTimeout(function () { indirPng(deneme + 1); }, 150);
         return;
       }
-      c.toBlob(function (blob) {
-        if (!blob) { toast('PNG oluşturulamadı, tarayıcıyı kontrol et.', true); return; }
-        var url = URL.createObjectURL(blob);
+      var indir = function (href, url) {
         var a = document.createElement('a');
-        a.href = url; a.download = name;
+        a.href = href; a.download = name;
         document.body.appendChild(a); a.click(); a.remove();
-        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        if (url) setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
         toast('PNG indirildi: ' + name);
-      }, 'image/png');
+      };
+      var yedek = function (neden) {
+        /* toBlob başarısız olursa doğrudan data URL ile indir */
+        try {
+          var dataUrl = c.toDataURL('image/png');
+          if (!dataUrl || dataUrl.length < 100) throw new Error('boş görüntü');
+          indir(dataUrl, null);
+        } catch (e2) {
+          toast('PNG oluşturulamadı: ' + (e2.message || neden || 'bilinmeyen hata'), true);
+        }
+      };
+      if (typeof c.toBlob !== 'function') { yedek('toBlob yok'); return; }
+      try {
+        c.toBlob(function (blob) {
+          if (!blob) { yedek('blob boş'); return; }
+          indir(URL.createObjectURL(blob), true);
+        }, 'image/png');
+      } catch (e3) {
+        yedek(e3.message);
+      }
     } catch (e) {
-      toast('PNG oluşturulamadı: ' + e.message, true);
+      toast('PNG oluşturulamadı: ' + (e && e.message ? e.message : e), true);
     }
   }
 
