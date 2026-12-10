@@ -846,14 +846,17 @@
   .qsl-card-bg.qsl-st-smallcaps .qsl-grid b{font-variant:small-caps;text-transform:lowercase}
 
   /* Kullanıcı renk seçtiyse şablon rengini ezer */
-  .qsl-card-bg.qsl-renk-var{color:var(--qsl-renk)}
-  .qsl-card-bg.qsl-renk-var .qsl-brand,
-  .qsl-card-bg.qsl-renk-var .qsl-callbox,
-  .qsl-card-bg.qsl-renk-var .qsl-toradio,
-  .qsl-card-bg.qsl-renk-var .qsl-grid,
-  .qsl-card-bg.qsl-renk-var .qsl-foot{color:var(--qsl-renk)}
-  .qsl-card-bg.qsl-vurgu-var .qsl-callbox,
-  .qsl-card-bg.qsl-vurgu-var .qsl-foot span:last-child{color:var(--qsl-vurgu)}
+  /* Genel renk: yalnızca alan rengi seçilmemiş öğelere uygulanır */
+  .qsl-card-bg.qsl-renk-var:not(.qsl-alan-var-brand) .qsl-brand,
+  .qsl-card-bg.qsl-renk-var:not(.qsl-alan-var-mycall) .qsl-callbox,
+  .qsl-card-bg.qsl-renk-var:not(.qsl-alan-var-to) .qsl-toradio,
+  .qsl-card-bg.qsl-renk-var:not(.qsl-alan-var-etiket) .qsl-grid span,
+  .qsl-card-bg.qsl-renk-var:not(.qsl-alan-var-deger) .qsl-grid b,
+  .qsl-card-bg.qsl-renk-var:not(.qsl-alan-var-not) .qsl-notes,
+  .qsl-card-bg.qsl-renk-var:not(.qsl-alan-var-footer) .qsl-foot span:last-child{color:var(--qsl-renk)}
+  /* Vurgu: alan rengi yoksa uygulanır */
+  .qsl-card-bg.qsl-vurgu-var:not(.qsl-alan-var-mycall) .qsl-callbox,
+  .qsl-card-bg.qsl-vurgu-var:not(.qsl-alan-var-footer) .qsl-foot span:last-child{color:var(--qsl-vurgu)}
 
   /* Fotoğraf üzerinde yazılar: gölge ile canlı ve okunaklı */
   .qsl-card-bg.qsl-foto-var .qsl-brand,
