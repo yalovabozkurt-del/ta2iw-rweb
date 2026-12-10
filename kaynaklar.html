@@ -875,6 +875,16 @@
   .qsl-view .val{font-family:var(--mono);font-size:12.5px;color:var(--brand-dark);font-weight:700}
   .qsl-view .chk{flex-direction:row;align-items:center;gap:8px;min-width:0}
   .qsl-view .chk input{width:18px;height:18px;accent-color:var(--brand)}
+  /* ---- Renk düğmeleri (tek tıkla) ---- */
+  .qsl-renkler{display:flex;flex-wrap:wrap;gap:6px;align-items:center;max-width:230px}
+  .qsl-renk-btn{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--c,#fff);cursor:pointer;padding:0;position:relative;transition:transform .12s,box-shadow .12s}
+  .qsl-renk-btn:hover{transform:scale(1.12)}
+  .qsl-renk-btn[aria-pressed="true"]{box-shadow:0 0 0 3px var(--brand);border-color:var(--brand)}
+  .qsl-renk-sablon{background:repeating-linear-gradient(45deg,#cbd5e1 0 4px,#f8fafc 4px 8px);font-size:10px;font-weight:800;color:#334155;display:flex;align-items:center;justify-content:center;line-height:1}
+  .qsl-renk-ozel{display:flex;align-items:center;justify-content:center;background:conic-gradient(#f87171,#fbbf24,#34d399,#60a5fa,#a78bfa,#f87171);overflow:hidden}
+  .qsl-renk-ozel input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;border:none;padding:0}
+  .qsl-renk-ozel span{font-size:13px;font-weight:900;color:#0f172a;pointer-events:none}
+
   .qsl-saved{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 16px}
   .qsl-saved h4{margin:0 0 8px;font-size:15px}
   .qsl-saved-list{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
@@ -1743,32 +1753,36 @@
               <option value="900">Ekstra kalın</option>
             </select>
           </div>
-          <div class="f"><label for="qsl-renk">Yazı rengi</label>
-            <div style="display:flex;gap:6px;align-items:center">
-              <input type="color" id="qsl-renk" value="#e2e8f0" style="width:46px;height:34px;padding:2px;border:2px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer">
-              <select id="qsl-renk-hazir" style="font-size:12px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit">
-                <option value="">Şablon rengi</option>
-                <option value="#ffffff">Beyaz</option>
-                <option value="#0f172a">Siyah</option>
-                <option value="#fde68a">Krem</option>
-                <option value="#a7f3d0">Mint</option>
-                <option value="#bfdbfe">Buz mavisi</option>
-                <option value="#fecaca">Somon</option>
-              </select>
+          <div class="f"><label>Yazı rengi <span class="val" id="qsl-renk-ad">şablon</span></label>
+            <div class="qsl-renkler" id="qsl-renkler" role="group" aria-label="Yazı rengi">
+              <button type="button" class="qsl-renk-btn qsl-renk-sablon" data-hedef="renk" data-renk="" title="Şablon rengi" aria-pressed="true">Ş</button>
+              <button type="button" class="qsl-renk-btn" data-hedef="renk" data-renk="#ffffff" style="--c:#ffffff" title="Beyaz" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="renk" data-renk="#111827" style="--c:#111827" title="Siyah" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="renk" data-renk="#fde68a" style="--c:#fde68a" title="Krem" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="renk" data-renk="#a7f3d0" style="--c:#a7f3d0" title="Mint" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="renk" data-renk="#bfdbfe" style="--c:#bfdbfe" title="Buz mavisi" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="renk" data-renk="#fecaca" style="--c:#fecaca" title="Somon" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="renk" data-renk="#fbbf24" style="--c:#fbbf24" title="Amber" aria-pressed="false"></button>
+              <label class="qsl-renk-btn qsl-renk-ozel" title="Özel renk seç">
+                <input type="color" id="qsl-renk" value="#e2e8f0">
+                <span>+</span>
+              </label>
             </div>
           </div>
-          <div class="f"><label for="qsl-vurgu">Vurgu (çağrı işareti)</label>
-            <div style="display:flex;gap:6px;align-items:center">
-              <input type="color" id="qsl-vurgu" value="#60a5fa" style="width:46px;height:34px;padding:2px;border:2px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer">
-              <select id="qsl-vurgu-hazir" style="font-size:12px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit">
-                <option value="">Şablon rengi</option>
-                <option value="#60a5fa">Mavi</option>
-                <option value="#34d399">Yeşil</option>
-                <option value="#fbbf24">Amber</option>
-                <option value="#f472b6">Pembe</option>
-                <option value="#ffffff">Beyaz</option>
-                <option value="#111827">Siyah</option>
-              </select>
+          <div class="f"><label>Vurgu (çağrı işareti) <span class="val" id="qsl-vurgu-ad">şablon</span></label>
+            <div class="qsl-renkler" id="qsl-vurguler" role="group" aria-label="Vurgu rengi">
+              <button type="button" class="qsl-renk-btn qsl-renk-sablon" data-hedef="vurgu" data-renk="" title="Şablon rengi" aria-pressed="true">Ş</button>
+              <button type="button" class="qsl-renk-btn" data-hedef="vurgu" data-renk="#60a5fa" style="--c:#60a5fa" title="Mavi" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="vurgu" data-renk="#34d399" style="--c:#34d399" title="Yeşil" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="vurgu" data-renk="#fbbf24" style="--c:#fbbf24" title="Amber" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="vurgu" data-renk="#f472b6" style="--c:#f472b6" title="Pembe" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="vurgu" data-renk="#ffffff" style="--c:#ffffff" title="Beyaz" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="vurgu" data-renk="#111827" style="--c:#111827" title="Siyah" aria-pressed="false"></button>
+              <button type="button" class="qsl-renk-btn" data-hedef="vurgu" data-renk="#f97316" style="--c:#f97316" title="Turuncu" aria-pressed="false"></button>
+              <label class="qsl-renk-btn qsl-renk-ozel" title="Özel renk seç">
+                <input type="color" id="qsl-vurgu" value="#60a5fa">
+                <span>+</span>
+              </label>
             </div>
           </div>
           <div class="f"><label for="qsl-style">Yazı stili</label>
@@ -3401,16 +3415,9 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   function stilOku() {
     var f = el('qsl-font'), sc = el('qsl-scale'), w = el('qsl-weight');
     var c = el('qsl-canli'), sk = el('qsl-scrim-chk');
-    var rk = el('qsl-renk'), vg = el('qsl-vurgu');
-    var rkH = el('qsl-renk-hazir'), vgH = el('qsl-vurgu-hazir');
-    /* Hazır renk seçildiyse onu, yoksa renk kutusunu kullan; boş = şablon rengi */
-    STIL.renk = rkH && rkH.value ? rkH.value : (rk && rk.value && rk.value !== '#e2e8f0' ? rk.value : '');
-    STIL.vurgu = vgH && vgH.value ? vgH.value : (vg && vg.value && vg.value !== '#60a5fa' ? vg.value : '');
-    if (rkH && rkH.value) { if (rk) rk.value = rkH.value; }
-    if (vgH && vgH.value) { if (vg) vg.value = vgH.value; }
-    /* Şablon rengine dönülmek istenirse: renk kutusu varsayılana çekilir */
-    if (rkH && rkH.value === '' && rk) rk.value = '#e2e8f0';
-    if (vgH && vgH.value === '' && vg) vg.value = '#60a5fa';
+    /* Renk düğmeleri: seçili düğmenin data-renk değeri (boş = şablon rengi) */
+    STIL.renk = renkSecili('renk');
+    STIL.vurgu = renkSecili('vurgu');
     var ft = el('qsl-fit');
     STIL.fit = ft ? ft.value : 'auto';
     var sy = el('qsl-style');
@@ -3422,6 +3429,41 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     STIL.scrim = sk ? sk.checked : true;
     var lv = el('qsl-scale-val');
     if (lv) lv.textContent = Math.round(STIL.scale * 100) + '%';
+  }
+
+  /* Yazı rengi / vurgu düğmeleri */
+  function renkSecili(hedef) {
+    var box = el(hedef === 'vurgu' ? 'qsl-vurguler' : 'qsl-renkler');
+    if (!box) return '';
+    var b = box.querySelector('.qsl-renk-btn[aria-pressed="true"]');
+    return b ? (b.getAttribute('data-renk') || '') : '';
+  }
+
+  function renkIsaretle(hedef, renk) {
+    var box = el(hedef === 'vurgu' ? 'qsl-vurguler' : 'qsl-renkler');
+    if (!box) return;
+    renk = renk || '';
+    var bulundu = false;
+    var btns = box.querySelectorAll('.qsl-renk-btn[data-renk]');
+    for (var i = 0; i < btns.length; i++) {
+      var esit = (btns[i].getAttribute('data-renk') || '') === renk;
+      btns[i].setAttribute('aria-pressed', esit ? 'true' : 'false');
+      if (esit) bulundu = true;
+    }
+    /* Listede olmayan özel renk: renk kutusunu ayarla, "özel" düğmesini işaretle */
+    var ozel = box.querySelector('.qsl-renk-ozel');
+    if (!bulundu && renk) {
+      if (ozel) {
+        ozel.setAttribute('aria-pressed', 'true');
+        ozel.style.setProperty('--c', renk);
+        var inp = ozel.querySelector('input');
+        if (inp) inp.value = renk;
+      }
+    } else if (ozel) {
+      ozel.setAttribute('aria-pressed', 'false');
+    }
+    var ad = el(hedef === 'vurgu' ? 'qsl-vurgu-ad' : 'qsl-renk-ad');
+    if (ad) ad.textContent = renk ? renk.toUpperCase() : 'şablon';
   }
 
   function stilKaydet() {
@@ -3443,8 +3485,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       if (o.stil) { STIL.stil = o.stil; var sy0 = el('qsl-style'); if (sy0) sy0.value = o.stil; }
       if (typeof o.renk === 'string') STIL.renk = o.renk;
       if (typeof o.vurgu === 'string') STIL.vurgu = o.vurgu;
-      var rk = el('qsl-renk'); if (rk && STIL.renk) rk.value = STIL.renk;
-      var vg = el('qsl-vurgu'); if (vg && STIL.vurgu) vg.value = STIL.vurgu;
+      renkIsaretle('renk', STIL.renk);
+      renkIsaretle('vurgu', STIL.vurgu);
       var f = el('qsl-font'); if (f) f.value = STIL.font;
       var sc = el('qsl-scale'); if (sc) sc.value = Math.round(STIL.scale * 100);
       var w = el('qsl-weight'); if (w) w.value = STIL.weight;
@@ -3688,8 +3730,8 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       var ft2 = el('qsl-fit'); if (ft2) ft2.value = STIL.fit;
       STIL.stil = c.stil.stil || STIL.stil;
       var sy2 = el('qsl-style'); if (sy2) sy2.value = STIL.stil;
-      var rk2 = el('qsl-renk'); if (rk2) rk2.value = STIL.renk || '#e2e8f0';
-      var vg2 = el('qsl-vurgu'); if (vg2) vg2.value = STIL.vurgu || '#60a5fa';
+      renkIsaretle('renk', STIL.renk);
+      renkIsaretle('vurgu', STIL.vurgu);
       var f = el('qsl-font'); if (f) f.value = STIL.font;
       var sc = el('qsl-scale'); if (sc) sc.value = Math.round(STIL.scale * 100);
       var w = el('qsl-weight'); if (w) w.value = STIL.weight;
@@ -4269,11 +4311,34 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
     /* Görünüm ayarları: yazı tipi, punto, kalınlık, canlı yazı, perde */
     stilYukle();
-    ['qsl-font', 'qsl-weight', 'qsl-canli', 'qsl-scrim-chk', 'qsl-renk', 'qsl-vurgu', 'qsl-renk-hazir', 'qsl-vurgu-hazir', 'qsl-fit', 'qsl-style'].forEach(function (id) {
+    renkIsaretle('renk', STIL.renk);
+    renkIsaretle('vurgu', STIL.vurgu);
+    ['qsl-font', 'qsl-weight', 'qsl-canli', 'qsl-scrim-chk', 'qsl-fit', 'qsl-style'].forEach(function (id) {
       var n = el(id);
       if (n) n.addEventListener('change', function () {
         stilOku(); stilKaydet(); applyArt(); render();
       });
+    });
+
+    /* Renk düğmeleri: tek tıkla uygula */
+    ['qsl-renkler', 'qsl-vurguler'].forEach(function (boxId) {
+      var box = el(boxId);
+      if (!box) return;
+      box.addEventListener('click', function (ev) {
+        var b = ev.target.closest ? ev.target.closest('.qsl-renk-btn[data-renk]') : null;
+        if (!b) return;
+        renkIsaretle(b.getAttribute('data-hedef'), b.getAttribute('data-renk') || '');
+        stilOku(); stilKaydet(); applyArt(); render();
+      });
+      /* Özel renk kutusu */
+      var inp = box.querySelector('input[type="color"]');
+      if (inp) {
+        var hedef = boxId === 'qsl-vurguler' ? 'vurgu' : 'renk';
+        inp.addEventListener('input', function () {
+          renkIsaretle(hedef, this.value);
+          stilOku(); stilKaydet(); applyArt(); render();
+        });
+      }
     });
     var scn = el('qsl-scale');
     if (scn) scn.addEventListener('input', function () {
