@@ -3463,7 +3463,12 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       ozel.setAttribute('aria-pressed', 'false');
     }
     var ad = el(hedef === 'vurgu' ? 'qsl-vurgu-ad' : 'qsl-renk-ad');
-    if (ad) ad.textContent = renk ? renk.toUpperCase() : 'şablon';
+    if (ad) {
+      var isim = '';
+      var secili = box.querySelector('.qsl-renk-btn[aria-pressed="true"][data-renk]');
+      if (secili) isim = secili.getAttribute('title') || '';
+      ad.textContent = renk ? (isim && isim !== 'Şablon rengi' ? isim : renk.toUpperCase()) : 'şablon';
+    }
   }
 
   function stilKaydet() {
