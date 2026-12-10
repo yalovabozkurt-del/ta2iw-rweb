@@ -804,6 +804,16 @@
   .qsl-card-bg .qsl-grid b{font-size:calc(clamp(12px,1.7vw,16px) * var(--qsl-scale,1))}
   .qsl-card-bg .qsl-foot{font-size:calc(clamp(11px,1.5vw,14px) * var(--qsl-scale,1))}
 
+  /* Kullanıcı renk seçtiyse şablon rengini ezer */
+  .qsl-card-bg.qsl-renk-var{color:var(--qsl-renk)}
+  .qsl-card-bg.qsl-renk-var .qsl-brand,
+  .qsl-card-bg.qsl-renk-var .qsl-callbox,
+  .qsl-card-bg.qsl-renk-var .qsl-toradio,
+  .qsl-card-bg.qsl-renk-var .qsl-grid,
+  .qsl-card-bg.qsl-renk-var .qsl-foot{color:var(--qsl-renk)}
+  .qsl-card-bg.qsl-vurgu-var .qsl-callbox,
+  .qsl-card-bg.qsl-vurgu-var .qsl-foot span:last-child{color:var(--qsl-vurgu)}
+
   /* Fotoğraf üzerinde yazılar: gölge ile canlı ve okunaklı */
   .qsl-card-bg.qsl-foto-var .qsl-brand,
   .qsl-card-bg.qsl-foto-var .qsl-callbox,
@@ -1703,6 +1713,34 @@
               <option value="700" selected>Kalın</option>
               <option value="900">Ekstra kalın</option>
             </select>
+          </div>
+          <div class="f"><label for="qsl-renk">Yazı rengi</label>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="color" id="qsl-renk" value="#e2e8f0" style="width:46px;height:34px;padding:2px;border:2px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer">
+              <select id="qsl-renk-hazir" style="font-size:12px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit">
+                <option value="">Şablon rengi</option>
+                <option value="#ffffff">Beyaz</option>
+                <option value="#0f172a">Siyah</option>
+                <option value="#fde68a">Krem</option>
+                <option value="#a7f3d0">Mint</option>
+                <option value="#bfdbfe">Buz mavisi</option>
+                <option value="#fecaca">Somon</option>
+              </select>
+            </div>
+          </div>
+          <div class="f"><label for="qsl-vurgu">Vurgu (çağrı işareti)</label>
+            <div style="display:flex;gap:6px;align-items:center">
+              <input type="color" id="qsl-vurgu" value="#60a5fa" style="width:46px;height:34px;padding:2px;border:2px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer">
+              <select id="qsl-vurgu-hazir" style="font-size:12px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-family:inherit">
+                <option value="">Şablon rengi</option>
+                <option value="#60a5fa">Mavi</option>
+                <option value="#34d399">Yeşil</option>
+                <option value="#fbbf24">Amber</option>
+                <option value="#f472b6">Pembe</option>
+                <option value="#ffffff">Beyaz</option>
+                <option value="#111827">Siyah</option>
+              </select>
+            </div>
           </div>
           <div class="f chk"><input type="checkbox" id="qsl-canli"><label for="qsl-canli" style="text-transform:none;letter-spacing:0;font-size:13px;opacity:1">Canlı yazı (gölge)</label></div>
           <div class="f chk"><input type="checkbox" id="qsl-scrim-chk" checked><label for="qsl-scrim-chk" style="text-transform:none;letter-spacing:0;font-size:13px;opacity:1">Okunabilirlik perdesi</label></div>
@@ -3310,12 +3348,19 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   };
 
   /* Kullanıcı görünüm ayarları */
-  var STIL = { font: 'mono', scale: 1, weight: '700', canli: true, scrim: true };
+  var STIL = { font: 'mono', scale: 1, weight: '700', canli: true, scrim: true, renk: '', vurgu: '' };
   var STIL_KEY = 'ta2iw-qsl-stil';
 
   function stilOku() {
     var f = el('qsl-font'), sc = el('qsl-scale'), w = el('qsl-weight');
     var c = el('qsl-canli'), sk = el('qsl-scrim-chk');
+    var rk = el('qsl-renk'), vg = el('qsl-vurgu');
+    var rkH = el('qsl-renk-hazir'), vgH = el('qsl-vurgu-hazir');
+    /* Hazır renk seçildiyse onu, yoksa renk kutusunu kullan; boş = şablon rengi */
+    STIL.renk = rkH && rkH.value ? rkH.value : (rk && rk.value && rk.value !== '#e2e8f0' ? rk.value : '');
+    STIL.vurgu = vgH && vgH.value ? vgH.value : (vg && vg.value && vg.value !== '#60a5fa' ? vg.value : '');
+    if (rkH && rkH.value) { if (rk) rk.value = rkH.value; rkH.value = ''; }
+    if (vgH && vgH.value) { if (vg) vg.value = vgH.value; vgH.value = ''; }
     STIL.font = f ? f.value : 'mono';
     STIL.scale = sc ? Math.max(0.7, Math.min(1.5, (+sc.value || 100) / 100)) : 1;
     STIL.weight = w ? w.value : '700';
@@ -3340,6 +3385,10 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       if (o.weight) STIL.weight = o.weight;
       if (typeof o.canli === 'boolean') STIL.canli = o.canli;
       if (typeof o.scrim === 'boolean') STIL.scrim = o.scrim;
+      if (typeof o.renk === 'string') STIL.renk = o.renk;
+      if (typeof o.vurgu === 'string') STIL.vurgu = o.vurgu;
+      var rk = el('qsl-renk'); if (rk && STIL.renk) rk.value = STIL.renk;
+      var vg = el('qsl-vurgu'); if (vg && STIL.vurgu) vg.value = STIL.vurgu;
       var f = el('qsl-font'); if (f) f.value = STIL.font;
       var sc = el('qsl-scale'); if (sc) sc.value = Math.round(STIL.scale * 100);
       var w = el('qsl-weight'); if (w) w.value = STIL.weight;
@@ -3374,6 +3423,10 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     cardBg.style.setProperty('--qsl-scale', String(STIL.scale || 1));
     cardBg.style.setProperty('--qsl-font', FONT_STACK[STIL.font] || FONT_STACK.mono);
     cardBg.style.setProperty('--qsl-weight', STIL.weight || '700');
+    cardBg.style.setProperty('--qsl-renk', STIL.renk || '');
+    cardBg.style.setProperty('--qsl-vurgu', STIL.vurgu || '');
+    cardBg.classList.toggle('qsl-renk-var', !!STIL.renk);
+    cardBg.classList.toggle('qsl-vurgu-var', !!STIL.vurgu);
     cardBg.classList.toggle('qsl-canli', !!STIL.canli);
     cardBg.classList.toggle('qsl-foto-var', !!currentImg);
     var hasArt = !!currentImg || currentArt !== 'yok';
@@ -3518,7 +3571,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     return {
       tpl: sel ? sel.value : 'klasik',
       d: d,
-      stil: { font: STIL.font, scale: STIL.scale, weight: STIL.weight, canli: STIL.canli, scrim: STIL.scrim },
+      stil: { font: STIL.font, scale: STIL.scale, weight: STIL.weight, canli: STIL.canli, scrim: STIL.scrim, renk: STIL.renk, vurgu: STIL.vurgu },
       art: { img: currentImg, art: currentArt },
       ts: Date.now()
     };
@@ -3557,6 +3610,10 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
       STIL.weight = c.stil.weight || STIL.weight;
       STIL.canli = typeof c.stil.canli === 'boolean' ? c.stil.canli : STIL.canli;
       STIL.scrim = typeof c.stil.scrim === 'boolean' ? c.stil.scrim : STIL.scrim;
+      STIL.renk = typeof c.stil.renk === 'string' ? c.stil.renk : STIL.renk;
+      STIL.vurgu = typeof c.stil.vurgu === 'string' ? c.stil.vurgu : STIL.vurgu;
+      var rk2 = el('qsl-renk'); if (rk2) rk2.value = STIL.renk || '#e2e8f0';
+      var vg2 = el('qsl-vurgu'); if (vg2) vg2.value = STIL.vurgu || '#60a5fa';
       var f = el('qsl-font'); if (f) f.value = STIL.font;
       var sc = el('qsl-scale'); if (sc) sc.value = Math.round(STIL.scale * 100);
       var w = el('qsl-weight'); if (w) w.value = STIL.weight;
@@ -3649,6 +3706,9 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     var olcek = STIL.scale || 1;
     var agirlik = STIL.weight || '700';
     var fs = function (px) { return Math.round(px * olcek); };
+    /* Kullanıcı renk seçtiyse şablon rengi yerine onu kullan */
+    if (STIL.renk) pal = Object.assign({}, pal, { fg: STIL.renk });
+    if (STIL.vurgu) pal = Object.assign({}, pal, { accent: STIL.vurgu });
     var mono = secFont, sans = secFont;
 
     var P = 96;
@@ -4098,7 +4158,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
 
     /* Görünüm ayarları: yazı tipi, punto, kalınlık, canlı yazı, perde */
     stilYukle();
-    ['qsl-font', 'qsl-weight', 'qsl-canli', 'qsl-scrim-chk'].forEach(function (id) {
+    ['qsl-font', 'qsl-weight', 'qsl-canli', 'qsl-scrim-chk', 'qsl-renk', 'qsl-vurgu', 'qsl-renk-hazir', 'qsl-vurgu-hazir'].forEach(function (id) {
       var n = el(id);
       if (n) n.addEventListener('change', function () {
         stilOku(); stilKaydet(); applyArt(); render();
