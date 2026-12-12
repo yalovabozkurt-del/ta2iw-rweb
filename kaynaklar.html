@@ -297,6 +297,29 @@
 
   .reg-card p{margin:0;font-size:14.5px;color:var(--muted)}
 
+  /* ==== Programlar bölümü (eklendi) ==== */
+  .prog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  .prog-card{display:flex;flex-direction:column;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .prog-ust{display:flex;align-items:flex-start;gap:14px}
+  .prog-ico{flex:0 0 auto;width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+    font-size:24px;background:var(--brand-soft);border:1px solid var(--line)}
+  .prog-ust h3{margin:0 0 4px;font-size:18px;letter-spacing:-.01em}
+  .prog-ust .surum{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .prog-card p{font-size:14px;color:var(--muted);margin:0;line-height:1.5}
+  .prog-card ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .prog-card ul li{position:relative;padding-left:22px;font-size:13.5px;color:var(--ink);line-height:1.45}
+  .prog-card ul li::before{content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800}
+  .prog-indir{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:11px 18px;border-radius:980px;
+    background:var(--brand);color:var(--card) !important;text-decoration:none;font-weight:700;font-size:14px;
+    border:1px solid color-mix(in srgb,var(--line) 50%,transparent);transition:transform .16s ease,filter .16s ease}
+  .prog-indir:hover{transform:scale(1.02);filter:brightness(1.08);color:var(--card) !important}
+  .prog-alt{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+  .prog-canli{font-size:12px;color:var(--muted);margin-top:-4px}
+  .prog-bos{grid-column:1/-1;font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+  .prog-alt a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+  .prog-uyari{font-size:12.5px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 0 2px 10px}
+  @media(max-width:860px){.prog-grid{grid-template-columns:1fr}}
+
   .reg-card .ticks{margin:0}
 
   .reg-card .ticks li{font-size:14px;color:var(--muted)}
@@ -1314,7 +1337,7 @@
 
       <a href="ekipman.html">Ekipman</a>
 
-      <a href="satis.html">Satış grupları</a> <a href="kaynaklar.html">Kaynaklar</a>
+      <a href="satis.html">Satış grupları</a> <a href="kaynaklar.html">Kaynaklar</a> <a href="kaynaklar.html#programlar">Programlar</a>
 
       <a href="iletisim.html">İletişim</a>
 
@@ -1372,7 +1395,7 @@
 
     <a href="ekipman.html">Ekipman</a>
 
-    <a href="satis.html">Satış grupları</a> <a href="kaynaklar.html">Kaynaklar</a>
+    <a href="satis.html">Satış grupları</a> <a href="kaynaklar.html">Kaynaklar</a> <a href="kaynaklar.html#programlar">Programlar</a>
 
     <a href="iletisim.html">İletişim</a>
 
@@ -1634,6 +1657,141 @@
 
   </section>
 
+  <section id="programlar" class="soft">
+
+    <div class="wrap">
+
+      <div class="section-head">
+
+        <h2>Programlar</h2>
+
+        <p>Bilgisayardan DMR, D-STAR, YSF, NXDN ve P25 ağlarına bağlanmak ya da elle programlanan telsizleri kodlamak için kullandığımız programlar. Kurulum dosyalarını doğrudan buradan indirebilirsin.</p>
+
+      </div>
+
+      <div class="prog-grid">
+
+        <article class="prog-card">
+
+          <div class="prog-ust"><span class="prog-ico">🎙️</span><div><h3>QSO One</h3><span class="surum">Windows kurulum dosyası · qso1.net</span></div></div>
+
+          <p>Çok ağlı dijital ses istemcisi. AllStarLink, EchoLink, DMR (BrandMeister, TGIF, FreeDMR), System Fusion, M17 ve P25 ağlarına tek uygulamadan bağlanır.</p>
+
+          <ul>
+
+            <li>Windows 10/11 (64-bit) · Android · iPhone</li>
+
+            <li>DMR için RadioID.net'ten alınan DMR ID gerekir</li>
+
+            <li>Windows'ta UDP 4569 açık olmalı</li>
+
+          </ul>
+
+          <a class="prog-indir" href="indir/QSO-One-Installer.exe" download>⬇ QSO One kurulum dosyası (.exe)</a>
+
+          <div class="prog-alt"><a href="https://qso1.net/download" target="_blank" rel="noopener">Resmî indirme sayfası ↗</a><a href="https://play.google.com/store/apps/details?id=com.qsoone.qso_one" target="_blank" rel="noopener">Google Play ↗</a><a href="https://apps.apple.com/us/app/qso-one/id6826741189" target="_blank" rel="noopener">App Store ↗</a></div>
+
+          <p class="prog-uyari">Kurulum dosyası TA2IW tarafından barındırılıyor. İmzasız olduğu için Windows "bilinmeyen yayıncı" uyarısı verebilir.</p>
+
+        </article>
+
+        <article class="prog-card">
+
+          <div class="prog-ust"><span class="prog-ico">📡</span><div><h3>DUDE-Star</h3><span class="surum">Windows 64-bit · açık kaynak</span></div></div>
+
+          <p>D-STAR, DMR, Fusion (YSF), NXDN ve P25 reflektörlerine bilgisayardan bağlanan açık kaynak istemci. AMBE3000 tabanlı USB çubuk (ThumbDV, DVstick 30) takılıysa gönderme yapar; yoksa yalnızca dinleme (RX) modunda çalışır.</p>
+
+          <ul>
+
+            <li>Windows 10/11 (64-bit) · taşınabilir, kurulum istemez</li>
+
+            <li>İlk açılışta DMR ID ve host listesini internetten indirir</li>
+
+            <li>BrandMeister için TG 91 (Worldwide) veya TG 286 ile test edilir</li>
+
+          </ul>
+
+          <a class="prog-indir" href="indir/dudestar_x64.exe" download>⬇ DUDE-Star (64-bit .exe)</a>
+
+          <div class="prog-alt"><a href="https://github.com/andrewpalumbo/dudestar" target="_blank" rel="noopener">Kaynak kodu (GitHub) ↗</a></div>
+
+          <p class="prog-uyari">Açık kaynak proje; derlemesi imzasız olduğu için Windows SmartScreen uyarabilir. "Ek bilgi → Yine de çalıştır" ile açılır.</p>
+
+        </article>
+
+        <article class="prog-card">
+
+          <div class="prog-ust"><span class="prog-ico">🛰️</span><div><h3>Digi Voice</h3><span class="surum">Windows kurulum dosyası</span></div></div>
+
+          <p>Dijital ses modları için hafif bir istemci. QSO One ile aynı kurulum sihirbazını kullanır; hotspot ya da telsiz olmadan PC'den mikrofon ve hoparlörle dijital mod denemek isteyenler için hızlı bir başlangıç.</p>
+
+          <ul>
+
+            <li>Windows 10/11 (64-bit)</li>
+
+            <li>DMR ID olmadan ağlara bağlanmak mümkün değildir</li>
+
+            <li>Telsiz veya hotspot gerekmeden PC'den test için uygundur</li>
+
+          </ul>
+
+          <a class="prog-indir" href="indir/Digi-Voice-Installer.exe" download>⬇ Digi Voice kurulum dosyası (.exe)</a>
+
+          <div class="prog-alt"><a href="kaynaklar.html#uygulamalar">QSO One &amp; DroidStar anlatımı →</a></div>
+
+          <p class="prog-uyari">Kurulum dosyası imzasız olduğu için Windows "bilinmeyen yayıncı" uyarısı verebilir.</p>
+
+        </article>
+
+        <article class="prog-card">
+
+          <div class="prog-ust"><span class="prog-ico">💻</span><div><h3>Anytone CPS (AT-D878UV)</h3><span class="surum">Üretici yazılımı · AT-D878UV-V4.0</span></div></div>
+
+          <p>Anytone AT-D878UV / D878UV II telsizlerin kanal ve kişi listesi kodlaması. Kanalları, bölgeleri ve DMR ID listesini bilgisayardan yazmak için gerekli resmî program.</p>
+
+          <ul>
+
+            <li>Windows · USB programlama kablosu gerekir</li>
+
+            <li>Yüklemeden önce telsiz modeline uygun sürümü seç</li>
+
+            <li>Kodlama öncesi telsizin yedeğini al</li>
+
+          </ul>
+
+          <a class="prog-indir" href="indir/AT-D878UV-V4.0.zip" download>⬇ CPS AT-D878UV-V4.0 (.zip)</a>
+
+          <div class="prog-alt"><a href="roleler.html#programlama">Programlama rehberi ↗</a><a href="https://www.anytone.net" target="_blank" rel="noopener">anytone.net ↗</a></div>
+
+          <p class="prog-uyari">Arşiv ~24 MB. İçindeki kurulum dosyasını çıkardıktan sonra yönetici olarak çalıştır.</p>
+
+        </article>
+
+      </div>
+
+      <div class="section-head" style="margin-top:30px">
+
+        <h2 style="font-size:22px">Yüklenen programlar</h2>
+
+        <p>Yönetici panelinden eklenen dosyalar. İndirme bağlantısı tıkladığında anlık üretilir (5 dakika geçerli).</p>
+
+      </div>
+
+      <div class="prog-grid" id="prg-canli">
+
+        <div class="prog-bos">Yüklenen program yok.</div>
+
+      </div>
+
+      <div class="callout" style="margin-top:22px">
+
+        <b>Not:</b> Telsiz programlama dosyaları (<span class="mono">.csv</span>, <span class="mono">.xls</span>) ve CPS kılavuzları için <a class="link" href="roleler.html#programlama">Röleler &amp; DMR → Programlama</a> bölümüne bak. Programları yalnızca güvendiğin kaynaktan indir; kurmadan önce virüs taramasından geçir.
+
+      </div>
+
+    </div>
+
+  </section>
 
 
   <section id="telegram" class="soft">
@@ -4789,7 +4947,70 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
-</script></body>
+</script>
+<script>
+/* ==== Yüklenen programlar (panelden eklenenler) ==== */
+(function () {
+  var SB_URL = 'https://yqhvlmdkeosojsnxwcur.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxaHZsbWRrZW9zb2pzbnh3Y3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDk5NzUsImV4cCI6MjExMjMyNTk3NX0.8ePn30VBg8M-DDP9XAFBKl-ur1kOc1gGY8DDEir_jaE';
+  var TABLE = 'programlar', BUCKET = 'programlar';
+  var kok = document.getElementById('prg-canli');
+  if (!kok) return;
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function boyut(b) {
+    b = Number(b) || 0;
+    if (b > 1048576) return (b / 1048576).toFixed(1) + ' MB';
+    if (b > 1024) return (b / 1024).toFixed(0) + ' KB';
+    return b + ' B';
+  }
+
+  fetch(SB_URL + '/rest/v1/' + TABLE + '?select=*&gizli=eq.false&order=created_at.desc', {
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY }
+  }).then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (liste) {
+      if (!liste.length) { return; }
+      kok.innerHTML = liste.map(function (p, i) {
+        return '<article class="prog-card">' +
+          '<div class="prog-ust"><span class="prog-ico">📦</span><div>' +
+            '<h3>' + esc(p.ad || p.dosya_adi) + '</h3>' +
+            '<span class="surum">' + esc(p.surum || '') + (p.boyut ? ' · ' + boyut(p.boyut) : '') + '</span>' +
+          '</div></div>' +
+          (p.aciklama ? '<p>' + esc(p.aciklama) + '</p>' : '') +
+          '<a class="prog-indir" href="#" data-indir="' + esc(p.dosya_yolu || p.dosya_adi) + '">⬇ İndir (' + esc(p.dosya_adi) + ')</a>' +
+          '<p class="prog-canli">İndirme bağlantısı 5 dakika geçerlidir.</p>' +
+        '</article>';
+      }).join('');
+
+      kok.querySelectorAll('[data-indir]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var yol = a.getAttribute('data-indir');
+          var eski = a.textContent;
+          a.textContent = 'Bağlantı hazırlanıyor…';
+          fetch(SB_URL + '/storage/v1/object/sign/' + BUCKET + '/' + encodeURIComponent(yol), {
+            method: 'POST',
+            headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ expiresIn: 300 })
+          }).then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+              if (!d || !d.signedURL) { a.textContent = 'Dosya bulunamadı'; setTimeout(function () { a.textContent = eski; }, 2500); return; }
+              a.textContent = eski;
+              window.location.href = SB_URL + '/storage/v1' + d.signedURL;
+            })
+            .catch(function () { a.textContent = 'Bağlantı kurulamadı'; setTimeout(function () { a.textContent = eski; }, 2500); });
+        });
+      });
+    })
+    .catch(function () {});
+})();
+</script>
+
+</body>
 
 </html>
 
