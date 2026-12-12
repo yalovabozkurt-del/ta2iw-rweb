@@ -316,6 +316,21 @@
   .prog-alt{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
   .prog-canli{font-size:12px;color:var(--muted);margin-top:-4px}
   .prog-bos{grid-column:1/-1;font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:18px;text-align:center}
+  /* ==== İndirmeler (eklendi) ==== */
+  .dl-grup{margin-top:26px}
+  .dl-baslik{font-size:19px;margin:0 0 12px;letter-spacing:-.01em}
+  .dl-kartlar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .dl-kart{display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;text-decoration:none;color:var(--ink) !important;transition:transform .14s ease,border-color .14s ease}
+  .dl-kart:hover{transform:translateY(-2px);border-color:var(--brand)}
+  .dl-ikon{flex:0 0 auto;width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+    font-size:20px;background:var(--soft);border:1px solid var(--line)}
+  .dl-govde{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .dl-govde b{font-size:14.5px}
+  .dl-govde small{font-size:12.5px;color:var(--muted);line-height:1.35}
+  .dl-meta{font-size:11px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;margin-top:2px}
+  .dl-ok{flex:0 0 auto;font-size:16px;color:var(--brand);font-weight:800}
+  @media(max-width:780px){.dl-kartlar{grid-template-columns:1fr}}
   .prog-alt a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
   .prog-uyari{font-size:12.5px;color:var(--muted);border-left:3px solid var(--accent);padding:2px 0 2px 10px}
   @media(max-width:860px){.prog-grid{grid-template-columns:1fr}}
@@ -1337,7 +1352,7 @@
 
       <a href="ekipman.html">Ekipman</a>
 
-      <a href="satis.html">Satış grupları</a> <a href="kaynaklar.html">Kaynaklar</a> <a href="kaynaklar.html#programlar">Programlar</a>
+      <a href="satis.html">Satış grupları</a> <a href="kaynaklar.html">Kaynaklar</a> <a href="kaynaklar.html#programlar">Programlar</a> <a href="kaynaklar.html#indirmeler">İndirmeler</a>
 
       <a href="iletisim.html">İletişim</a>
 
@@ -1395,7 +1410,7 @@
 
     <a href="ekipman.html">Ekipman</a>
 
-    <a href="satis.html">Satış grupları</a> <a href="kaynaklar.html">Kaynaklar</a> <a href="kaynaklar.html#programlar">Programlar</a>
+    <a href="satis.html">Satış grupları</a> <a href="kaynaklar.html">Kaynaklar</a> <a href="kaynaklar.html#programlar">Programlar</a> <a href="kaynaklar.html#indirmeler">İndirmeler</a>
 
     <a href="iletisim.html">İletişim</a>
 
@@ -1461,7 +1476,7 @@
 
 <main id="top">
 
-  <section class="page-head"><div class="wrap"><span class="eyebrow">TA2IW · Bölüm</span><h1>Kaynaklar</h1><p class="lead">Videolar, uygulamalar, Telegram, QSL, sözlük, acil durum</p></div></section>
+  <section class="page-head"><div class="wrap"><span class="eyebrow">TA2IW · Bölüm</span><h1>Kaynaklar</h1><p class="lead">Videolar, uygulamalar, programlar, indirmeler, Telegram, QSL, sözlük</p></div></section>
 
   
   
@@ -1786,6 +1801,200 @@
       <div class="callout" style="margin-top:22px">
 
         <b>Not:</b> Telsiz programlama dosyaları (<span class="mono">.csv</span>, <span class="mono">.xls</span>) ve CPS kılavuzları için <a class="link" href="roleler.html#programlama">Röleler &amp; DMR → Programlama</a> bölümüne bak. Programları yalnızca güvendiğin kaynaktan indir; kurmadan önce virüs taramasından geçir.
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+
+  <section id="indirmeler" class="soft">
+
+    <div class="wrap">
+
+      <div class="section-head">
+
+        <h2>İndirmeler</h2>
+
+        <p>Telefona ve bilgisayara kuracağın her şey tek yerde: telsiz programlama kablosu sürücüsü, kullanıma hazır kod dosyaları, DMR ID listesi, QSL kart şablonu ve Android uygulaması. Bağlantıların hepsi TA2IW tarafından barındırılır; tıkladığında dosya doğrudan iner.</p>
+
+      </div>
+
+      <div class="dl-grup">
+
+        <h3 class="dl-baslik">🖥️ Bilgisayar programları</h3>
+
+        <div class="dl-kartlar">
+
+          <a class="dl-kart" href="indir/QSO-One-Installer.exe" download>
+
+            <span class="dl-ikon">🎙️</span>
+
+            <span class="dl-govde"><b>QSO One</b><small>Windows kurulum · DMR, D-STAR, YSF, M17</small><span class="dl-meta">.exe · 796 KB</span></span>
+
+            <span class="dl-ok">⬇</span>
+
+          </a>
+
+          <a class="dl-kart" href="indir/dudestar_x64.exe" download>
+
+            <span class="dl-ikon">📡</span>
+
+            <span class="dl-govde"><b>DUDE-Star 64-bit</b><small>Taşınabilir · D-STAR, DMR, YSF, NXDN, P25</small><span class="dl-meta">.exe · 26,7 MB</span></span>
+
+            <span class="dl-ok">⬇</span>
+
+          </a>
+
+          <a class="dl-kart" href="indir/Digi-Voice-Installer.exe" download>
+
+            <span class="dl-ikon">🛰️</span>
+
+            <span class="dl-govde"><b>Digi Voice</b><small>Windows kurulum · dijital ses istemcisi</small><span class="dl-meta">.exe · 796 KB</span></span>
+
+            <span class="dl-ok">⬇</span>
+
+          </a>
+
+          <a class="dl-kart" href="indir/AT-D878UV-V4.0.zip" download>
+
+            <span class="dl-ikon">💻</span>
+
+            <span class="dl-govde"><b>Anytone CPS AT-D878UV</b><small>Üretici programlama yazılımı V4.0</small><span class="dl-meta">.zip · 24,0 MB</span></span>
+
+            <span class="dl-ok">⬇</span>
+
+          </a>
+
+          <a class="dl-kart" href="https://www.ftdichip.com/Drivers/VCP.htm" target="_blank" rel="noopener">
+
+            <span class="dl-ikon">🔌</span>
+
+            <span class="dl-govde"><b>USB seri sürücü (FTDI)</b><small>Programlama kablosu tanınmıyorsa gerekir</small><span class="dl-meta">ftdichip.com · dış bağlantı</span></span>
+
+            <span class="dl-ok">↗</span>
+
+          </a>
+
+          <a class="dl-kart" href="https://zadig.akeo.ie/" target="_blank" rel="noopener">
+
+            <span class="dl-ikon">⚙️</span>
+
+            <span class="dl-govde"><b>Zadig (sürücü değiştirici)</b><small>CH340/CP210x kabloları için alternatif sürücü</small><span class="dl-meta">zadig.akeo.ie · dış bağlantı</span></span>
+
+            <span class="dl-ok">↗</span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="dl-grup">
+
+        <h3 class="dl-baslik">📄 Kod dosyaları ve listeler</h3>
+
+        <div class="dl-kartlar">
+
+          <a class="dl-kart" href="anytone.csv" download>
+
+            <span class="dl-ikon">📊</span>
+
+            <span class="dl-govde"><b>Anytone kanal listesi</b><small>AT-D878UV için hazır kanal CSV'si</small><span class="dl-meta">.csv · 641 KB</span></span>
+
+            <span class="dl-ok">⬇</span>
+
+          </a>
+
+          <a class="dl-kart" href="TA_ROLE.xls" download>
+
+            <span class="dl-ikon">📋</span>
+
+            <span class="dl-govde"><b>Türkiye röle listesi</b><small>Çağrı işareti, frekans, CTCSS, şehir</small><span class="dl-meta">.xls · 2 KB</span></span>
+
+            <span class="dl-ok">⬇</span>
+
+          </a>
+
+          <a class="dl-kart" href="indir/TA2IW-QSL-kart-sablonu.html" target="_blank" rel="noopener">
+
+            <span class="dl-ikon">✉️</span>
+
+            <span class="dl-govde"><b>QSL kart oluşturucu</b><small>Tarayıcıda açılır, PNG olarak indirilir</small><span class="dl-meta">.html · tarayıcı</span></span>
+
+            <span class="dl-ok">↗</span>
+
+          </a>
+
+          <a class="dl-kart" href="https://www.radioid.net/static/user.csv" target="_blank" rel="noopener">
+
+            <span class="dl-ikon">👤</span>
+
+            <span class="dl-govde"><b>DMR ID listesi (RadioID)</b><small>Güncel kullanıcı veritabanı — büyük dosya (~30 MB)</small><span class="dl-meta">radioid.net · dış bağlantı</span></span>
+
+            <span class="dl-ok">↗</span>
+
+          </a>
+
+          <a class="dl-kart" href="https://www.radioid.net/static/rptrs.csv" target="_blank" rel="noopener">
+
+            <span class="dl-ikon">📶</span>
+
+            <span class="dl-govde"><b>DMR röle listesi (RadioID)</b><small>BrandMeister röleleri, çağrı işareti ve frekans</small><span class="dl-meta">radioid.net · dış bağlantı</span></span>
+
+            <span class="dl-ok">↗</span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="dl-grup">
+
+        <h3 class="dl-baslik">📱 Telefon</h3>
+
+        <div class="dl-kartlar">
+
+          <a class="dl-kart" href="apk/TA2IW-1.6.apk" download>
+
+            <span class="dl-ikon">📻</span>
+
+            <span class="dl-govde"><b>TA2IW Android uygulaması</b><small>Siteyi internet olmadan telefonda gösterir</small><span class="dl-meta">.apk · 3,9 MB · Android 5.0+</span></span>
+
+            <span class="dl-ok">⬇</span>
+
+          </a>
+
+          <a class="dl-kart" href="https://qso1.net/download" target="_blank" rel="noopener">
+
+            <span class="dl-ikon">▶</span>
+
+            <span class="dl-govde"><b>QSO One (Android)</b><small>Google Play bağlantısı</small><span class="dl-meta">play.google.com · dış bağlantı</span></span>
+
+            <span class="dl-ok">↗</span>
+
+          </a>
+
+          <a class="dl-kart" href="https://github.com/rohithzmoi/Droidstar-DMR/releases" target="_blank" rel="noopener">
+
+            <span class="dl-ikon">🐙</span>
+
+            <span class="dl-govde"><b>DroidStar APK</b><small>GitHub Releases — Android/iOS sürümleri</small><span class="dl-meta">github.com · dış bağlantı</span></span>
+
+            <span class="dl-ok">↗</span>
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="callout" style="margin-top:24px">
+
+        <b>Güvenlik:</b> İndirdiğin <span class="mono">.exe</span> ve <span class="mono">.apk</span> dosyaları imzasız olduğu için Windows "bilinmeyen yayıncı", Android ise "bilinmeyen kaynak" uyarısı verebilir. Dosyaları yalnızca bu sayfadan veya üreticinin resmî sitesinden indir, kurmadan önce virüs taramasından geçir.
 
       </div>
 
@@ -2330,7 +2539,7 @@
 
 <script>
 
-var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliyet, çağrı işareti, ilk telsiz ve ilk temas", "ids": ["nedir", "baslangic", "bantlar", "qkod", "sss"]}, {"file": "roleler", "title": "Röleler & DMR", "desc": "Röle mantığı, Yalova röleleri, reflektörler, DMR ID", "ids": ["roleler", "dmrid", "programlama", "dijital"]}, {"file": "araclar", "title": "Araçlar", "desc": "Frekans hesabı, anten boyu, Q kodu, mors, kütük üretici", "ids": ["araclar", "mors", "codeplug"]}, {"file": "sinav", "title": "Ehliyet & Sınav", "desc": "Sınav konuları, deneme testi, sınav takvimi", "ids": ["sinav", "takvim"]}, {"file": "ekipman", "title": "Ekipman", "desc": "Markalar, satın alma rehberi, antenler, marine & PMR", "ids": ["markalar", "satin-alma", "anten", "marin"]}, {"file": "kaynaklar", "title": "Kaynaklar", "desc": "Videolar, uygulamalar, Telegram, QSL, sözlük, acil durum", "ids": ["videolar", "uygulamalar", "telegram", "qsl", "sozluk", "acil", "blog"]}, {"file": "iletisim", "title": "İletişim", "desc": "Kayıt ve iletişim", "ids": ["kayit", "iletisim"]}];
+var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliyet, çağrı işareti, ilk telsiz ve ilk temas", "ids": ["nedir", "baslangic", "bantlar", "qkod", "sss"]}, {"file": "roleler", "title": "Röleler & DMR", "desc": "Röle mantığı, Yalova röleleri, reflektörler, DMR ID", "ids": ["roleler", "dmrid", "programlama", "dijital"]}, {"file": "araclar", "title": "Araçlar", "desc": "Frekans hesabı, anten boyu, Q kodu, mors, kütük üretici", "ids": ["araclar", "mors", "codeplug"]}, {"file": "sinav", "title": "Ehliyet & Sınav", "desc": "Sınav konuları, deneme testi, sınav takvimi", "ids": ["sinav", "takvim"]}, {"file": "ekipman", "title": "Ekipman", "desc": "Markalar, satın alma rehberi, antenler, marine & PMR", "ids": ["markalar", "satin-alma", "anten", "marin"]}, {"file": "kaynaklar", "title": "Kaynaklar", "desc": "Videolar, uygulamalar, programlar, indirmeler, Telegram, QSL, sözlük", "ids": ["videolar", "uygulamalar", "telegram", "qsl", "sozluk", "acil", "blog"]}, {"file": "iletisim", "title": "İletişim", "desc": "Kayıt ve iletişim", "ids": ["kayit", "iletisim"]}];
 
   (function(){ var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear(); })();
 
