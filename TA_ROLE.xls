@@ -1,0 +1,52 @@
+
+<table border=1 cellspacing=1 cellpadding=1>
+<thead>
+<tr>
+<th>Ili</th>
+<th>TA B?lge</th>
+<th>Co&#287;rafi B?lge</th>
+<th>Band</th>
+<th>Y?kseklik</th>
+<th>Yeri</th>
+<th>G?c?</th>
+<th>Kanal</th>
+<th>Frekans</th>
+<th>Tone</th>
+<th>Sql</th>
+<th>Ruhsat</th>
+<th>Durum</th>
+<th>Locator</th>
+<th>Te&#351;ekk?rler</th>
+<th>G?ncelleme</th>
+</tr>
+</thead>
+<tbody>
+
+<tr  bgcolor="#FFFFDC" class="sariarka">
+<td align="center"><font face="Arial" size="2">HEPSI</font></td>
+
+<td align="center"><font face="Arial" size="2">TA2</font></td>
+
+<td align="center"><font face="Arial" size="2">Bat&#305; Karadeniz</font></td>
+<td align="center" bgcolor="#FFFF42"><font face="Arial" size="2">VHF</font></td>
+
+<td align="center" bgcolor="#FFFFDC"><font face="Arial" size="2">Güncel Liste </font></td>
+<td align="center" bgcolor="#FFFFDC"><font face="Arial" size="2">HTTPS://WWW.RADYOAMATORLERI.COM/ALL-ROLELER</font></td>
+<td align="center" bgcolor="#FFFFDC"><font face="Arial" size="2"></font></td>
+<td align="center" bgcolor="#FFFFDC"><font face="Arial" size="2"></font></td>
+
+<td align="center" bgcolor="#FFFF42"><font face="Arial" size="3">000000</font></td>
+
+<td align="center" bgcolor="#FFFF42"><font face="Arial" size="3">Yok</font></td>
+<td align="center" bgcolor="#FFFF42"><font face="Arial" size="3">Tx</font></td>
+
+<td align="center"><font face="Arial" size="2">Var</font></td>
+<td align="center"><font face="Arial" size="2">Yayinda</font></td>
+
+<td align="center"><font face="Arial" size="2">KN50MW</font></td>
+<td align="center"><font face="Arial" size="2">TA3V</font></td>
+<td align="center"><font face="Arial" size="2">2.5.2026</font></td>
+</tr>
+
+</tbody>
+</table>
