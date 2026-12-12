@@ -148,6 +148,39 @@
 
   .signal-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;color:#dbe6f0;box-shadow:var(--shadow)}
 
+  /* ==== Hero büyük saat (rankli) ==== */
+  .hero-saat-blok{position:relative;margin:0 0 22px;padding:18px 20px 16px;border-radius:14px;
+    background:linear-gradient(150deg,color-mix(in srgb,var(--accent) 22%,transparent),color-mix(in srgb,var(--brand) 26%,transparent) 55%,transparent 100%);
+    border:2px solid var(--accent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),0 10px 28px -14px var(--accent)}
+  .hs-satir{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .hs-etiket{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800}
+  .hs-rozet{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.12em;
+    color:var(--card);background:var(--accent);padding:3px 8px;border-radius:999px}
+  .hs-rozet::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--card);animation:hs-nabiz 1.6s ease-in-out infinite}
+  @keyframes hs-nabiz{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+  .hs-saat{font-family:"Bangers","Comic Sans MS",var(--mono),monospace;font-size:clamp(44px,6.2vw,66px);line-height:.98;
+    letter-spacing:.04em;color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums;
+    text-shadow:0 0 1px color-mix(in srgb,var(--accent) 60%,transparent),0 0 22px color-mix(in srgb,var(--accent) 45%,transparent),3px 3px 0 color-mix(in srgb,var(--line) 55%,transparent)}
+  .hs-alt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--ink);font-weight:600}
+  .hs-alt b{font-family:var(--mono);color:var(--accent)}
+  .hs-ayrac{color:var(--muted)}
+  .hs-not{margin-top:14px;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--accent) 45%,transparent)}
+  .hs-not-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .hs-not label{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+  .hs-not-bilgi{font-size:11px;color:var(--muted);opacity:0;transition:opacity .25s ease}
+  .hs-not-bilgi.gorunur{opacity:1}
+  .hs-not textarea{width:100%;min-height:54px;max-height:150px;resize:vertical;padding:10px 12px;font-family:inherit;
+    font-size:14px;line-height:1.45;border-radius:9px;border:2px solid color-mix(in srgb,var(--line) 70%,transparent);
+    background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--ink)}
+  .hs-not textarea::placeholder{color:var(--muted);opacity:.85}
+  .hs-not textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent)}
+  .hs-not-alt{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .hs-not-btn{padding:7px 14px !important;font-size:12.5px !important}
+  .hs-not-sil{background:none;border:0;padding:4px 2px;font:inherit;font-size:12px;color:var(--muted);cursor:pointer;text-decoration:underline}
+  .hs-not-sil:hover{color:var(--accent)}
+  @media(max-width:520px){.hs-saat{font-size:clamp(38px,13vw,52px)}.hero-saat-blok{padding:14px 15px 12px}}
+  @media (prefers-reduced-motion:reduce){.hs-rozet::before{animation:none}}
+
   .signal-card h3{margin:0 0 4px;color:var(--card);font-size:16px;letter-spacing:-.01em}
 
   .signal-card .sub{margin:0 0 20px;font-size:13.5px;color:var(--muted)}
@@ -1079,6 +1112,39 @@
   .xlx-meta b{color:var(--muted);font-weight:700}
   .xlx-meta a{color:var(--brand);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
   .xlx-note{margin:0;font-size:12px;color:var(--muted)}
+
+  /* ==== Saat & Takvim (eklendi) ==== */
+  .st-wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:26px;align-items:start}
+  .st-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--ink)}
+  .st-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+  .st-clock{font-family:var(--mono);font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1;letter-spacing:.02em;color:var(--accent);margin:0 0 6px;font-variant-numeric:tabular-nums}
+  .st-date{font-size:15px;color:var(--ink);margin:0 0 14px}
+  .st-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+  .st-meta b{color:var(--ink);font-weight:700}
+  .st-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}
+  .st-head h3{margin:0;font-size:16px}
+  .st-nav{display:flex;gap:6px;align-items:center}
+  .st-nav button{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;
+    width:30px;height:30px;line-height:1;cursor:pointer;font-size:15px;font-weight:700}
+  .st-nav button:hover{background:var(--brand-soft)}
+  .st-month{font-size:13.5px;font-weight:700;min-width:118px;text-align:center;color:var(--ink)}
+  .st-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .st-cal .dow{font-size:11px;text-align:center;color:var(--muted);font-weight:700;padding-bottom:2px}
+  .st-cal .day{position:relative;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border-radius:9px;font-size:13px;font-family:var(--mono);color:var(--ink);background:var(--soft);border:1px solid transparent}
+  .st-cal .day.bos{background:transparent;border:0}
+  .st-cal .day .nokta{width:5px;height:5px;border-radius:50%;background:var(--accent);margin-top:3px;display:none}
+  .st-cal .day.etkin .nokta{display:block}
+  .st-cal .day.bugun{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;font-weight:800}
+  .st-cal .day.secili{background:var(--brand);color:var(--card);font-weight:800}
+  .st-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+  .st-list li{display:flex;gap:10px;align-items:baseline;font-size:13.5px;color:var(--ink);border-bottom:1px dashed var(--line);padding-bottom:8px}
+  .st-list li:last-child{border-bottom:0}
+  .st-list .t{font-family:var(--mono);font-size:12.5px;color:var(--accent);font-weight:700;min-width:52px}
+  .st-list .g{color:var(--muted);font-size:12px}
+  .st-bos{font-size:13px;color:var(--muted);margin:14px 0 0}
+  @media(max-width:900px){.st-wrap{grid-template-columns:1fr}}
+
 </style>
 
 <script id="ta2iw-theme-early">(function(){try{var t=localStorage.getItem("ta2iw-theme");var ok=['cizgi','murekkep','gece','neon','orman','gunbatimi','okyanus','lavanta','kagit','terminal','kagitkoyu','pembe'];document.documentElement.setAttribute("data-theme",ok.indexOf(t)>=0?t:'neon');}catch(e){}})();</script>
@@ -1272,6 +1338,52 @@
 
       <div class="signal-card">
 
+        <div class="hero-saat-blok" aria-live="off">
+
+          <div class="hs-satir">
+
+            <span class="hs-etiket">Şu an</span>
+
+            <span class="hs-rozet" id="hs-rozet">CANLI</span>
+
+          </div>
+
+          <div class="hs-saat" id="hero-saat">--:--:--</div>
+
+          <div class="hs-alt">
+
+            <span id="hero-tarih">—</span>
+
+            <span class="hs-ayrac">·</span>
+
+            <span>UTC <b id="hero-utc">--:--</b></span>
+
+          </div>
+
+          <div class="hs-not">
+
+            <div class="hs-not-ust">
+
+              <label for="hs-not-girdi">Not al</label>
+
+              <span class="hs-not-bilgi" id="hs-not-bilgi">kaydedildi</span>
+
+            </div>
+
+            <textarea id="hs-not-girdi" rows="2" maxlength="600" placeholder="Ör. 21:30 TA2IW rölesi, 145.600 dinle…" aria-describedby="hs-not-bilgi"></textarea>
+
+            <div class="hs-not-alt">
+
+              <button type="button" class="btn btn-ghost hs-not-btn" id="hs-not-kaydet">Notu kaydet</button>
+
+              <button type="button" class="hs-not-sil" id="hs-not-sil" title="Notu sil">Temizle</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
         <h3>Günün çağrı örneği</h3>
 
         <p class="sub">Telsizde ilk temas nasıl yapılır?</p>
@@ -1332,6 +1444,78 @@
 
 </main>
 
+
+
+
+  <section id="saat-takvim" class="soft">
+
+    <div class="wrap">
+
+      <div class="section-head">
+
+        <h2>Saat &amp; takvim</h2>
+
+        <p>Yerel saat, UTC ve bu ayki amatör telsiz etkinlikleri.</p>
+
+      </div>
+
+      <div class="st-wrap">
+
+        <div class="st-card">
+
+          <p class="st-label">Şu anki zaman</p>
+
+          <div class="st-clock" id="st-clock">--:--:--</div>
+
+          <div class="st-date" id="st-date">—</div>
+
+          <div class="st-meta">
+
+            <span>UTC <b id="st-utc">--:--</b></span>
+
+            <span>Gün <b id="st-gun">—</b></span>
+
+            <span>Saat dilimi <b id="st-tz">—</b></span>
+
+          </div>
+
+          <p class="note" style="margin:16px 0 0">Saat cihazının kendi saat dilimine göre gösterilir. Telsizde saat kullanıyorsan UTC ile karşılaştır.</p>
+
+        </div>
+
+        <div class="st-card">
+
+          <div class="st-head">
+
+            <h3 id="st-baslik">Etkinlik takvimi</h3>
+
+            <div class="st-nav">
+
+              <button type="button" id="st-prev" aria-label="Önceki ay" title="Önceki ay">‹</button>
+
+              <span class="st-month" id="st-month">—</span>
+
+              <button type="button" id="st-next" aria-label="Sonraki ay" title="Sonraki ay">›</button>
+
+            </div>
+
+          </div>
+
+          <div class="st-cal" id="st-cal"></div>
+
+          <ul class="st-list" id="st-list"></ul>
+
+          <p class="st-bos" id="st-bos" hidden>Bu ay kayıtlı etkinlik yok.</p>
+
+          <p class="note" style="margin:16px 0 0">Etkinlik tarihleri <a class="link" href="sinav.html#takvim">Ehliyet &amp; Sınav</a> sayfasındaki takvimden gelir; düzenli çevrimler her ay aynı gün tekrarlanır.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
 
 
 <footer>
@@ -2698,6 +2882,207 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
         img.src = URL_ + '?t=' + Date.now();
       });
   })();
+</script>
+
+
+<script id="ta2iw-saat-takvim">
+(function () {
+  if (window.__ta2iwSaatTakvim) return;
+  window.__ta2iwSaatTakvim = true;
+
+  /* ---- 1) Canlı saat ---- */
+  var AYLAR = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  var GUNLER = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+
+  function iki(n) { return n < 10 ? '0' + n : '' + n; }
+
+  var saatEl = document.getElementById('st-clock');
+  var tarihEl = document.getElementById('st-date');
+  var utcEl = document.getElementById('st-utc');
+  var gunEl = document.getElementById('st-gun');
+  var tzEl = document.getElementById('st-tz');
+  var heroSaat = document.getElementById('hero-saat');
+  var heroTarih = document.getElementById('hero-tarih');
+  var heroUtc = document.getElementById('hero-utc');
+
+  var tzAdi = '—';
+  try {
+    tzAdi = (Intl.DateTimeFormat().resolvedOptions().timeZone || '—');
+  } catch (e) {}
+
+  function tik() {
+    var d = new Date();
+    var saat = iki(d.getHours()) + ':' + iki(d.getMinutes()) + ':' + iki(d.getSeconds());
+    var metin = d.getDate() + ' ' + AYLAR[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + GUNLER[d.getDay()];
+    if (saatEl) saatEl.textContent = saat;
+    if (tarihEl) tarihEl.textContent = metin;
+    if (utcEl) utcEl.textContent = iki(d.getUTCHours()) + ':' + iki(d.getUTCMinutes());
+    if (gunEl) gunEl.textContent = GUNLER[d.getDay()];
+    if (tzEl) tzEl.textContent = tzAdi;
+    var utcSaat = iki(d.getUTCHours()) + ':' + iki(d.getUTCMinutes());
+    if (heroSaat) heroSaat.textContent = saat;
+    if (heroTarih) heroTarih.textContent = metin;
+    if (heroUtc) heroUtc.textContent = utcSaat;
+  }
+  tik();
+  setInterval(tik, 1000);
+
+  /* ---- 1b) Hızlı not (tarayıcıda saklanır) ---- */
+  var notGirdi = document.getElementById('hs-not-girdi');
+  var notKaydet = document.getElementById('hs-not-kaydet');
+  var notSil = document.getElementById('hs-not-sil');
+  var notBilgi = document.getElementById('hs-not-bilgi');
+  var NOT_KEY = 'ta2iw-hizli-not';
+  var bilgiZaman = null;
+
+  function bilgiGoster(metin) {
+    if (!notBilgi) return;
+    notBilgi.textContent = metin;
+    notBilgi.classList.add('gorunur');
+    if (bilgiZaman) clearTimeout(bilgiZaman);
+    bilgiZaman = setTimeout(function () { notBilgi.classList.remove('gorunur'); }, 2600);
+  }
+
+  if (notGirdi) {
+    try {
+      var kayitliNot = localStorage.getItem(NOT_KEY);
+      if (kayitliNot) notGirdi.value = kayitliNot;
+    } catch (e) {}
+
+    function notKaydetFn() {
+      try {
+        var v = notGirdi.value.trim();
+        if (v) localStorage.setItem(NOT_KEY, v); else localStorage.removeItem(NOT_KEY);
+        bilgiGoster(v ? 'kaydedildi · ' + iki(new Date().getHours()) + ':' + iki(new Date().getMinutes()) : 'not silindi');
+      } catch (e) {
+        bilgiGoster('kaydedilemedi');
+      }
+    }
+
+    if (notKaydet) notKaydet.addEventListener('click', notKaydetFn);
+
+    if (notSil) notSil.addEventListener('click', function () {
+      notGirdi.value = '';
+      try { localStorage.removeItem(NOT_KEY); } catch (e) {}
+      bilgiGoster('not silindi');
+      notGirdi.focus();
+    });
+
+    // Ctrl/⌘ + Enter ile de kaydet
+    notGirdi.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); notKaydetFn(); }
+    });
+    // Sekmeden çıkarken sessizce sakla
+    notGirdi.addEventListener('blur', function () {
+      try {
+        var v = notGirdi.value.trim();
+        if (v) localStorage.setItem(NOT_KEY, v); else localStorage.removeItem(NOT_KEY);
+      } catch (e) {}
+    });
+  }
+
+  /* ---- 2) Takvim ---- */
+  var calEl = document.getElementById('st-cal');
+  if (!calEl) return;
+
+  var listEl = document.getElementById('st-list');
+  var bosEl = document.getElementById('st-bos');
+  var baslikEl = document.getElementById('st-baslik');
+  var monthEl = document.getElementById('st-month');
+
+  // Sabit tarihli etkinlikler (ay: 1-12)
+  var SABIT = [
+    { ay: 4,  gun: 18, saat: 'Tüm gün', ad: 'WARD — Dünya Amatör Telsiz Günü', not: 'Tanıtım etkinlikleri' },
+    { ay: 6,  gun: 27, saat: 'Tüm gün', ad: 'ARRL Field Day', not: 'Saha kurulumu ve acil durum tatbikatı' },
+    { ay: 9,  gun: 20, saat: 'Tüm gün', ad: 'Saha günü / tatbikat', not: 'Taşınabilir istasyon denemesi' },
+    { ay: 12, gun: 28, saat: '21:00', ad: 'Yıl sonu çevrimi', not: 'Röle üzerinden toplu görüşme' }
+  ];
+
+  // Düzenli çevrimler
+  function duzenli(y, m) {
+    var out = [];
+    var ilkCmt = 1;
+    var d = new Date(y, m, 1);
+    while (d.getDay() !== 6) { d.setDate(d.getDate() + 1); }
+    ilkCmt = d.getDate();
+    out.push({ ay: m + 1, gun: ilkCmt, saat: '14:00', ad: 'Kulüp buluşması', not: 'Her ay ilk cumartesi' });
+
+    // her ayın ilk çarşambası: sayısal modlar çevrimi
+    var c = new Date(y, m, 1);
+    while (c.getDay() !== 3) { c.setDate(c.getDate() + 1); }
+    out.push({ ay: m + 1, gun: c.getDate(), saat: '20:00', ad: 'Sayısal modlar çevrimi', not: 'DMR / YSF · akşam' });
+    return out;
+  }
+
+  var bugun = new Date();
+  var yil = bugun.getFullYear();
+  var ay = bugun.getMonth(); // 0-11
+  var secili = null;
+
+  function ayEtkinlikleri(y, m) {
+    var hepsi = duzenli(y, m).concat(SABIT);
+    return hepsi.filter(function (e) { return e.ay === m + 1; })
+      .sort(function (a, b) { return a.gun - b.gun; });
+  }
+
+  function ciz() {
+    var etkin = ayEtkinlikleri(yil, ay);
+    var gunHarita = {};
+    etkin.forEach(function (e) { (gunHarita[e.gun] = gunHarita[e.gun] || []).push(e); });
+
+    if (monthEl) monthEl.textContent = AYLAR[ay] + ' ' + yil;
+    if (baslikEl) baslikEl.textContent = 'Etkinlik takvimi · ' + AYLAR[ay];
+
+    var html = '';
+    ['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].forEach(function (g) { html += '<div class="dow">' + g + '</div>'; });
+
+    var ilk = new Date(yil, ay, 1);
+    var bosluk = (ilk.getDay() + 6) % 7; // pazartesi = 0
+    for (var b = 0; b < bosluk; b++) html += '<div class="day bos"></div>';
+
+    var gunSayisi = new Date(yil, ay + 1, 0).getDate();
+    for (var g = 1; g <= gunSayisi; g++) {
+      var sinif = 'day';
+      if (gunHarita[g]) sinif += ' etkin';
+      if (yil === bugun.getFullYear() && ay === bugun.getMonth() && g === bugun.getDate()) sinif += ' bugun';
+      if (secili === g) sinif += ' secili';
+      html += '<button type="button" class="' + sinif + '" data-gun="' + g + '" title="' +
+        (gunHarita[g] ? gunHarita[g].map(function (e) { return e.ad; }).join(', ') : g + ' ' + AYLAR[ay]) + '">' +
+        g + '<span class="nokta"></span></button>';
+    }
+    calEl.innerHTML = html;
+
+    // liste
+    var gosterilecek = etkin;
+    if (secili) {
+      gosterilecek = etkin.filter(function (e) { return e.gun === secili; });
+    }
+    listEl.innerHTML = gosterilecek.map(function (e) {
+      return '<li><span class="t">' + e.gun + ' ' + AYLAR[ay].slice(0, 3) + ' · ' + e.saat + '</span>' +
+        '<span><b>' + e.ad + '</b><br><span class="g">' + e.not + '</span></span></li>';
+    }).join('');
+    if (bosEl) bosEl.hidden = gosterilecek.length > 0;
+  }
+
+  calEl.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-gun]') : null;
+    if (!b) return;
+    var g = parseInt(b.getAttribute('data-gun'), 10);
+    secili = (secili === g) ? null : g;
+    ciz();
+  });
+
+  var onceki = document.getElementById('st-prev');
+  var sonraki = document.getElementById('st-next');
+  if (onceki) onceki.addEventListener('click', function () {
+    ay--; if (ay < 0) { ay = 11; yil--; } secili = null; ciz();
+  });
+  if (sonraki) sonraki.addEventListener('click', function () {
+    ay++; if (ay > 11) { ay = 0; yil++; } secili = null; ciz();
+  });
+
+  ciz();
+})();
 </script>
 
 </body>
