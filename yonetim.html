@@ -1370,6 +1370,30 @@
     </div>
   </section>
 
+  <section class="adm-wrap" id="prg-sec">
+    <div class="adm-card" style="margin-top:26px">
+      <h2>💾 Program yükle</h2>
+      <p class="sub">
+        Buraya yüklediğin dosya sunucuda <strong>özel (private)</strong> bir alanda durur, kimse doğrudan indiremez.
+        Kaynaklar sayfasındaki “Programlar” bölümünde senin seçtiğin ad ve açıklamayla listelenir; indirme düğmesine
+        basan kişiye <strong>5 dakika geçerli tek kullanımlık</strong> bir bağlantı üretilir.
+      </p>
+
+      <div class="adm-tools" style="gap:10px">
+        <input id="prg-dosya" type="file" style="max-width:320px">
+        <input id="prg-ad" type="text" placeholder="Program adı (ör. QSO One)" style="max-width:240px">
+        <input id="prg-surum" type="text" placeholder="Sürüm / platform (ör. Windows 64-bit)" style="max-width:240px">
+        <button class="btn btn-primary" type="button" id="prg-yukle">⬆ Yükle</button>
+      </div>
+      <div class="adm-tools">
+        <input id="prg-aciklama" type="text" placeholder="Kısa açıklama (isteğe bağlı, tek satır)" style="flex:1;min-width:260px">
+        <span class="adm-pill" id="prg-durum">Hazır</span>
+      </div>
+
+      <div id="prg-liste"><p class="adm-empty">Yükleniyor…</p></div>
+    </div>
+  </section>
+
 </main>
 
 
@@ -1796,6 +1820,175 @@
 </script>
 
 
+
+<script>
+/* ==== Program yükleme (eklendi) ==== */
+(function () {
+  var SB_URL = 'https://yqhvlmdkeosojsnxwcur.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlxaHZsbWRrZW9zb2pzbnh3Y3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NDk5NzUsImV4cCI6MjExMjMyNTk3NX0.8ePn30VBg8M-DDP9XAFBKl-ur1kOc1gGY8DDEir_jaE';
+  var TABLE = 'programlar';
+  var BUCKET = 'programlar';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var dosyaEl = $('prg-dosya'), durumEl = $('prg-durum'), listeEl = $('prg-liste');
+
+  function durum(m) { if (durumEl) durumEl.textContent = m; }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({
+      'apikey': SB_KEY,
+      'Authorization': 'Bearer ' + SB_KEY,
+      'Content-Type': 'application/json'
+    }, opts.headers || {});
+    return fetch(SB_URL + '/rest/v1/' + path, opts);
+  }
+
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function boyut(b) {
+    b = Number(b) || 0;
+    if (b > 1048576) return (b / 1048576).toFixed(1) + ' MB';
+    if (b > 1024) return (b / 1024).toFixed(0) + ' KB';
+    return b + ' B';
+  }
+
+  function ciz(liste) {
+    if (!listeEl) return;
+    if (!liste || !liste.length) {
+      listeEl.innerHTML = '<p class="adm-empty">Henüz program yüklenmedi. Yukarıdan dosya seçip “Yükle”ye bas.</p>';
+      return;
+    }
+    listeEl.innerHTML = liste.map(function (p) {
+      return '<div class="adm-row" data-id="' + p.id + '">' +
+        '<div style="min-width:0">' +
+          '<b>' + esc(p.ad || p.dosya_adi) + '</b>' +
+          (p.surum ? ' <span class="adm-pill" style="padding:2px 10px;font-size:11px">' + esc(p.surum) + '</span>' : '') +
+          '<div style="font-size:12.5px;color:var(--muted);margin-top:4px">' +
+            esc(p.dosya_adi) + ' · ' + boyut(p.boyut) +
+            ' · ' + (p.gizli ? 'kapalı' : 'sitede görünür') +
+            (p.created_at ? ' · ' + new Date(p.created_at).toLocaleDateString('tr-TR') : '') +
+          '</div>' +
+          (p.aciklama ? '<div style="font-size:12.5px;color:var(--muted);margin-top:2px">' + esc(p.aciklama) + '</div>' : '') +
+        '</div>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+          '<button class="btn btn-ghost" type="button" data-yap="gizli">' + (p.gizli ? '👁 Göster' : '🙈 Gizle') + '</button>' +
+          '<button class="btn btn-ghost" type="button" data-yap="sil" style="color:#c0392b">🗑 Sil</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    listeEl.querySelectorAll('[data-yap]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var row = b.closest('.adm-row');
+        var id = row && row.getAttribute('data-id');
+        var kayit = liste.filter(function (x) { return String(x.id) === String(id); })[0];
+        if (!kayit) return;
+        if (b.getAttribute('data-yap') === 'sil') {
+          if (!confirm('“' + (kayit.ad || kayit.dosya_adi) + '” silinsin mi? Dosya depodan da kaldırılır.')) return;
+          durum('Siliniyor…');
+          fetch(SB_URL + '/storage/v1/object/' + BUCKET + '/' + encodeURIComponent(kayit.dosya_yolu || kayit.dosya_adi),
+                { method: 'DELETE', headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY } })
+            .then(function () { return api(TABLE + '?id=eq.' + encodeURIComponent(id), { method: 'DELETE' }); })
+            .then(function () { durum('Silindi'); yukle(); })
+            .catch(function () { durum('Silinemedi'); });
+        } else {
+          durum('Güncelleniyor…');
+          api(TABLE + '?id=eq.' + encodeURIComponent(id), {
+            method: 'PATCH',
+            headers: { 'Prefer': 'return=minimal' },
+            body: JSON.stringify({ gizli: !kayit.gizli })
+          }).then(function () { durum(kayit.gizli ? 'Yayında' : 'Gizlendi'); yukle(); })
+            .catch(function () { durum('Güncellenemedi'); });
+        }
+      });
+    });
+  }
+
+  function yukle() {
+    api(TABLE + '?select=*&order=created_at.desc')
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (l) { ciz(l); if (durumEl && durumEl.textContent === 'Hazır') durum('Hazır'); })
+      .catch(function () { if (listeEl) listeEl.innerHTML = '<p class="adm-empty">Liste alınamadı.</p>'; });
+  }
+
+  var btn = $('prg-yukle');
+  if (btn) {
+    btn.addEventListener('click', function () {
+      var f = dosyaEl && dosyaEl.files && dosyaEl.files[0];
+      if (!f) { durum('Önce dosya seç'); return; }
+      if (f.size > 100 * 1024 * 1024) { durum('Dosya 100 MB sınırını aşıyor'); return; }
+
+      var ad = ($('prg-ad').value || f.name).trim();
+      var surum = ($('prg-surum').value || '').trim();
+      var aciklama = ($('prg-aciklama').value || '').trim();
+      var guvenli = f.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
+      var yol = Date.now() + '-' + guvenli;
+
+      btn.disabled = true;
+      durum('%0 yükleniyor…');
+
+      var istek = new XMLHttpRequest();
+      istek.open('POST', SB_URL + '/storage/v1/object/' + BUCKET + '/' + encodeURIComponent(yol));
+      istek.setRequestHeader('apikey', SB_KEY);
+      istek.setRequestHeader('Authorization', 'Bearer ' + SB_KEY);
+      istek.setRequestHeader('Content-Type', f.type || 'application/octet-stream');
+      istek.setRequestHeader('x-upsert', 'true');
+
+      istek.upload.onprogress = function (e) {
+        if (e.lengthComputable) durum('Yükleniyor: %' + Math.round(e.loaded / e.total * 100));
+      };
+      istek.onerror = function () { durum('Yüklenemedi (ağ hatası)'); btn.disabled = false; };
+      istek.onload = function () {
+        if (istek.status < 200 || istek.status >= 300) {
+          durum('Yüklenemedi: ' + istek.status + ' ' + istek.responseText.slice(0, 120));
+          btn.disabled = false;
+          return;
+        }
+        durum('Kayıt oluşturuluyor…');
+        api(TABLE, {
+          method: 'POST',
+          headers: { 'Prefer': 'return=minimal' },
+          body: JSON.stringify({
+            ad: ad,
+            surum: surum,
+            aciklama: aciklama,
+            dosya_adi: f.name,
+            dosya_yolu: yol,
+            boyut: f.size,
+            tur: f.type || '',
+            gizli: false
+          })
+        }).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          durum('Yüklendi ✔');
+          if (dosyaEl) dosyaEl.value = '';
+          $('prg-ad').value = ''; $('prg-surum').value = ''; $('prg-aciklama').value = '';
+          yukle();
+        }).catch(function () { durum('Dosya yüklendi ama kayıt eklenemedi'); })
+          .then(function () { btn.disabled = false; });
+      };
+      istek.send(f);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', yukle);
+  } else { yukle(); }
+
+  /* panel görünür olunca tazele */
+  var panel = $('adm-panel');
+  if (panel) {
+    new MutationObserver(function () {
+      if (!panel.hasAttribute('hidden')) yukle();
+    }).observe(panel, { attributes: true, attributeFilter: ['hidden'] });
+  }
+})();
+</script>
 
 <script>
 /* ---- Tema seçici ---- */
