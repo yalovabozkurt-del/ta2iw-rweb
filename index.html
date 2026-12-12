@@ -128,6 +128,53 @@
 
 
 
+  /* ==== Hava durumu şeridi (eklendi) ==== */
+  .hava-bar{padding:16px 0 6px;background:transparent}
+  .hava-ic{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+    background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-soft)}
+  .hava-sol{min-width:0}
+  .hava-etiket{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted);margin-bottom:6px}
+  .hava-anlik{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .hava-ikon{font-size:26px;line-height:1}
+  .hava-derece{font-family:"Bangers","Comic Sans MS",var(--mono),monospace;font-size:40px;line-height:1;color:var(--accent);
+    letter-spacing:.02em;text-shadow:2px 2px 0 color-mix(in srgb,var(--line) 45%,transparent)}
+  .hava-durum{font-size:15px;font-weight:700;color:var(--ink)}
+  .hava-alt{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .hava-alt b{color:var(--ink);font-family:var(--mono);font-weight:700}
+  .hava-gunler{display:flex;gap:8px;flex-wrap:wrap}
+  .hava-gun{min-width:78px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+  .hava-gun .g{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .hava-gun .i{display:block;font-size:20px;line-height:1.3}
+  .hava-gun .d{display:block;font-size:12.5px;font-family:var(--mono);color:var(--ink)}
+  .hava-gun .d i{color:var(--muted);font-style:normal}
+  .hava-gun.bugun{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+  .hava-hata{font-size:12.5px;color:var(--muted)}
+  .hv-degistir{margin-left:8px;background:none;border:0;padding:0;font:inherit;font-size:10.5px;letter-spacing:.06em;
+    color:var(--accent);cursor:pointer;text-decoration:underline;text-transform:none}
+  .hv-degistir:hover{color:var(--ink)}
+  .hv-panel{margin:8px 0 10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+  .hv-arama{display:flex;gap:8px;flex-wrap:wrap}
+  .hv-arama input{flex:1 1 220px;min-width:0;padding:9px 11px;font-size:14px;border-radius:9px;
+    border:2px solid color-mix(in srgb,var(--line) 70%,transparent);background:var(--card);color:var(--ink);font-family:inherit}
+  .hv-arama input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+  .hv-btn{padding:8px 12px !important;font-size:12px !important;white-space:nowrap}
+  .hv-sonuc{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:4px}
+  .hv-sonuc li button{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:8px;
+    padding:8px 10px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
+  .hv-sonuc li button:hover{background:var(--brand-soft);border-color:var(--accent)}
+  .hv-sonuc li button small{display:block;color:var(--muted);font-size:11.5px}
+  .hv-hizli{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .hv-hizli button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;
+    font:inherit;font-size:12px;color:var(--ink);cursor:pointer}
+  .hv-hizli button:hover{background:var(--brand-soft);border-color:var(--accent)}
+  .hv-hizli button.aktif{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:800}
+  @media(max-width:760px){
+    .hava-ic{padding:12px 14px;gap:14px}
+    .hava-derece{font-size:34px}
+    .hava-gunler{width:100%;justify-content:space-between}
+    .hava-gun{min-width:0;flex:1;padding:7px 6px}
+  }
+
   /* Hero */
 
   .hero{padding:72px 0 60px;background:radial-gradient(900px 430px at 78% -12%,#14293d,transparent 70%)}
@@ -1301,6 +1348,64 @@
 
 
 <main id="top">
+
+<section id="hava" class="hava-bar" aria-label="Yalova hava durumu">
+
+  <div class="wrap hava-ic">
+
+    <div class="hava-sol">
+
+      <span class="hava-etiket">📡 <span id="hv-yer">Konum bulunuyor…</span> · Anlık hava
+
+        <button type="button" class="hv-degistir" id="hv-degistir" aria-expanded="false" aria-controls="hv-panel" title="Bölgeyi değiştir">✎ Bölgeyi değiştir</button>
+
+      </span>
+
+      <div class="hv-panel" id="hv-panel" hidden>
+
+        <div class="hv-arama">
+
+          <input type="search" id="hv-arama" placeholder="Şehir yaz: Yalova, İstanbul, İzmir…" aria-label="Hava durumu için şehir ara" autocomplete="off">
+
+          <button type="button" class="btn btn-ghost hv-btn" id="hv-konum">📍 Konumumu kullan</button>
+
+        </div>
+
+        <ul class="hv-sonuc" id="hv-sonuc"></ul>
+
+        <div class="hv-hizli" id="hv-hizli"></div>
+
+      </div>
+
+      <div class="hava-anlik">
+
+        <span class="hava-ikon" id="hv-ikon">🌡️</span>
+
+        <span class="hava-derece" id="hv-derece">--°</span>
+
+        <span class="hava-durum" id="hv-durum">yükleniyor…</span>
+
+      </div>
+
+      <div class="hava-alt">
+
+        <span>Hissedilen <b id="hv-hissedilen">--°</b></span>
+
+        <span>Rüzgâr <b id="hv-ruzgar">-- km/s</b></span>
+
+        <span>Nem <b id="hv-nem">--%</b></span>
+
+        <span>Basınç <b id="hv-basinc">---- hPa</b></span>
+
+      </div>
+
+    </div>
+
+    <div class="hava-gunler" id="hv-gunler"></div>
+
+  </div>
+
+</section>
 
 <section class="hero">
 
@@ -2926,6 +3031,245 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
   }
   tik();
   setInterval(tik, 1000);
+
+  /* ---- 1a) Hava durumu (Yalova · Open-Meteo, anahtar gerekmez) ---- */
+  (function () {
+    var YEDEK = { ad: 'Yalova', enlem: 40.65, boylam: 29.27 }; // konum izni yoksa
+    var IKON = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌦️',
+      56:'🌧️',57:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',66:'🌧️',67:'🌧️',
+      71:'🌨️',73:'🌨️',75:'❄️',77:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',
+      85:'🌨️',86:'❄️',95:'⛈️',96:'⛈️',99:'⛈️'};
+    var AD = {0:'Açık',1:'Az bulutlu',2:'Parçalı bulutlu',3:'Kapalı',45:'Puslu',48:'Kırağılı pus',
+      51:'Hafif çisenti',53:'Çisenti',55:'Yoğun çisenti',56:'Dondurucu çisenti',57:'Dondurucu çisenti',
+      61:'Hafif yağmur',63:'Yağmur',65:'Şiddetli yağmur',66:'Dondurucu yağmur',67:'Dondurucu yağmur',
+      71:'Hafif kar',73:'Kar',75:'Yoğun kar',77:'Kar taneleri',80:'Sağanak',81:'Sağanak yağmur',
+      82:'Kuvvetli sağanak',85:'Kar sağanağı',86:'Yoğun kar sağanağı',95:'Gök gürültülü sağanak',
+      96:'Dolulu fırtına',99:'Şiddetli dolulu fırtına'};
+    var GUN_AD = ['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+    var sonKonum = null;
+    var yerAdiSon = null;
+    var SECIM_KEY = 'ta2iw-hava-yer';
+    var HIZLI = [
+      { ad: 'Yalova', enlem: 40.65, boylam: 29.27 },
+      { ad: 'İstanbul', enlem: 41.01, boylam: 28.98 },
+      { ad: 'Bursa', enlem: 40.19, boylam: 29.06 },
+      { ad: 'İzmir', enlem: 38.42, boylam: 27.14 },
+      { ad: 'Ankara', enlem: 39.93, boylam: 32.86 }
+    ];
+
+    function q(id) { return document.getElementById(id); }
+    function yon(d) {
+      var y = ['K','KKD','KD','DKD','D','DGD','GD','GGD','G','GGB','GB','BGB','B','BKB','KB','KKB'];
+      return y[Math.round(((d || 0) % 360) / 22.5) % 16];
+    }
+
+    function havaCek(enlem, boylam) {
+      var hedef = 'https://api.open-meteo.com/v1/forecast?latitude=' + enlem + '&longitude=' + boylam +
+        '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl' +
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4';
+      return fetch(hedef, { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('ag');
+        return r.json();
+      });
+    }
+
+    // Koordinattan yer adı (BigDataCloud ters geocoding, anahtar gerekmez)
+    function yerAdi(enlem, boylam) {
+      var u = 'https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + enlem +
+        '&longitude=' + boylam + '&localityLanguage=tr';
+      return fetch(u, { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return null;
+          var sehir = d.city || d.locality || d.principalSubdivision || '';
+          var il = d.principalSubdivision || '';
+          if (!sehir) return null;
+          return (il && il !== sehir) ? sehir + ', ' + il : sehir;
+        })
+        .catch(function () { return null; });
+    }
+
+    function konumBul() {
+      return new Promise(function (coz) {
+        if (!navigator.geolocation) { coz(YEDEK); return; }
+        var bitti = false;
+        var zaman = setTimeout(function () { if (!bitti) { bitti = true; coz(YEDEK); } }, 9000);
+        navigator.geolocation.getCurrentPosition(
+          function (p) {
+            if (bitti) return; bitti = true; clearTimeout(zaman);
+            coz({ ad: null, enlem: p.coords.latitude, boylam: p.coords.longitude });
+          },
+          function () {
+            if (bitti) return; bitti = true; clearTimeout(zaman);
+            coz(YEDEK);
+          },
+          { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+        );
+      });
+    }
+
+    // 3 dakikada bir anlık değerleri tazele (konum değişmediyse aynı yer)
+    setInterval(function () {
+      if (!sonKonum) return;
+      havaCek(sonKonum.enlem, sonKonum.boylam).then(anlikCiz).catch(function () {});
+    }, 180000);
+
+    function yukle(yer) {
+      sonKonum = yer;
+      var adSozu = yer.ad ? Promise.resolve(yer.ad) : yerAdi(yer.enlem, yer.boylam);
+      return Promise.all([adSozu, havaCek(yer.enlem, yer.boylam)])
+        .then(function (sonuc) {
+          yerAdiSon = sonuc[0] || yer.ad || YEDEK.ad;
+          if (q('hv-yer')) q('hv-yer').textContent = yerAdiSon;
+          anlikCiz(sonuc[1]);
+          hizliCiz();
+        })
+        .catch(function () {
+          if (q('hv-yer')) q('hv-yer').textContent = yer.ad || YEDEK.ad;
+          if (q('hv-durum')) q('hv-durum').textContent = 'hava verisi alınamadı';
+          if (q('hv-gunler')) q('hv-gunler').innerHTML = '<span class="hava-hata">Bağlantı kurulamadı, sonra tekrar dene.</span>';
+        });
+    }
+
+    function sec(yer, kaydet) {
+      if (kaydet !== false) {
+        try { localStorage.setItem(SECIM_KEY, JSON.stringify({ ad: yer.ad || null, enlem: yer.enlem, boylam: yer.boylam })); } catch (e) {}
+      }
+      panelKapat();
+      yukle(yer);
+    }
+
+    /* ---- Bölge seçici ---- */
+    var degistir = q('hv-degistir');
+    var panel = q('hv-panel');
+    var arama = q('hv-arama');
+    var sonucK = q('hv-sonuc');
+    var hizliK = q('hv-hizli');
+
+    function panelKapat() {
+      if (!panel) return;
+      panel.hidden = true;
+      if (degistir) degistir.setAttribute('aria-expanded', 'false');
+    }
+    function panelAc() {
+      if (!panel) return;
+      panel.hidden = false;
+      if (degistir) degistir.setAttribute('aria-expanded', 'true');
+      hizliCiz();
+      if (arama) { arama.value = ''; setTimeout(function () { arama.focus(); }, 30); }
+      if (sonucK) sonucK.innerHTML = '';
+    }
+
+    function hizliCiz() {
+      if (!hizliK) return;
+      hizliK.innerHTML = HIZLI.map(function (h, i) {
+        var aktif = sonKonum && Math.abs(sonKonum.enlem - h.enlem) < 0.05 && Math.abs(sonKonum.boylam - h.boylam) < 0.05;
+        return '<button type="button" data-hizli="' + i + '"' + (aktif ? ' class="aktif"' : '') + '>' + h.ad + '</button>';
+      }).join('');
+    }
+
+    if (degistir) degistir.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!panel) return;
+      if (panel.hidden) panelAc(); else panelKapat();
+    });
+
+    if (hizliK) hizliK.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-hizli]') : null;
+      if (!b) return;
+      sec(HIZLI[parseInt(b.getAttribute('data-hizli'), 10)]);
+    });
+
+    // şehir arama (Open-Meteo geocoding, Türkçe)
+    var aramaZaman = null;
+    function aramaYap(metin) {
+      if (!sonucK) return;
+      var t = (metin || '').trim();
+      if (t.length < 2) { sonucK.innerHTML = ''; return; }
+      var u = 'https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(t) +
+        '&count=6&language=tr&format=json&countryCode=TR';
+      sonucK.innerHTML = '<li class="hava-hata">aranıyor…</li>';
+      fetch(u, { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var res = (d && d.results) || [];
+          if (!res.length) { sonucK.innerHTML = '<li class="hava-hata">Sonuç bulunamadı.</li>'; return; }
+          sonucK.innerHTML = res.map(function (r, i) {
+            var alt = [r.admin1, r.country].filter(Boolean).join(' · ');
+            return '<li><button type="button" data-sec="' + i + '">' + r.name +
+              (alt ? ' <small>' + alt + '</small>' : '') + '</button></li>';
+          }).join('');
+          sonucK.__res = res;
+        })
+        .catch(function () { sonucK.innerHTML = '<li class="hava-hata">Arama yapılamadı.</li>'; });
+    }
+
+    if (arama) arama.addEventListener('input', function () {
+      if (aramaZaman) clearTimeout(aramaZaman);
+      var v = arama.value;
+      aramaZaman = setTimeout(function () { aramaYap(v); }, 300);
+    });
+
+    if (sonucK) sonucK.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-sec]') : null;
+      if (!b) return;
+      var r = (sonucK.__res || [])[parseInt(b.getAttribute('data-sec'), 10)];
+      if (!r) return;
+      sec({ ad: r.name + (r.admin1 && r.admin1 !== r.name ? ', ' + r.admin1 : ''), enlem: r.latitude, boylam: r.longitude });
+    });
+
+    var konumBtn = q('hv-konum');
+    if (konumBtn) konumBtn.addEventListener('click', function () {
+      if (sonucK) sonucK.innerHTML = '<li class="hava-hata">konum alınıyor…</li>';
+      konumBul().then(function (yer) {
+        try { localStorage.removeItem(SECIM_KEY); } catch (e) {}
+        panelKapat();
+        yukle(yer);
+      });
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!panel || panel.hidden) return;
+      if (panel.contains(e.target) || (degistir && degistir.contains(e.target))) return;
+      panelKapat();
+    });
+
+    // 1) kayıtlı seçim → 2) tarayıcı konumu → 3) Yalova
+    var kayitli = null;
+    try { kayitli = JSON.parse(localStorage.getItem(SECIM_KEY) || 'null'); } catch (e) {}
+    if (kayitli && typeof kayitli.enlem === 'number') {
+      yukle({ ad: kayitli.ad, enlem: kayitli.enlem, boylam: kayitli.boylam });
+    } else {
+      konumBul().then(yukle);
+    }
+
+    function anlikCiz(d) {
+        var c = d.current || {};
+        var kod = c.weather_code;
+        if (q('hv-ikon')) q('hv-ikon').textContent = IKON[kod] || '🌡️';
+        if (q('hv-derece')) q('hv-derece').textContent = Math.round(c.temperature_2m) + '°';
+        if (q('hv-durum')) q('hv-durum').textContent = AD[kod] || '—';
+        if (q('hv-hissedilen')) q('hv-hissedilen').textContent = Math.round(c.apparent_temperature) + '°';
+        if (q('hv-ruzgar')) q('hv-ruzgar').textContent = Math.round(c.wind_speed_10m) + ' km/s · ' + yon(c.wind_direction_10m);
+        if (q('hv-nem')) q('hv-nem').textContent = Math.round(c.relative_humidity_2m) + '%';
+        if (q('hv-basinc')) q('hv-basinc').textContent = Math.round(c.pressure_msl) + ' hPa';
+
+        var g = d.daily || {};
+        var kutu = q('hv-gunler');
+        if (kutu && g.time) {
+          var html = '';
+          for (var i = 0; i < g.time.length; i++) {
+            var t = new Date(g.time[i] + 'T12:00:00');
+            html += '<div class="hava-gun' + (i === 0 ? ' bugun' : '') + '">' +
+              '<span class="g">' + (i === 0 ? 'Bugün' : GUN_AD[t.getDay()]) + '</span>' +
+              '<span class="i" title="' + (AD[g.weather_code[i]] || '') + '">' + (IKON[g.weather_code[i]] || '🌡️') + '</span>' +
+              '<span class="d">' + Math.round(g.temperature_2m_max[i]) + '° <i>' + Math.round(g.temperature_2m_min[i]) + '°</i></span>' +
+              '</div>';
+          }
+          kutu.innerHTML = html;
+        }
+    }
+  })();
 
   /* ---- 1b) Hızlı not (tarayıcıda saklanır) ---- */
   var notGirdi = document.getElementById('hs-not-girdi');
