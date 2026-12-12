@@ -141,8 +141,9 @@
   .hava-durum{font-size:15px;font-weight:700;color:var(--ink)}
   .hava-alt{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:12.5px;color:var(--muted)}
   .hava-alt b{color:var(--ink);font-family:var(--mono);font-weight:700}
-  .hava-gunler{display:flex;gap:8px;flex-wrap:wrap}
-  .hava-gun{min-width:78px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:8px 10px}
+  .hava-gunler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;flex:1 1 100%}
+  .hava-gun{flex:1 1 62px;min-width:62px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:8px 8px}
+  .hava-gun .y{display:block;font-size:10px;color:var(--muted);font-family:var(--mono);margin-top:1px}
   .hava-gun .g{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
   .hava-gun .i{display:block;font-size:20px;line-height:1.3}
   .hava-gun .d{display:block;font-size:12.5px;font-family:var(--mono);color:var(--ink)}
@@ -168,11 +169,16 @@
     font:inherit;font-size:12px;color:var(--ink);cursor:pointer}
   .hv-hizli button:hover{background:var(--brand-soft);border-color:var(--accent)}
   .hv-hizli button.aktif{background:var(--accent);border-color:var(--accent);color:var(--card);font-weight:800}
+  @media(max-width:1000px){.hava-gunler{grid-template-columns:repeat(7,minmax(0,1fr))}}
   @media(max-width:760px){
     .hava-ic{padding:12px 14px;gap:14px}
     .hava-derece{font-size:34px}
-    .hava-gunler{width:100%;justify-content:space-between}
-    .hava-gun{min-width:0;flex:1;padding:7px 6px}
+    .hava-gunler{width:100%;gap:4px}
+    .hava-gun{min-width:0;padding:7px 3px;border-radius:9px}
+    .hava-gun .g{font-size:10px}
+    .hava-gun .i{font-size:17px}
+    .hava-gun .d{font-size:11px}
+    .hava-gun .d i{display:block;font-size:10.5px}
   }
 
   /* Hero */
@@ -3066,7 +3072,7 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
     function havaCek(enlem, boylam) {
       var hedef = 'https://api.open-meteo.com/v1/forecast?latitude=' + enlem + '&longitude=' + boylam +
         '&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,pressure_msl' +
-        '&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=4';
+        '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7';
       return fetch(hedef, { cache: 'no-store' }).then(function (r) {
         if (!r.ok) throw new Error('ag');
         return r.json();
@@ -3258,11 +3264,15 @@ var TA2IW_PAGES = [{"file": "baslangic", "title": "Başlangıç", "desc": "Ehliy
         var kutu = q('hv-gunler');
         if (kutu && g.time) {
           var html = '';
+          var yagis = g.precipitation_probability_max || [];
           for (var i = 0; i < g.time.length; i++) {
             var t = new Date(g.time[i] + 'T12:00:00');
-            html += '<div class="hava-gun' + (i === 0 ? ' bugun' : '') + '">' +
+            var ipucu = (AD[g.weather_code[i]] || '') +
+              (yagis[i] != null ? ' · yağış %' + Math.round(yagis[i]) : '');
+            html += '<div class="hava-gun' + (i === 0 ? ' bugun' : '') + '" title="' + ipucu + '">' +
               '<span class="g">' + (i === 0 ? 'Bugün' : GUN_AD[t.getDay()]) + '</span>' +
-              '<span class="i" title="' + (AD[g.weather_code[i]] || '') + '">' + (IKON[g.weather_code[i]] || '🌡️') + '</span>' +
+              '<span class="y">' + t.getDate() + ' ' + AYLAR[t.getMonth()].slice(0, 3) + '</span>' +
+              '<span class="i">' + (IKON[g.weather_code[i]] || '🌡️') + '</span>' +
               '<span class="d">' + Math.round(g.temperature_2m_max[i]) + '° <i>' + Math.round(g.temperature_2m_min[i]) + '°</i></span>' +
               '</div>';
           }
